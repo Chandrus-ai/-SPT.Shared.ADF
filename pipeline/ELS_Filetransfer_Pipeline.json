@@ -1,0 +1,7 @@
+{
+	"name": "ELS_Filetransfer_Pipeline",
+	"properties": {
+		"description": "Pipeline created to transfer Trax data to on prem",
+		"annotations": []
+	}
+}

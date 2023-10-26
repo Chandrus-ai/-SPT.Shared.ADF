@@ -1,0 +1,21 @@
+{
+	"name": "ELSBlobStorageService",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"connectionString": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "ELSKeyVaultService",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "els-storageacc-connectionstring"
+			}
+		},
+		"connectVia": {
+			"referenceName": "AzureIRBlobStorage",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

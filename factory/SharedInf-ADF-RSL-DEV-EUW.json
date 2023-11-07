@@ -1,0 +1,9 @@
+{
+	"name": "SharedInf-ADF-RSL-DEV-EUW",
+	"location": "westeurope",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d3f1e018-f86b-4ca0-9bbb-f690d3cb0ba3",
+		"tenantId": "f009f285-5242-433a-9365-daa1edf145c3"
+	}
+}

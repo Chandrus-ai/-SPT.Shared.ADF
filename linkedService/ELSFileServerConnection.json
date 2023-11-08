@@ -1,0 +1,17 @@
+{
+	"name": "ELSFileServerConnection",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\stock\\MQTransfers\\",
+			"userId": "next-plc\\psasidharannair",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIxMmU2OTRhNy04YzFkLTQwZTAtOTZhYi05ODExNzUwYmVhNTMiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "Pricing-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

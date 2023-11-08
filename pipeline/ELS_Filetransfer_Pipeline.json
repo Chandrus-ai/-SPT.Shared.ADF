@@ -21,6 +21,8 @@
 						"storeSettings": {
 							"type": "AzureBlobStorageReadSettings",
 							"recursive": true,
+							"wildcardFolderPath": "TraxData",
+							"wildcardFileName": "*trax",
 							"enablePartitionDiscovery": false
 						},
 						"formatSettings": {

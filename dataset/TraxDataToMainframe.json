@@ -1,0 +1,22 @@
+{
+	"name": "TraxDataToMainframe",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ELSFileServerConnection",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"folderPath": "QSMQFTP"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}

@@ -96,7 +96,7 @@
 					"enableLogging": true,
 					"storeSettings": {
 						"type": "AzureBlobStorageReadSettings",
-						"fileListPath": "data/TraxData",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					}
 				}

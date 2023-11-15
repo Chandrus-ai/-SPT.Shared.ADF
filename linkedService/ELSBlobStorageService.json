@@ -14,7 +14,7 @@
 			}
 		},
 		"connectVia": {
-			"referenceName": "AzureIRBlobStorage",
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
 			"type": "IntegrationRuntimeReference"
 		}
 	}

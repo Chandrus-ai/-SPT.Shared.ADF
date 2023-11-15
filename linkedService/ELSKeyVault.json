@@ -1,0 +1,10 @@
+{
+	"name": "ELSKeyVault",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		}
+	}
+}

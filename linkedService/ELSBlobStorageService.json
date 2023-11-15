@@ -7,7 +7,7 @@
 			"connectionString": {
 				"type": "AzureKeyVaultSecret",
 				"store": {
-					"referenceName": "ELSKeyVaultService",
+					"referenceName": "ELSKeyVault",
 					"type": "LinkedServiceReference"
 				},
 				"secretName": "els-storageacc-connectionstring"

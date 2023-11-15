@@ -14,7 +14,7 @@
 			}
 		},
 		"connectVia": {
-			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"referenceName": "Pricing-ADFIR-RSL-EUW",
 			"type": "IntegrationRuntimeReference"
 		}
 	}

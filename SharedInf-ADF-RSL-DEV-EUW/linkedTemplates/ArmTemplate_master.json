@@ -1,0 +1,98 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
+		},
+		"ELSFileServerConnection_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
+		},
+		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
+			"type": "string",
+			"defaultValue": "els-storageacc-connectionstring"
+		},
+		"ELSFileServerConnection_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock"
+		},
+		"ELSFileServerConnection_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
+		},
+		"ELSKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"ELSKeyVaultService_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2018-02-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"ELSFileServerConnection_password": {
+						"value": "[parameters('ELSFileServerConnection_password')]"
+					},
+					"ELSKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"ELSKeyVaultService_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ELSKeyVaultService_properties_typeProperties_baseUrl')]"
+					},
+					"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"
+					},
+					"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
+						"value": "[parameters('ELSBlobStorageService_properties_typeProperties_connectionString_secretName')]"
+					},
+					"ELSFileServerConnection_properties_typeProperties_host": {
+						"value": "[parameters('ELSFileServerConnection_properties_typeProperties_host')]"
+					},
+					"ELSFileServerConnection_properties_typeProperties_userId": {
+						"value": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}

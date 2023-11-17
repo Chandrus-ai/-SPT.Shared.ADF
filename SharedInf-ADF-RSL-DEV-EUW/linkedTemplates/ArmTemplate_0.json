@@ -314,7 +314,7 @@
 				"description": "Pipeline created to transfer Trax data to on prem",
 				"activities": [
 					{
-						"name": "ELS File Transfer Job",
+						"name": "ELS File Transfer",
 						"type": "Copy",
 						"dependsOn": [],
 						"policy": {

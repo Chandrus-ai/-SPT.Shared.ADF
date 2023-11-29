@@ -116,6 +116,116 @@
 								"parameters": {}
 							}
 						]
+					},
+					{
+						"name": "Move File",
+						"description": "Move File to processed folder",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "ELS File Transfer",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "DelimitedTextSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"wildcardFolderPath": "TraxData",
+									"wildcardFileName": "*.csv",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "ProcessedTraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					},
+					{
+						"name": "Delete Processed File",
+						"type": "Delete",
+						"dependsOn": [
+							{
+								"activity": "Move File",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"logStorageSettings": {
+								"linkedServiceName": {
+									"referenceName": "ELSBlobStorageService",
+									"type": "LinkedServiceReference"
+								}
+							},
+							"enableLogging": true,
+							"storeSettings": {
+								"type": "AzureBlobStorageReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							}
+						}
 					}
 				],
 				"policy": {
@@ -125,7 +235,102 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/TraxData')]",
-				"[concat(variables('factoryId'), '/datasets/TraxDataToMainframe')]"
+				"[concat(variables('factoryId'), '/datasets/TraxDataToMainframe')]",
+				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]",
+				"[concat(variables('factoryId'), '/linkedServices/ELSBlobStorageService')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ProcessedTraxData')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSBlobStorageService",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"folderPath": "Processed",
+						"container": "data"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "branchCode",
+						"type": "String"
+					},
+					{
+						"name": "branchName",
+						"type": "String"
+					},
+					{
+						"name": "clientName",
+						"type": "String"
+					},
+					{
+						"name": "lotNo",
+						"type": "String"
+					},
+					{
+						"name": "dispatched",
+						"type": "String"
+					},
+					{
+						"name": "createdUpdated",
+						"type": "String"
+					},
+					{
+						"name": "boxSets",
+						"type": "String"
+					},
+					{
+						"name": "cartons",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP4",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP1",
+						"type": "String"
+					},
+					{
+						"name": "cartonsIcon",
+						"type": "String"
+					},
+					{
+						"name": "pallets",
+						"type": "String"
+					},
+					{
+						"name": "dimensions",
+						"type": "String"
+					},
+					{
+						"name": "weight",
+						"type": "String"
+					},
+					{
+						"name": "comments",
+						"type": "String"
+					},
+					{
+						"name": "lotNoBoxSet",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSBlobStorageService')]"
 			]
 		},
 		{

@@ -10,7 +10,6 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
-				"fileName": "trax.csv",
 				"folderPath": "Processed",
 				"container": "data"
 			},

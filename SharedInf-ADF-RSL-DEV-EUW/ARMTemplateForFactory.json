@@ -155,7 +155,7 @@
 								"type": "DelimitedTextSink",
 								"storeSettings": {
 									"type": "AzureBlobStorageWriteSettings",
-									"copyBehavior": "PreserveHierarchy"
+									"copyBehavior": "MergeFiles"
 								},
 								"formatSettings": {
 									"type": "DelimitedTextWriteSettings",
@@ -254,6 +254,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobStorageLocation",
+						"fileName": "trax_\" + formatDateTime(utcnow(), 'yyyyMMdd_HHmmss') + \".csv",
 						"folderPath": "Processed",
 						"container": "data"
 					},

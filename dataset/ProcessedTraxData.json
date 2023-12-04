@@ -10,10 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
-				"fileName": {
-					"value": "\"trax_\" + formatDateTime(utcnow(), 'yyyyMMdd_HHmmss') + \".csv",
-					"type": "Expression"
-				},
+				"fileName": "trax_\" + formatDateTime(utcnow(), 'yyyyMMdd_HHmmss') + \".csv",
 				"folderPath": "Processed",
 				"container": "data"
 			},

@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "AzureKeyVault",
 		"typeProperties": {
-			"baseUrl": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+			"baseUrl": "https://elskv-rsl-pp-euw.vault.azure.net/"
 		}
 	}
 }

@@ -5,9 +5,6 @@
 		"factoryName": {
 			"value": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"ELSFileServerConnection_password": {
-			"value": ""
-		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"value": "els-storageacc-connectionstring"
 		},
@@ -18,9 +15,6 @@
 			"value": "next-plc\\SVC-SPT-ADF-ELS-QA"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
-		},
-		"ELSKeyVaultService_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {

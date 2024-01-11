@@ -7,15 +7,7 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"ELSFileServerConnection_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
-		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
-		},
-		"ELSKeyVaultService_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
@@ -57,19 +49,6 @@
 				"type": "AzureKeyVault",
 				"typeProperties": {
 					"baseUrl": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/ELSKeyVaultService')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureKeyVault",
-				"typeProperties": {
-					"baseUrl": "[parameters('ELSKeyVaultService_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []
@@ -173,8 +152,12 @@
 					"host": "[parameters('ELSFileServerConnection_properties_typeProperties_host')]",
 					"userId": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]",
 					"password": {
-						"type": "SecureString",
-						"value": "[parameters('ELSFileServerConnection_password')]"
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "ELSKeyVault",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "ADF-ServiceAccountPassword"
 					}
 				},
 				"connectVia": {
@@ -183,7 +166,8 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/Pricing-ADFIR-RSL-EUW')]"
+				"[concat(variables('factoryId'), '/integrationRuntimes/Pricing-ADFIR-RSL-EUW')]",
+				"[concat(variables('factoryId'), '/linkedServices/ELSKeyVault')]"
 			]
 		},
 		{
@@ -585,8 +569,7 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/TraxData')]",
 				"[concat(variables('factoryId'), '/datasets/TraxDataToMainframe')]",
-				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]",
-				"[concat(variables('factoryId'), '/linkedServices/ELSBlobStorageService')]"
+				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]"
 			]
 		},
 		{

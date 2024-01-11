@@ -1,0 +1,23 @@
+    jobs:
+      - job: BuildDataFactory
+        variables:
+          buildConfiguration: 'Release'
+
+        pool:
+          vmImage: 'ubuntu-latest'
+
+        steps:
+        
+        - task: CopyFiles@2
+          displayName: 'Copy Files to: $(build.artifactstagingdirectory)'
+          inputs:
+            SourceFolder: '$(Build.SourcesDirectory)/SharedInf-ADF-RSL-DEV-EUW'
+            Contents: '**'
+            TargetFolder: '$(Build.ArtifactStagingDirectory)/drop'
+  
+        - task: PublishBuildArtifacts@1
+          displayName: 'Publish Artifact: drop'
+          inputs:
+            PathtoPublish: "$(Build.ArtifactStagingDirectory)/drop"
+            ArtifactName: "$(Build.BuildId)"
+            publishLocation: container

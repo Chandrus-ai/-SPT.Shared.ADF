@@ -9,7 +9,7 @@
 			"password": {
 				"type": "AzureKeyVaultSecret",
 				"store": {
-					"referenceName": "ELSKeyVault",
+					"referenceName": "ShareAzureKeyVault",
 					"type": "LinkedServiceReference"
 				},
 				"secretName": "ADF-ServiceAccountPassword"

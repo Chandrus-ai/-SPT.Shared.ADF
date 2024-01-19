@@ -132,12 +132,12 @@
 					}
 				},
 				"connectVia": {
-					"referenceName": "Pricing-ADFIR-RSL-EUW",
+					"referenceName": "SharedInf-ADFIR-RSL-EUW",
 					"type": "IntegrationRuntimeReference"
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/Pricing-ADFIR-RSL-EUW')]",
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
 				"[concat(variables('factoryId'), '/linkedServices/ELSKeyVault')]"
 			]
 		},
@@ -161,12 +161,12 @@
 					}
 				},
 				"connectVia": {
-					"referenceName": "Pricing-ADFIR-RSL-EUW",
+					"referenceName": "SharedInf-ADFIR-RSL-EUW",
 					"type": "IntegrationRuntimeReference"
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/Pricing-ADFIR-RSL-EUW')]",
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
 				"[concat(variables('factoryId'), '/linkedServices/SharedAzureKeyVault')]"
 			]
 		},

@@ -5,7 +5,7 @@
 		"type": "FileServer",
 		"typeProperties": {
 			"host": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock",
-			"userId": "next-plc\\SVC-SPT-ADF-ELS-QA",
+			"userId": "next-plc\\SVC-SPT-ADF-ELS-PP",
 			"password": {
 				"type": "AzureKeyVaultSecret",
 				"store": {

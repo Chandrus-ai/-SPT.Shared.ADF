@@ -34,12 +34,12 @@ stages:
       - ${{ if eq(parameters.stage, 'Pre-Prod') }}:
           - template: "Templates/Deploy.yml"
             parameters:
-              azureSubscription: "ExportLogisticsSystem-Spn-RSL-PREPROD"
+              azureSubscription: "SharedInf-Spn-RSL-PREPROD"
               environment: "ELSADF-PreProd"
 
  
       - ${{ if eq(parameters.stage, 'Prod') }}:
           - template: "Templates/Deploy.yml"
             parameters:
-              azureSubscription: "ExportLogisticsSystem-Spn-RSL-PROD"
+              azureSubscription: "SharedInf-Spn-RSL-PROD"
               environment: "ELSADF-Prod" 

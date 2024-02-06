@@ -1,24 +1,17 @@
 {
 	"name": "ELSFileServerConnection",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "FileServer",
 		"typeProperties": {
-			"host": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock",
+			"host": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP",
 			"userId": "next-plc\\SVC-SPT-ADF-ELS-PP",
-			"password": {
-				"type": "AzureKeyVaultSecret",
-				"store": {
-					"referenceName": "SharedAzureKeyVault",
-					"type": "LinkedServiceReference"
-				},
-				"secretName": "ADF-ServiceAccountPassword"
-			}
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI2NGNmMmU1OC05MTQxLTQzM2MtOWYzYS01MTAzMmI1MzVjZTEiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
 		},
 		"connectVia": {
 			"referenceName": "SharedInf-ADFIR-RSL-EUW",
 			"type": "IntegrationRuntimeReference"
 		}
-	},
-	"type": "Microsoft.DataFactory/factories/linkedservices"
+	}
 }

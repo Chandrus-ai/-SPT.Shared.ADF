@@ -58,7 +58,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "TraxDataToMainframe",
+						"referenceName": "TransferToMainframe",
 						"type": "DatasetReference"
 					}
 				]

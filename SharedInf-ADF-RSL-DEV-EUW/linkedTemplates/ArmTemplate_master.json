@@ -13,15 +13,19 @@
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
 			"type": "string",
-			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock"
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
 			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PP"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
@@ -30,10 +34,6 @@
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
-		},
-		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"containerUri": {
 			"type": "string",
@@ -65,11 +65,11 @@
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
 					},
-					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
-						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"
-					},
 					"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"
 					},
 					"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 						"value": "[parameters('ELSBlobStorageService_properties_typeProperties_connectionString_secretName')]"

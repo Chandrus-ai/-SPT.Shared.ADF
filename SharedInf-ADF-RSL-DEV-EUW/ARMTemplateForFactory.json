@@ -13,15 +13,19 @@
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
 			"type": "string",
-			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock"
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
 			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PP"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
@@ -30,10 +34,6 @@
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
-		},
-		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		}
 	},
 	"variables": {
@@ -103,7 +103,7 @@
 						],
 						"outputs": [
 							{
-								"referenceName": "TraxDataToMainframe",
+								"referenceName": "TransferToMainframe",
 								"type": "DatasetReference",
 								"parameters": {}
 							}
@@ -221,7 +221,7 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/TraxData')]",
-				"[concat(variables('factoryId'), '/datasets/TraxDataToMainframe')]",
+				"[concat(variables('factoryId'), '/datasets/TransferToMainframe')]",
 				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]"
 			]
 		},
@@ -512,6 +512,19 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/SharedAzureKeyVault')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
@@ -590,17 +603,30 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SharedAzureKeyVault')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"name": "[concat(parameters('factoryName'), '/TransferToMainframe')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSFileServerConnection",
+					"type": "LinkedServiceReference"
+				},
 				"annotations": [],
-				"type": "AzureKeyVault",
+				"type": "DelimitedText",
 				"typeProperties": {
-					"baseUrl": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
-				}
+					"location": {
+						"type": "FileServerLocation"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
+			]
 		}
 	]
 }

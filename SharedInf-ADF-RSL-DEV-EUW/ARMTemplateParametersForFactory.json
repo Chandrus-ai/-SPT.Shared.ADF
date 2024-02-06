@@ -9,22 +9,22 @@
 			"value": "els-storageacc-connectionstring"
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
-			"value": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock"
+			"value": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
-			"value": "next-plc\\SVC-SPT-ADF-ELS-QA"
+			"value": "next-plc\\SVC-SPT-ADF-ELS-PP"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
-		},
-		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		}
 	}
 }

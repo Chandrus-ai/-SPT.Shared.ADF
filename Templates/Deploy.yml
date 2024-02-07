@@ -24,14 +24,6 @@ jobs:
                 buildType: 'current'
                 downloadType: 'single'
                 downloadPath: '$(System.ArtifactsDirectory)'
-            - task: AzurePowerShell@5
-              displayName: 'Stop Triggers'
-              inputs:
-                azureSubscription: ${{parameters.azureSubscription}}
-                ScriptType: 'FilePath'
-                ScriptPath: '$(System.ArtifactsDirectory)/$(Build.BuildId)/Scripts/SetADFTriggersState.ps1'
-                ScriptArguments: '-DataFactoryName "$(DataFactoryName)"  -DataFactoryResourceGroupName "$(ResourceGroupName)" -ReleaseIdentifier $(Build.BuildId) -State "Stop" -armTemplate $(System.ArtifactsDirectory)/$(Build.BuildId)/ARMTemplateForFactory.json '
-                azurePowerShellVersion: 'LatestVersion' 
             - task: AzureResourceGroupDeployment@2
               inputs:
                 azureSubscription: ${{parameters.azureSubscription}}
@@ -43,11 +35,3 @@ jobs:
                 csmParametersFile: '$(System.ArtifactsDirectory)/$(Build.BuildId)/ARMTemplateParametersForFactory.json'
                 overrideParameters: '-factoryName "$(DataFactoryName)" -ELSKeyVault_properties_typeProperties_baseUrl "$(KeyVaultUrl)" -SharedAzureKeyVault_properties_typeProperties_baseUrl "$(SharedKeyVaultUrl)" -ELSFileServerConnection_properties_typeProperties_userId "$(ServiceAccountName)" -ELSFileServerConnection_properties_typeProperties_host "$(FileServerConnectionString)" -ELSBlobTrigger_properties_typeProperties_scope "$(BlobTriggerConnectionString)" -Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId "$(ADFIRConnectionString)"'
                 deploymentMode: 'Incremental'
-            - task: AzurePowerShell@5
-              displayName: 'Restart Triggers'
-              inputs:
-                azureSubscription: ${{parameters.azureSubscription}}
-                ScriptType: 'FilePath'
-                ScriptPath: '$(System.ArtifactsDirectory)/$(Build.BuildId)/Scripts/SetADFTriggersState.ps1'
-                ScriptArguments: '-DataFactoryName "$(DataFactoryName)"  -DataFactoryResourceGroupName "$(ResourceGroupName)" -ReleaseIdentifier $(Build.BuildId) -State "StartPriorEnabled" -armTemplate $(System.ArtifactsDirectory)/$(Build.BuildId)/ARMTemplateForFactory.json '
-                azurePowerShellVersion: 'LatestVersion'  

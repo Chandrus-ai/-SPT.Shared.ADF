@@ -7,17 +7,21 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"ELSFileServerConnection_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
+		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
 			"defaultValue": "els-storageacc-connectionstring"
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
 			"type": "string",
-			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\sitedrv\\BusinessAreas\\Imp-Ntn\\Export-PRNs\\Upload-LOTs"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
 			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PP"
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PROD"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
@@ -61,6 +65,9 @@
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
+					},
+					"ELSFileServerConnection_password": {
+						"value": "[parameters('ELSFileServerConnection_password')]"
 					},
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"

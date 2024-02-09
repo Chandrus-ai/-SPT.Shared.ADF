@@ -7,17 +7,21 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"ELSFileServerConnection_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
+		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
 			"defaultValue": "els-storageacc-connectionstring"
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
 			"type": "string",
-			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\sitedrv\\BusinessAreas\\Imp-Ntn\\Export-PRNs\\Upload-LOTs"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
 			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PP"
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PROD"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
@@ -323,6 +327,32 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/TransferToMainframe')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSFileServerConnection",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "FileServerLocation"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/TraxData')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -480,12 +510,8 @@
 					"host": "[parameters('ELSFileServerConnection_properties_typeProperties_host')]",
 					"userId": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]",
 					"password": {
-						"type": "AzureKeyVaultSecret",
-						"store": {
-							"referenceName": "SharedAzureKeyVault",
-							"type": "LinkedServiceReference"
-						},
-						"secretName": "ADF-ServiceAccountPassword"
+						"type": "SecureString",
+						"value": "[parameters('ELSFileServerConnection_password')]"
 					}
 				},
 				"connectVia": {
@@ -494,8 +520,7 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
-				"[concat(variables('factoryId'), '/linkedServices/SharedAzureKeyVault')]"
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
 			]
 		},
 		{
@@ -601,32 +626,6 @@
 				"typeProperties": {}
 			},
 			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TransferToMainframe')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ELSFileServerConnection",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "FileServerLocation"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": []
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
-			]
 		}
 	]
 }

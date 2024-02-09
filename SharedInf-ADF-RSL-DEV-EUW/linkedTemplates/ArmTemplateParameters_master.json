@@ -5,14 +5,17 @@
 		"factoryName": {
 			"value": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"ELSFileServerConnection_password": {
+			"value": ""
+		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"value": "els-storageacc-connectionstring"
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
-			"value": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
+			"value": "\\\\end-ipdf01.next-uk.next.loc\\sitedrv\\BusinessAreas\\Imp-Ntn\\Export-PRNs\\Upload-LOTs"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
-			"value": "next-plc\\SVC-SPT-ADF-ELS-PP"
+			"value": "next-plc\\SVC-SPT-ADF-ELS-PROD"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"

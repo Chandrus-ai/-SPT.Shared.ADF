@@ -17,11 +17,11 @@
 		},
 		"ELSFileServerConnection_properties_typeProperties_host": {
 			"type": "string",
-			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\sitedrv\\BusinessAreas\\Imp-Ntn\\Export-PRNs\\Upload-LOTs"
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
 		},
 		"ELSFileServerConnection_properties_typeProperties_userId": {
 			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-PROD"
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",

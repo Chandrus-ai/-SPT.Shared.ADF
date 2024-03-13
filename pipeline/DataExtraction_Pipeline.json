@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "Db2Source",
-						"query": "SELECT STOCKTAKE_REF as Stocktake_Ref , \n       STOCKTAKE_DESC as Stocktake_Desc , \n       SNAPSHOT_DATE as Snapshot_Date , \n       PRICE_SEASON as Price_Season , \n       CREATED_BY as Created_By ,\n       CREATED_ON as Created_On , \n       STATUS as Status , \n       STATUS_ON as Status_On , \n       BIS_EXTRACT_DATE as BIS_Extract_Date ,\n       SALE_FROM_DATE as Sale_From_Date , \n       SALE_TO_DATE as Sale_To_Date\n  FROM NDRPR.R80800_STOCKTAKE_CONFIG\n WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                      FROM NDRPR.R80060_GLOBAL_PARMSUB\n                     WHERE PARM_TYPE = 'STOCKTAKE' \n                       AND SUBTYPE = 'R80800')\n  ;\n"
+						"query": "SELECT STOCKTAKE_REF as Stocktake_Ref, \n       STOCKTAKE_DESC as Stocktake_Desc, \n       SNAPSHOT_DATE as Snapshot_Date,\n       PRICE_SEASON as Price_Season, \n       CREATED_BY as Created_By,\n       CREATED_ON as Created_On, \n       STATUS as Status, \n       STATUS_ON as Status_On, \n       BIS_EXTRACT_DATE as BIS_Extract_Date,\n       SALE_FROM_DATE as Sale_From_Date, \n       SALE_TO_DATE as Sale_To_Date\n  FROM NDRPR.R80800_STOCKTAKE_CONFIG\n WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                      FROM NDRPR.R80060_GLOBAL_PARMSUB\n                     WHERE PARM_TYPE = 'STOCKTAKE' \n                       AND SUBTYPE = 'R80800')\n  ;\n"
 					},
 					"sink": {
 						"type": "DelimitedTextSink",

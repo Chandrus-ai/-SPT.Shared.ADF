@@ -7,6 +7,9 @@
 		},
 		"annotations": [],
 		"type": "Db2Table",
-		"schema": []
+		"schema": [],
+		"typeProperties": {
+			"schema": "@dataset().SchemaName"
+		}
 	}
 }

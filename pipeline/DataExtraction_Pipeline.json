@@ -185,7 +185,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "query1",
-							"FileName": "R_STOCKTAKE_GET_COUNTREF"
+							"FileName": "R_STOCKTAKE_GET_COUNTREF.csv"
 						}
 					}
 				]

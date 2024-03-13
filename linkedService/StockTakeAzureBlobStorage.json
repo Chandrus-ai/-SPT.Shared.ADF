@@ -1,0 +1,21 @@
+{
+	"name": "StockTakeAzureBlobStorage",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"connectionString": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "ELSKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "els-storageacc-connectionstring"
+			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

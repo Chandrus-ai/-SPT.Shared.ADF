@@ -169,7 +169,7 @@
 					"source": {
 						"type": "Db2Source",
 						"query": {
-							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(LAST_CHANGED_AT)\n                         FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT\n')",
+							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(LAST_CHANGED_AT)\n                         FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'),' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES\n')",
 							"type": "Expression"
 						}
 					},

@@ -5,11 +5,20 @@
 			"referenceName": "StockTakeAzureBlobStorage",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"DirectoryName": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
+				"folderPath": {
+					"value": "@dataset().DirectoryName",
+					"type": "Expression"
+				},
 				"container": "stocktake"
 			},
 			"columnDelimiter": ",",

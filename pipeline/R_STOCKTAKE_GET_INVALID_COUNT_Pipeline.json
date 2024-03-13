@@ -40,17 +40,6 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "Stocktake_Ref",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Stocktake_Ref",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
 									"name": "Branch_Code",
 									"type": "String"
 								},
@@ -62,11 +51,11 @@
 							},
 							{
 								"source": {
-									"name": "Item_RefNo",
+									"name": "Item_Refno",
 									"type": "String"
 								},
 								"sink": {
-									"name": "Item_RefNo",
+									"name": "Item_Refno",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -84,44 +73,11 @@
 							},
 							{
 								"source": {
-									"name": "Book_Qty",
-									"type": "Int32"
+									"name": "Count_On",
+									"type": "DateTime"
 								},
 								"sink": {
-									"name": "Book_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "On_Display_Qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "On_Display_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "In_Transit_Qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "In_Transit_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Offsite_qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "Offsite_qty",
+									"name": "Count_On",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -133,39 +89,6 @@
 								},
 								"sink": {
 									"name": "Count_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Status",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Status",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Book_Created_On",
-									"type": "DateTime"
-								},
-								"sink": {
-									"name": "Book_Created_On",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Count_Received_On",
-									"type": "DateTime"
-								},
-								"sink": {
-									"name": "Count_Received_On",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -207,7 +130,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "query5",
-							"FileName": "R_STOCKTAKE_GET_ITEM.csv"
+							"FileName": "R_STOCKTAKE_GET_INVALID_COUNT.csv"
 						}
 					}
 				]

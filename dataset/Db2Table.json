@@ -5,6 +5,11 @@
 			"referenceName": "SharedDb2Service",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"SchemaName": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Db2Table",
 		"schema": [],

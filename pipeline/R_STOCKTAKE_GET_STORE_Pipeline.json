@@ -256,7 +256,7 @@
 			},
 			"SubType": {
 				"type": "String",
-				"defaultValue": "'R80800'"
+				"defaultValue": "'R80803'"
 			}
 		},
 		"folder": {

@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "Db2Source",
-						"query": "SELECT STOCKTAKE_REF     as \"Stocktake_Ref\" , \r\n       STOCKTAKE_DESC    as \"Stocktake_Desc\" , \r\n       SNAPSHOT_DATE     as \"Snapshot_Date\" , \r\n       PRICE_SEASON      as \"Price_Season\" , \r\n       CREATED_BY        as \"Created_By\" ,\r\n       CREATED_ON        as \"Created_On\" , \r\n       STATUS            as \"Status\" , \r\n       STATUS_ON         as \"Status_On\" , \r\n       BIS_EXTRACT_DATE  as \"BIS_Extract_Date\" ,\r\n       SALE_FROM_DATE    as \"Sale_From_Date\" , \r\n       SALE_TO_DATE      as \"Sale_To_Date\"\r\n  FROM NDRPR.R80800_STOCKTAKE_CONFIG\r\n WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR)\r\n                      FROM NDRPR.R80060_GLOBAL_PARMSUB\r\n                     WHERE PARM_TYPE = 'STOCKTAKE' \r\n                       AND SUBTYPE = 'R80800')\r\n"
+						"query": "SELECT STOCKTAKE_REF     as \"Stocktake_Ref\" , \r\n       STOCKTAKE_DESC    as \"Stocktake_Desc\" , \r\n       SNAPSHOT_DATE     as \"Snapshot_Date\" , \r\n       PRICE_SEASON      as \"Price_Season\" , \r\n       CREATED_BY        as \"Created_By\" ,\r\n       CREATED_ON        as \"Created_On\" , \r\n       STATUS            as \"Status\" , \r\n       STATUS_ON         as \"Status_On\" , \r\n       BIS_EXTRACT_DATE  as \"BIS_Extract_Date\" ,\r\n       SALE_FROM_DATE    as \"Sale_From_Date\" , \r\n       SALE_TO_DATE      as \"Sale_To_Date\"\r\n  FROM R80800_STOCKTAKE_CONFIG\r\n WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR)\r\n                      FROM R80060_GLOBAL_PARMSUB\r\n                     WHERE PARM_TYPE = 'STOCKTAKE' \r\n                       AND SUBTYPE = 'R80800')\r\n"
 					},
 					"sink": {
 						"type": "DelimitedTextSink",

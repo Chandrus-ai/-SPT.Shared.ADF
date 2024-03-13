@@ -158,7 +158,7 @@
 					"source": {
 						"type": "Db2Source",
 						"query": {
-							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(LAST_CHANGED_AT)\n                         FROM ', pipeline().parameters.SchemaName, '.R80805_STOCKTAKE_ITEMS)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'),' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80805_STOCKTAKE_ITEMS \n')",
+							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(COUNT_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80810_STOCKTAKE_INVALID_COUNT)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'),' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80810_STOCKTAKE_INVALID_COUNT \n')",
 							"type": "Expression"
 						}
 					},
@@ -225,7 +225,7 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query4",
+							"DirectoryName": "query5",
 							"FileName": "count.csv"
 						}
 					}

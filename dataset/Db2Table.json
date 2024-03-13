@@ -1,0 +1,12 @@
+{
+	"name": "Db2Table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SharedDb2Service",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Db2Table",
+		"schema": []
+	}
+}

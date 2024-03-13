@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "Db2Source",
-						"query": "SELECT STOCKTAKE_REF as Stocktake_Ref, STOCKTAKE_DESC as Stocktake_Desc, SNAPSHOT_DATE as Snapshot_Date, PRICE_SEASON as Price_Season, CREATED_BY as Created_By, CREATED_ON as Created_On, STATUS as Status, STATUS_ON as Status_On, BIS_EXTRACT_DATE as BIS_Extract_Date, SALE_FROM_DATE as Sale_From_Date, SALE_TO_DATE as Sale_To_Date FROM R80800_STOCKTAKE_CONFIG WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR) FROM R80060_GLOBAL_PARMSUB WHERE PARM_TYPE = 'STOCKTAKE' AND SUBTYPE = 'R80800');\n"
+						"query": "SELECT STOCKTAKE_REF as Stocktake_Ref, STOCKTAKE_DESC as Stocktake_Desc, SNAPSHOT_DATE as Snapshot_Date, PRICE_SEASON as Price_Season, CREATED_BY as Created_By, CREATED_ON as Created_On, STATUS as Status, STATUS_ON as Status_On, BIS_EXTRACT_DATE as BIS_Extract_Date, SALE_FROM_DATE as Sale_From_Date, SALE_TO_DATE as Sale_To_Date FROM R80800_STOCKTAKE_CONFIG WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR) FROM R80060_GLOBAL_PARMSUB WHERE PARM_TYPE = 'STOCKTAKE' AND SUBTYPE = 'R80800')"
 					},
 					"sink": {
 						"type": "DelimitedTextSink",

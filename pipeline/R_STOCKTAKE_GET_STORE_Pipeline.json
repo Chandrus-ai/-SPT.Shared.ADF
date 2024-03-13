@@ -51,55 +51,11 @@
 							},
 							{
 								"source": {
-									"name": "Stocktake_Desc",
+									"name": "Branch_Code",
 									"type": "String"
 								},
 								"sink": {
-									"name": "Stocktake_Desc",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Snapshot_Date",
-									"type": "DateTime"
-								},
-								"sink": {
-									"name": "Snapshot_Date",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Price_Season",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Price_Season",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Created_By",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Created_By",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Created_On",
-									"type": "DateTime"
-								},
-								"sink": {
-									"name": "Created_On",
+									"name": "Branch_Code",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -117,11 +73,22 @@
 							},
 							{
 								"source": {
-									"name": "Status_On",
+									"name": "Auth_By",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Auth_By",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Auth_On",
 									"type": "DateTime"
 								},
 								"sink": {
-									"name": "Status_On",
+									"name": "Auth_On",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -139,22 +106,11 @@
 							},
 							{
 								"source": {
-									"name": "Sale_From_Date",
+									"name": "Last_Changed_At",
 									"type": "DateTime"
 								},
 								"sink": {
-									"name": "Sale_From_Date",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Sale_To_Date",
-									"type": "DateTime"
-								},
-								"sink": {
-									"name": "Sale_To_Date",
+									"name": "Last_Changed_At",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -184,7 +140,7 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query1",
+							"DirectoryName": "query2",
 							"FileName": "R_STOCKTAKE_GET_STORE.csv"
 						}
 					}
@@ -213,7 +169,7 @@
 					"source": {
 						"type": "Db2Source",
 						"query": {
-							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(STATUS_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG)\n   WHERE PARM_TYPE = ''', variables('ParamType'), ''' \n     AND SUBTYPE = ''', variables('SubType'), '''; \nSELECT ''', variables('SubType'), ''' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG\n')",
+							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(LAST_CHANGED_AT)\n                         FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT\n')",
 							"type": "Expression"
 						}
 					},
@@ -280,7 +236,7 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query1",
+							"DirectoryName": "query2",
 							"FileName": "count.csv"
 						}
 					}
@@ -290,7 +246,7 @@
 		"parameters": {
 			"SchemaName": {
 				"type": "string",
-				"defaultValue": "NDRDS"
+				"defaultValue": "NDRDJ"
 			}
 		},
 		"variables": {

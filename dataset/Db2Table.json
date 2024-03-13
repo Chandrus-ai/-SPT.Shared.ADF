@@ -7,6 +7,9 @@
 		},
 		"annotations": [],
 		"type": "Db2Table",
-		"schema": []
+		"schema": [],
+		"typeProperties": {
+			"table": "R80800_STOCKTAKE_CONFIG"
+		}
 	}
 }

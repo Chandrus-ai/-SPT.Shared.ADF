@@ -189,12 +189,108 @@
 						}
 					}
 				]
+			},
+			{
+				"name": "Update DB2 and fetch count",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Extract from DB2",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(STATUS_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG)\n   WHERE PARM_TYPE = ', variables('ParamType'), ' \n     AND SUBTYPE = ', variables('SubType'), '; \nSELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG\n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "SOURCE_TABLE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SOURCE_TABLE",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TOTAL_ROWS",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TOTAL_ROWS",
+									"type": "String",
+									"physicalType": "String"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Db2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": {
+								"value": "@pipeline().parameters.SchemaName",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "StockTakeBlob",
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": "query1",
+							"FileName": "count.csv"
+						}
+					}
+				]
 			}
 		],
 		"parameters": {
 			"SchemaName": {
 				"type": "string",
-				"defaultValue": "NDRDJ"
+				"defaultValue": "NDRDS"
 			}
 		},
 		"variables": {

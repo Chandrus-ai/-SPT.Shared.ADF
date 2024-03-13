@@ -1,5 +1,5 @@
 {
-	"name": "R_STOCKTAKE_GET_ADJUSTMENTS_Pipeline",
+	"name": "GET_ADJUSTMENTS_Pipeline",
 	"properties": {
 		"activities": [
 			{

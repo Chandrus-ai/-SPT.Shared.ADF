@@ -302,7 +302,7 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query2",
+							"DirectoryName": "query3",
 							"FileName": "count.csv"
 						}
 					}

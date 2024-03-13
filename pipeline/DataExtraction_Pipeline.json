@@ -25,7 +25,8 @@
 					"sink": {
 						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "AzureBlobStorageWriteSettings"
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "MergeFiles"
 						},
 						"formatSettings": {
 							"type": "DelimitedTextWriteSettings",
@@ -36,6 +37,129 @@
 					"enableStaging": false,
 					"translator": {
 						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Stocktake_Ref",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Stocktake_Ref",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Stocktake_Desc",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Stocktake_Desc",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Snapshot_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Snapshot_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Price_Season",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Price_Season",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Created_By",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Created_By",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Created_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Created_On",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Status_On",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BIS_Extract_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "BIS_Extract_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Sale_From_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Sale_From_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Sale_To_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Sale_To_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							}
+						],
 						"typeConversion": true,
 						"typeConversionSettings": {
 							"allowDataTruncation": true,
@@ -58,7 +182,10 @@
 				"outputs": [
 					{
 						"referenceName": "StockTakeBlob",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": "stocktake_config"
+						}
 					}
 				]
 			}

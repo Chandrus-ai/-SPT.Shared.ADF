@@ -1,5 +1,5 @@
 {
-	"name": "R_STOCKTAKE_GET_STORE_Pipeline",
+	"name": "GET_STORE_Pipeline",
 	"properties": {
 		"activities": [
 			{

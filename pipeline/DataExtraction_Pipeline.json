@@ -45,7 +45,10 @@
 						"referenceName": "Db2Table",
 						"type": "DatasetReference",
 						"parameters": {
-							"SchemaName": "NDRDJ"
+							"SchemaName": {
+								"value": "@pipeline().parameters.SchemaName",
+								"type": "Expression"
+							}
 						}
 					}
 				],
@@ -57,6 +60,12 @@
 				]
 			}
 		],
+		"parameters": {
+			"SchemaName": {
+				"type": "string",
+				"defaultValue": "NDRDJ"
+			}
+		},
 		"folder": {
 			"name": "Stock Planning/Stock Take"
 		},

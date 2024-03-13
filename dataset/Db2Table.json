@@ -7,13 +7,18 @@
 		},
 		"parameters": {
 			"SchemaName": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "NDRDJ"
 			}
 		},
 		"annotations": [],
 		"type": "Db2Table",
 		"schema": [],
 		"typeProperties": {
+			"schema": {
+				"value": "@dataset().SchemaName",
+				"type": "Expression"
+			},
 			"table": "R80800_STOCKTAKE_CONFIG"
 		}
 	}

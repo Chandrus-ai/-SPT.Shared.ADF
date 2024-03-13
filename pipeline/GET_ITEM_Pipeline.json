@@ -1,5 +1,5 @@
 {
-	"name": "R_STOCKTAKE_GET_ITEM_Pipeline",
+	"name": "GET_ITEM_Pipeline",
 	"properties": {
 		"activities": [
 			{

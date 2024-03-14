@@ -206,7 +206,10 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query6",
+							"DirectoryName": {
+								"value": "@concat('query6', pipeline().RunId)",
+								"type": "Expression"
+							},
 							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.csv"
 						}
 					}
@@ -302,7 +305,10 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query6",
+							"DirectoryName": {
+								"value": "@concat('query6', pipeline().RunId)",
+								"type": "Expression"
+							},
 							"FileName": "count.csv"
 						}
 					}

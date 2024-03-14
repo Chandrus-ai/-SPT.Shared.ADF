@@ -51,88 +51,11 @@
 							},
 							{
 								"source": {
-									"name": "Branch_Code",
+									"name": "Item_Refno",
 									"type": "String"
 								},
 								"sink": {
-									"name": "Branch_Code",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Item_RefNo",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Item_RefNo",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Option_Number",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Option_Number",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Book_Qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "Book_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "On_Display_Qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "On_Display_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "In_Transit_Qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "In_Transit_Qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Offsite_qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "Offsite_qty",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "Count_Qty",
-									"type": "Int32"
-								},
-								"sink": {
-									"name": "Count_Qty",
+									"name": "Item_Refno",
 									"type": "String",
 									"physicalType": "String"
 								}
@@ -150,33 +73,77 @@
 							},
 							{
 								"source": {
-									"name": "Book_Created_On",
+									"name": "BIS_Extract_Date",
 									"type": "DateTime"
 								},
 								"sink": {
-									"name": "Book_Created_On",
+									"name": "BIS_Extract_Date",
 									"type": "String",
 									"physicalType": "String"
 								}
 							},
 							{
 								"source": {
-									"name": "Count_Received_On",
-									"type": "DateTime"
+									"name": "Company",
+									"type": "String"
 								},
 								"sink": {
-									"name": "Count_Received_On",
+									"name": "Company",
 									"type": "String",
 									"physicalType": "String"
 								}
 							},
 							{
 								"source": {
-									"name": "BIS_Extract_Date",
+									"name": "Chain",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Chain",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Product_Group",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Product_Group",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Subgroup",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Subgroup",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Partner_Code",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Partner_Code",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Last_Changed_At",
 									"type": "DateTime"
 								},
 								"sink": {
-									"name": "BIS_Extract_Date",
+									"name": "Last_Changed_At",
 									"type": "String",
 									"physicalType": "String"
 								}

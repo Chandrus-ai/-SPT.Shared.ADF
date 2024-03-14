@@ -83,11 +83,11 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline1_copy3",
+				"name": "Execute GET_ITEM_Pipeline",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "Execute Pipeline1_copy4",
+						"activity": "Execute GET_INVALID_COUNT_Pipeline",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -99,7 +99,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"referenceName": "GET_ITEM_Pipeline",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
@@ -112,7 +112,7 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline1_copy4",
+				"name": "Execute GET_INVALID_COUNT_Pipeline",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
@@ -128,7 +128,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"referenceName": "GET_INVALID_COUNT_Pipeline",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
@@ -141,11 +141,11 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline1_copy5",
+				"name": "Execute GET_STORE_Pipeline",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "Execute Pipeline1_copy3",
+						"activity": "Execute GET_ITEM_Pipeline",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -157,7 +157,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"referenceName": "GET_STORE_Pipeline",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,

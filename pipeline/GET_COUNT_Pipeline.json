@@ -206,7 +206,10 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query3",
+							"DirectoryName": {
+								"value": "@concat('query3', pipeline().RunId)",
+								"type": "Expression"
+							},
 							"FileName": "R_STOCKTAKE_GET_COUNT.csv"
 						}
 					}

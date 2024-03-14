@@ -27,14 +27,7 @@
 			{
 				"name": "Execute GET_COUNTREF_Pipeline",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "Execute GET_ADJUSTMENTS_Pipeline",
-						"dependencyConditions": [
-							"Completed"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},
@@ -56,14 +49,7 @@
 			{
 				"name": "Execute GET_COUNT_Pipeline",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "Execute GET_COUNTREF_Pipeline",
-						"dependencyConditions": [
-							"Completed"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},
@@ -114,14 +100,7 @@
 			{
 				"name": "Execute GET_INVALID_COUNT_Pipeline",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "Execute GET_COUNT_Pipeline",
-						"dependencyConditions": [
-							"Completed"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},

@@ -71,14 +71,7 @@
 			{
 				"name": "Execute GET_ITEM_Pipeline",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "Execute GET_INVALID_COUNT_Pipeline",
-						"dependencyConditions": [
-							"Completed"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},
@@ -122,14 +115,7 @@
 			{
 				"name": "Execute GET_STORE_Pipeline",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "Execute GET_ITEM_Pipeline",
-						"dependencyConditions": [
-							"Completed"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},

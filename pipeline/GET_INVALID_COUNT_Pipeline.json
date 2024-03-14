@@ -129,7 +129,10 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query5",
+							"DirectoryName": {
+								"value": "@concat('query5', pipeline().RunId)",
+								"type": "Expression"
+							},
 							"FileName": "R_STOCKTAKE_GET_INVALID_COUNT.csv"
 						}
 					}
@@ -225,7 +228,10 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query5",
+							"DirectoryName": {
+								"value": "@concat('query5', pipeline().RunId)",
+								"type": "Expression"
+							},
 							"FileName": "count.csv"
 						}
 					}

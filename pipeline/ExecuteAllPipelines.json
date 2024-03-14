@@ -25,7 +25,7 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline1_copy1",
+				"name": "Execute Pipeline2",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
@@ -41,7 +41,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"referenceName": "GET_COUNTREF_Pipeline",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
@@ -58,7 +58,7 @@
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "Execute Pipeline1_copy1",
+						"activity": "Execute Pipeline2",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -117,6 +117,35 @@
 				"dependsOn": [
 					{
 						"activity": "Execute Pipeline1_copy2",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"SchemaName": {
+							"value": "@pipeline().parameters.SchemaName",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "Execute Pipeline1_copy5",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Execute Pipeline1_copy3",
 						"dependencyConditions": [
 							"Completed"
 						]

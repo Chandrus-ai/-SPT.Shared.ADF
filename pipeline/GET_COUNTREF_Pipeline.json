@@ -184,7 +184,10 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "query1",
+							"DirectoryName": {
+								"value": "@concat('query1', pipeline().RunId)",
+								"type": "Expression"
+							},
 							"FileName": "R_STOCKTAKE_GET_COUNTREF.csv"
 						}
 					}

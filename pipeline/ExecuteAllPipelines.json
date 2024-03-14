@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Execute Pipeline1",
+				"name": "Execute GET_ADJUSTMENTS_Pipeline",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -25,11 +25,11 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline2",
+				"name": "Execute GET_COUNTREF_Pipeline",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "Execute Pipeline1",
+						"activity": "Execute GET_ADJUSTMENTS_Pipeline",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -54,11 +54,11 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline1_copy2",
+				"name": "Execute GET_COUNT_Pipeline",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "Execute Pipeline2",
+						"activity": "Execute GET_COUNTREF_Pipeline",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -70,7 +70,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"referenceName": "GET_COUNT_Pipeline",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
@@ -116,7 +116,7 @@
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "Execute Pipeline1_copy2",
+						"activity": "Execute GET_COUNT_Pipeline",
 						"dependencyConditions": [
 							"Completed"
 						]

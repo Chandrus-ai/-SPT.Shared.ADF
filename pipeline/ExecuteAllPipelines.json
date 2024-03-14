@@ -3,23 +3,19 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Data flow1",
-				"type": "ExecuteDataFlow",
+				"name": "Execute Pipeline1",
+				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
 					"secureInput": false
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"compute": {
-						"coreCount": 8,
-						"computeType": "General"
+					"pipeline": {
+						"referenceName": "GET_ADJUSTMENTS_Pipeline",
+						"type": "PipelineReference"
 					},
-					"traceLevel": "Fine"
+					"waitOnCompletion": true
 				}
 			}
 		],

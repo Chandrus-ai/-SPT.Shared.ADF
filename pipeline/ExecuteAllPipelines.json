@@ -135,6 +135,7 @@
 				}
 			}
 		],
+		"concurrency": 1,
 		"parameters": {
 			"SchemaName": {
 				"type": "string",

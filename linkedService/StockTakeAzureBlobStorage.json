@@ -7,10 +7,10 @@
 			"connectionString": {
 				"type": "AzureKeyVaultSecret",
 				"store": {
-					"referenceName": "ELSKeyVault",
+					"referenceName": "StockPlanningKeyVault",
 					"type": "LinkedServiceReference"
 				},
-				"secretName": "els-storageacc-connectionstring"
+				"secretName": "sp-storageacc-connectionstring"
 			}
 		},
 		"connectVia": {

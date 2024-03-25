@@ -1,9 +1,0 @@
-{
-	"name": "InvalidReasonCode_Pipeline",
-	"properties": {
-		"folder": {
-			"name": "Customs/Stock Balance"
-		},
-		"annotations": []
-	}
-}

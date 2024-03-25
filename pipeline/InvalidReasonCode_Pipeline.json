@@ -23,7 +23,11 @@
 						"type": "AzureSqlSink",
 						"writeBehavior": "upsert",
 						"upsertSettings": {
-							"useTempDB": true
+							"useTempDB": true,
+							"keys": [
+								"Code",
+								"Type"
+							]
 						},
 						"sqlWriterUseTableLock": false,
 						"disableMetricsCollection": false

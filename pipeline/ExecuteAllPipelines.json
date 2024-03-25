@@ -140,9 +140,6 @@
 			"SchemaName": {
 				"type": "string",
 				"defaultValue": "NDRDS"
-			},
-			"MasterPipelineId": {
-				"type": "string"
 			}
 		},
 		"folder": {

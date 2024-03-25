@@ -8,7 +8,7 @@
 		"parameters": {
 			"SchemaName": {
 				"type": "string",
-				"defaultValue": "NDRDS"
+				"defaultValue": "NDRDA"
 			}
 		},
 		"annotations": [],

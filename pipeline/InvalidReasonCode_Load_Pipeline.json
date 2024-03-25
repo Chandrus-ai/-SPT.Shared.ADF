@@ -4,7 +4,7 @@
 		"description": "Pipeline to load invalid reason codes from DB2 to SQL Server",
 		"activities": [
 			{
-				"name": "Copy Invalid COde Data",
+				"name": "Copy Invalid Code Data",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {

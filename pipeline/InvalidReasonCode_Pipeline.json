@@ -1,0 +1,10 @@
+{
+	"name": "InvalidReasonCode_Pipeline",
+	"properties": {
+		"description": "Pipeline to transfer Invalid Reason Code data from DB2 to Azure SQL",
+		"folder": {
+			"name": "Customs/StockBalance"
+		},
+		"annotations": []
+	}
+}

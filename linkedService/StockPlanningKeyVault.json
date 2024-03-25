@@ -1,0 +1,10 @@
+{
+	"name": "StockPlanningKeyVault",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
+		}
+	}
+}

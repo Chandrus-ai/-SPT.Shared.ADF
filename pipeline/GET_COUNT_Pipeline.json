@@ -1,0 +1,339 @@
+{
+	"name": "GET_COUNT_Pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "Extract from DB2",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('SELECT STOCKTAKE_REF       as \"Stocktake_Ref\" , \n       BRANCH_CODE         as \"Branch_Code\" , \n       ITEM_REFNO          as \"Item_RefNo\" , \n       OPTION_NUMBER       as \"Option_Number\" , \n       BOOK_QTY            as \"Book_Qty\" , \n       ON_DISPLAY_QTY      as \"On_Display_Qty\" , \n       IN_TRANSIT_QTY      as \"In_Transit_Qty\" ,\n       OFFSITE_QTY         as \"Offsite_qty\" , \n       COUNT_QTY           as \"Count_Qty\" , \n       STATUS              as \"Status\" , \n       BOOK_CREATED_ON     as \"Book_Created_On\" ,\n       COUNT_RECEIVED_ON   as \"Count_Received_On\" , \n       BIS_EXTRACT_DATE    as \"BIS_Extract_Date\"\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT\n WHERE BOOK_CREATED_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                            FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                           WHERE PARM_TYPE = ', variables('ParamType'),' \n                             AND SUBTYPE = ', variables('SubType'),')\n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".csv"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Stocktake_Ref",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Stocktake_Ref",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Branch_Code",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Branch_Code",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Item_RefNo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Item_RefNo",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Option_Number",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Option_Number",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Book_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Book_Qty",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "On_Display_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "On_Display_Qty",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "In_Transit_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "In_Transit_Qty",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Offsite_qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Offsite_qty",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Count_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Count_Qty",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Book_Created_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Book_Created_On",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Count_Received_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Count_Received_On",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BIS_Extract_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "BIS_Extract_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Db2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": {
+								"value": "@pipeline().parameters.SchemaName",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "StockTakeBlob",
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": {
+								"value": "@concat('query3', pipeline().RunId)",
+								"type": "Expression"
+							},
+							"FileName": "R_STOCKTAKE_GET_COUNT.csv"
+						}
+					}
+				]
+			},
+			{
+				"name": "Update DB2 and fetch count",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Extract from DB2",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(BOOK_CREATED_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT \n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "SOURCE_TABLE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SOURCE_TABLE",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TOTAL_ROWS",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TOTAL_ROWS",
+									"type": "String",
+									"physicalType": "String"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Db2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": {
+								"value": "@pipeline().parameters.SchemaName",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "StockTakeBlob",
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": {
+								"value": "@concat('query3', pipeline().RunId)",
+								"type": "Expression"
+							},
+							"FileName": "count.csv"
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"SchemaName": {
+				"type": "string",
+				"defaultValue": "NDRDS"
+			}
+		},
+		"variables": {
+			"ParamType": {
+				"type": "String",
+				"defaultValue": "'STOCKTAKE'"
+			},
+			"SubType": {
+				"type": "String",
+				"defaultValue": "'R80802'"
+			}
+		},
+		"folder": {
+			"name": "Stock Planning/Stock Take"
+		},
+		"annotations": []
+	}
+}

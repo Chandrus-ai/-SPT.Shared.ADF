@@ -1,0 +1,317 @@
+{
+	"name": "GET_COUNTREF_Pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "Extract from DB2",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('SELECT STOCKTAKE_REF     as \"Stocktake_Ref\" , \n       STOCKTAKE_DESC    as \"Stocktake_Desc\" , \n       SNAPSHOT_DATE     as \"Snapshot_Date\" , \n       PRICE_SEASON      as \"Price_Season\" , \n       CREATED_BY        as \"Created_By\" ,\n       CREATED_ON        as \"Created_On\" , \n       STATUS            as \"Status\" , \n       STATUS_ON         as \"Status_On\" , \n       BIS_EXTRACT_DATE  as \"BIS_Extract_Date\" ,\n       SALE_FROM_DATE    as \"Sale_From_Date\" , \n       SALE_TO_DATE      as \"Sale_To_Date\"\n  FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG\n WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                      FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                     WHERE PARM_TYPE = ', variables('ParamType'),' AND SUBTYPE = ', variables('SubType'),')\n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".csv"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Stocktake_Ref",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Stocktake_Ref",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Stocktake_Desc",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Stocktake_Desc",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Snapshot_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Snapshot_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Price_Season",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Price_Season",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Created_By",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Created_By",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Created_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Created_On",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Status_On",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BIS_Extract_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "BIS_Extract_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Sale_From_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Sale_From_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Sale_To_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Sale_To_Date",
+									"type": "String",
+									"physicalType": "String"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Db2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": {
+								"value": "@pipeline().parameters.SchemaName",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "StockTakeBlob",
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": {
+								"value": "@concat('query1', pipeline().RunId)",
+								"type": "Expression"
+							},
+							"FileName": "R_STOCKTAKE_GET_COUNTREF.csv"
+						}
+					}
+				]
+			},
+			{
+				"name": "Update DB2 and fetch count",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Extract from DB2",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(STATUS_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG)\n   WHERE PARM_TYPE = ', variables('ParamType'), ' \n     AND SUBTYPE = ', variables('SubType'), '; \nSELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG\n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "SOURCE_TABLE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SOURCE_TABLE",
+									"type": "String",
+									"physicalType": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TOTAL_ROWS",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TOTAL_ROWS",
+									"type": "String",
+									"physicalType": "String"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Db2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": {
+								"value": "@pipeline().parameters.SchemaName",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "StockTakeBlob",
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": {
+								"value": "@concat('query1', pipeline().RunId)",
+								"type": "Expression"
+							},
+							"FileName": "count.csv"
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"SchemaName": {
+				"type": "string",
+				"defaultValue": "NDRDS"
+			}
+		},
+		"variables": {
+			"ParamType": {
+				"type": "String",
+				"defaultValue": "'STOCKTAKE'"
+			},
+			"SubType": {
+				"type": "String",
+				"defaultValue": "'R80800'"
+			}
+		},
+		"folder": {
+			"name": "Stock Planning/Stock Take"
+		},
+		"annotations": []
+	}
+}

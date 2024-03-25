@@ -1,7 +1,7 @@
 {
-	"name": "Discrepancy_Load_Pipeline",
+	"name": "InvalidReasonCode_Load_Pipeline",
 	"properties": {
-		"description": "Pipeline to load discrepancies from DB2 to SQL Server",
+		"description": "Pipeline to load invalid reason codes from DB2 to SQL Server",
 		"activities": [
 			{
 				"name": "Copy data1",
@@ -40,7 +40,7 @@
 						"referenceName": "Db2Table",
 						"type": "DatasetReference",
 						"parameters": {
-							"SchemaName": "NDRDS"
+							"SchemaName": "NDRDA"
 						}
 					}
 				],

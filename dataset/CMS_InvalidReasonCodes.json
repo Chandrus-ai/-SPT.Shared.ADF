@@ -3,7 +3,10 @@
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "AzureSqlDatabase1",
-			"type": "LinkedServiceReference"
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"Trusted_Connection": "True"
+			}
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",

@@ -273,7 +273,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": {
-								"value": "@concat('query4', pipeline().RunId)",
+								"value": "@concat('query4-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
 							"FileName": "count.csv"

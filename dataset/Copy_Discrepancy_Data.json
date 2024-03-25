@@ -59,7 +59,7 @@
 		],
 		"typeProperties": {
 			"schema": "dbo",
-			"table": "Discrepancies"
+			"table": "InvalidReasonCodes"
 		}
 	}
 }

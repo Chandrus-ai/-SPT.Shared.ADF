@@ -7,9 +7,17 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"Db2LinkedService_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'Db2LinkedService'"
+		},
 		"ELSFileServerConnection_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
+		},
+		"SharedDb2Service_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
@@ -26,10 +34,6 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
-		},
-		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
@@ -473,6 +477,25 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/Db2LinkedService')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "Db2",
+				"typeProperties": {
+					"connectionString": "[parameters('Db2LinkedService_connectionString')]"
+				},
+				"connectVia": {
+					"referenceName": "SharedInf-ADFIR-RSL-EUW",
+					"type": "IntegrationRuntimeReference"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobStorageService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -537,17 +560,23 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SharedAzureKeyVault')]",
+			"name": "[concat(parameters('factoryName'), '/SharedDb2Service')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"type": "AzureKeyVault",
+				"type": "Db2",
 				"typeProperties": {
-					"baseUrl": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
+					"connectionString": "[parameters('SharedDb2Service_connectionString')]"
+				},
+				"connectVia": {
+					"referenceName": "SharedInf-ADFIR-RSL-EUW",
+					"type": "IntegrationRuntimeReference"
 				}
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobTrigger')]",

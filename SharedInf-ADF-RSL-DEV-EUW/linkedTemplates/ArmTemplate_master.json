@@ -7,9 +7,17 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"Db2LinkedService_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'Db2LinkedService'"
+		},
 		"ELSFileServerConnection_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
+		},
+		"SharedDb2Service_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
@@ -26,10 +34,6 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
-		},
-		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
@@ -66,14 +70,17 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"Db2LinkedService_connectionString": {
+						"value": "[parameters('Db2LinkedService_connectionString')]"
+					},
 					"ELSFileServerConnection_password": {
 						"value": "[parameters('ELSFileServerConnection_password')]"
 					},
+					"SharedDb2Service_connectionString": {
+						"value": "[parameters('SharedDb2Service_connectionString')]"
+					},
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
-					},
-					"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-						"value": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
 					},
 					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"

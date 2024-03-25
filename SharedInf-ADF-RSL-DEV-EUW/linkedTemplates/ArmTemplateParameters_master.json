@@ -5,7 +5,13 @@
 		"factoryName": {
 			"value": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"Db2LinkedService_connectionString": {
+			"value": ""
+		},
 		"ELSFileServerConnection_password": {
+			"value": ""
+		},
+		"SharedDb2Service_connectionString": {
 			"value": ""
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
@@ -19,9 +25,6 @@
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
-		},
-		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"

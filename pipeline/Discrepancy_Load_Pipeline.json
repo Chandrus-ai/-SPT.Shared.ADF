@@ -1,0 +1,10 @@
+{
+	"name": "Discrepancy_Load_Pipeline",
+	"properties": {
+		"description": "Pipeline to load discrepancies from DB2 to SQL Server",
+		"folder": {
+			"name": "Customs/Stock Balance"
+		},
+		"annotations": []
+	}
+}

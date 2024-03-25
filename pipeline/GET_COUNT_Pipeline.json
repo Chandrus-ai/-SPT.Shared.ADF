@@ -207,7 +207,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": {
-								"value": "@concat('query3', pipeline().RunId)",
+								"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
 							"FileName": "R_STOCKTAKE_GET_COUNT.csv"

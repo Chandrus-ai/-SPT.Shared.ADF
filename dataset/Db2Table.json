@@ -19,7 +19,7 @@
 				"value": "@dataset().SchemaName",
 				"type": "Expression"
 			},
-			"table": ""
+			"table": "R80800_STOCKTAKE_CONFIG"
 		}
 	}
 }

@@ -46,7 +46,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "Copy_Discrepancy_Data",
+						"referenceName": "CMS_InvalidReasonCodes",
 						"type": "DatasetReference"
 					}
 				]

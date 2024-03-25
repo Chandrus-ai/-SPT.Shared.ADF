@@ -1,5 +1,5 @@
 {
-	"name": "Copy_Discrepancy_Data",
+	"name": "CMS_InvalidReasonCodes",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "AzureSqlDatabase1",

@@ -17,9 +17,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "AzureSqlSource",
-						"queryTimeout": "02:00:00",
-						"partitionOption": "None"
+						"type": "Db2Source"
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -29,6 +27,52 @@
 					"enableStaging": false,
 					"translator": {
 						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "REASON_CODE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Code",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "SOURCE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "WAREHOUSE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Warehouse",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TRANSMISSION_DATE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstAddedDate",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								}
+							}
+						],
 						"typeConversion": true,
 						"typeConversionSettings": {
 							"allowDataTruncation": true,
@@ -38,8 +82,11 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "CMS_InvalidReasonCodes",
-						"type": "DatasetReference"
+						"referenceName": "Db2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": "NDRDA"
+						}
 					}
 				],
 				"outputs": [

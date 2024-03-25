@@ -11,6 +11,9 @@
 				"defaultValue": "NDRDS"
 			}
 		},
+		"folder": {
+			"name": "Stock Take"
+		},
 		"annotations": [],
 		"type": "Db2Table",
 		"schema": [],

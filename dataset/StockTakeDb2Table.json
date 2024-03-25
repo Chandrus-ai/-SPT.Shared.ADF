@@ -12,7 +12,7 @@
 			}
 		},
 		"folder": {
-			"name": "Stock Take"
+			"name": "Stock Planning/Stock Take"
 		},
 		"annotations": [],
 		"type": "Db2Table",

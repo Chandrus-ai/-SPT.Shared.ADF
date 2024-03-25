@@ -19,7 +19,7 @@
 				"value": "@dataset().SchemaName",
 				"type": "Expression"
 			},
-			"table": "R80800_STOCKTAKE_CONFIG"
+			"table": "R80534_CMS_REASON_CODE_ERR"
 		}
 	}
 }

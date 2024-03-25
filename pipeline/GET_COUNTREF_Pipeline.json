@@ -169,7 +169,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "Db2Table",
+						"referenceName": "StockTakeDb2Table",
 						"type": "DatasetReference",
 						"parameters": {
 							"SchemaName": {
@@ -268,7 +268,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "Db2Table",
+						"referenceName": "StockTakeDb2Table",
 						"type": "DatasetReference",
 						"parameters": {
 							"SchemaName": {

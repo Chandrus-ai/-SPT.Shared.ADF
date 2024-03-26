@@ -16,7 +16,8 @@
 		],
 		"type": "BlobEventsTrigger",
 		"typeProperties": {
-			"blobPathBeginsWith": "/stocktake/blobs/",
+			"blobPathBeginsWith": "/stocktake/blobs/trigger",
+			"blobPathEndsWith": ".csv",
 			"ignoreEmptyBlobs": false,
 			"scope": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/StockPlanning-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/spstrsldeveuw",
 			"events": [

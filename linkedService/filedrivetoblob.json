@@ -1,0 +1,17 @@
+{
+	"name": "filedrivetoblob",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"connectionString": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "ELSKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "els-storageacc-connectionstring"
+			}
+		}
+	}
+}

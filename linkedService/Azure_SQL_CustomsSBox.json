@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
-			"connectionString": "Integrated Security=False;Encrypt=False;TrustServerCertificate=true;Connection Timeout=30;Data Source=customssql.database.windows.net;Initial Catalog=StockBalanceDB2;User ID=cmsadmin",
+			"connectionString": "Integrated Security=False;Encrypt=False;Connection Timeout=30;Data Source=customssql.database.windows.net;Initial Catalog=StockBalanceDB2;User ID=cmsadmin;TrustServerCertificate=true",
 			"password": {
 				"type": "AzureKeyVaultSecret",
 				"store": {

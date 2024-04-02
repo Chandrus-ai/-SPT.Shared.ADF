@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
-			"connectionString": "Integrated Security=False;Encrypt=True;connection timeout=300;Data Source=customssql.database.windows.net;Initial Catalog=StockBalanceDB;User ID=cmsadmin;TrustServerCertificate=true",
+			"connectionString": "Integrated Security=False;Encrypt=false;connection timeout=300;Data Source=customssql.database.windows.net;Initial Catalog=StockBalanceDB;User ID=cmsadmin;Trusted_connection=false",
 			"password": {
 				"type": "AzureKeyVaultSecret",
 				"store": {
@@ -13,10 +13,6 @@
 				},
 				"secretName": "SqlAdminPassword"
 			}
-		},
-		"connectVia": {
-			"referenceName": "SharedInf-ADFIR-RSL-EUW",
-			"type": "IntegrationRuntimeReference"
 		}
 	}
 }

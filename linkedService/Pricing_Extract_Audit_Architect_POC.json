@@ -1,0 +1,17 @@
+{
+	"name": "Pricing_Extract_Audit_Architect_POC",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Abrar\\restrict_test",
+			"userId": "next-plc\\MASHAIk",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIzOTczYmRkMi1lODZkLTQyNjItOGYzMi05MDM0MjY4Y2QwMTYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

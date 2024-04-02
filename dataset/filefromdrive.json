@@ -1,0 +1,18 @@
+{
+	"name": "filefromdrive",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Pricing_Extract_Audit_Architect_POC",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"fileName": "nimbusfeed.txt"
+			}
+		},
+		"schema": {}
+	}
+}

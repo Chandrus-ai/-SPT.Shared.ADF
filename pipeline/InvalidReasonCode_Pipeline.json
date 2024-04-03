@@ -19,9 +19,14 @@
 						"type": "Db2Source"
 					},
 					"sink": {
-						"type": "AzureSqlSink",
-						"writeBehavior": "insert",
-						"sqlWriterUseTableLock": false
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "FlattenHierarchy"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings"
+						}
 					},
 					"enableStaging": false,
 					"translator": {
@@ -34,8 +39,7 @@
 								},
 								"sink": {
 									"name": "Code",
-									"type": "String",
-									"physicalType": "nvarchar"
+									"type": "String"
 								}
 							},
 							{
@@ -45,8 +49,7 @@
 								},
 								"sink": {
 									"name": "Type",
-									"type": "String",
-									"physicalType": "nvarchar"
+									"type": "String"
 								}
 							},
 							{
@@ -56,8 +59,7 @@
 								},
 								"sink": {
 									"name": "Warehouse",
-									"type": "String",
-									"physicalType": "nvarchar"
+									"type": "String"
 								}
 							},
 							{
@@ -67,16 +69,10 @@
 								},
 								"sink": {
 									"name": "FirstAddedDate",
-									"type": "DateTime",
-									"physicalType": "datetime2"
+									"type": "DateTime"
 								}
 							}
-						],
-						"typeConversion": true,
-						"typeConversionSettings": {
-							"allowDataTruncation": true,
-							"treatBooleanAsNumber": false
-						}
+						]
 					}
 				},
 				"inputs": [
@@ -87,7 +83,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "Az_Sql_InvalidReasonCodes",
+						"referenceName": "InvalidCodesSink",
 						"type": "DatasetReference"
 					}
 				]

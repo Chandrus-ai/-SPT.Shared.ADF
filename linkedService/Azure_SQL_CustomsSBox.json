@@ -13,6 +13,10 @@
 				},
 				"secretName": "SqlAdminPassword"
 			}
+		},
+		"connectVia": {
+			"referenceName": "SQLServerIR",
+			"type": "IntegrationRuntimeReference"
 		}
 	}
 }

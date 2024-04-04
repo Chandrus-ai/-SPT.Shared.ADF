@@ -29,23 +29,12 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "REASON_CODE",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Code",
-									"type": "String",
-									"physicalType": "nvarchar"
-								}
-							},
-							{
-								"source": {
 									"name": "SOURCE",
 									"type": "String"
 								},
 								"sink": {
 									"name": "Type",
-									"type": "String",
+									"type": "nvarchar",
 									"physicalType": "nvarchar"
 								}
 							},
@@ -69,6 +58,17 @@
 									"name": "FirstAddedDate",
 									"type": "DateTime",
 									"physicalType": "datetime2"
+								}
+							},
+							{
+								"source": {
+									"name": "REASON_CODE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Code",
+									"type": "nvarchar",
+									"physicalType": "nvarchar"
 								}
 							}
 						],

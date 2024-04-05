@@ -16,8 +16,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "Db2Source",
-						"query": "SELECT TRANSMISSION_DATE as FirstAddedDate, SOURCE as Type, REASON_CODE as Code, WAREHOUSE as Warehouse\n  FROM NDRDA.R80534_CMS_REASON_CODE_ERR  "
+						"type": "Db2Source"
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -30,7 +29,7 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "CODE",
+									"name": "REASON_CODE",
 									"type": "String"
 								},
 								"sink": {
@@ -41,7 +40,7 @@
 							},
 							{
 								"source": {
-									"name": "TYPE",
+									"name": "SOURCE",
 									"type": "String"
 								},
 								"sink": {
@@ -63,7 +62,7 @@
 							},
 							{
 								"source": {
-									"name": "FIRSTADDEDDATE",
+									"name": "TRANSMISSION_DATE",
 									"type": "String"
 								},
 								"sink": {
@@ -92,8 +91,65 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "Adftest task",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('SELECT STOCKTAKE_REF       as \"Stocktake_Ref\" , \n       BRANCH_CODE         as \"Branch_Code\" , \n       ITEM_REFNO          as \"Item_RefNo\" , \n       OPTION_NUMBER       as \"Option_Number\" , \n       BOOK_QTY            as \"Book_Qty\" , \n       ON_DISPLAY_QTY      as \"On_Display_Qty\" , \n       IN_TRANSIT_QTY      as \"In_Transit_Qty\" ,\n       OFFSITE_QTY         as \"Offsite_qty\" , \n       COUNT_QTY           as \"Count_Qty\" , \n       STATUS              as \"Status\" , \n       BOOK_CREATED_ON     as \"Book_Created_On\" ,\n       COUNT_RECEIVED_ON   as \"Count_Received_On\" , \n       BIS_EXTRACT_DATE    as \"BIS_Extract_Date\"\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT\n WHERE BOOK_CREATED_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                            FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                           WHERE PARM_TYPE = ', variables('ParamType'),' \n                             AND SUBTYPE = ', variables('SubType'),')\n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "AzureSqlSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "StockTakeDb2Table",
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": "NDRDS"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "AzureSqlCusomsADF",
+						"type": "DatasetReference"
+					}
+				]
 			}
 		],
+		"parameters": {
+			"SchemaName": {
+				"type": "string",
+				"defaultValue": "NDRDS"
+			}
+		},
 		"folder": {
 			"name": "Customs/Stock Balance"
 		},

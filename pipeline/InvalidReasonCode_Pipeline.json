@@ -16,7 +16,8 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "Db2Source"
+						"type": "Db2Source",
+						"query": "SELECT TRANSMISSION_DATE as FirstAddedDate, SOURCE as Type, REASON_CODE as Code, WAREHOUSE as Warehouse\n  FROM NDRDA.R80534_CMS_REASON_CODE_ERR  "
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -29,12 +30,23 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "SOURCE",
+									"name": "CODE",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Code",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TYPE",
 									"type": "String"
 								},
 								"sink": {
 									"name": "Type",
-									"type": "nvarchar",
+									"type": "String",
 									"physicalType": "nvarchar"
 								}
 							},
@@ -51,24 +63,13 @@
 							},
 							{
 								"source": {
-									"name": "TRANSMISSION_DATE",
+									"name": "FIRSTADDEDDATE",
 									"type": "String"
 								},
 								"sink": {
 									"name": "FirstAddedDate",
 									"type": "DateTime",
 									"physicalType": "datetime2"
-								}
-							},
-							{
-								"source": {
-									"name": "REASON_CODE",
-									"type": "String"
-								},
-								"sink": {
-									"name": "Code",
-									"type": "nvarchar",
-									"physicalType": "nvarchar"
 								}
 							}
 						],

@@ -16,9 +16,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "AzureSqlSource",
-						"queryTimeout": "02:00:00",
-						"partitionOption": "None"
+						"type": "Db2Source"
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -95,7 +93,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "AzureSqlCusomsADF",
+						"referenceName": "DB2_InvalidReasonCode",
 						"type": "DatasetReference"
 					}
 				],

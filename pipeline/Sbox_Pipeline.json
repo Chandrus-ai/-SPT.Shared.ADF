@@ -22,8 +22,16 @@
 					},
 					"sink": {
 						"type": "AzureSqlSink",
-						"writeBehavior": "insert",
-						"sqlWriterUseTableLock": false
+						"writeBehavior": "upsert",
+						"upsertSettings": {
+							"useTempDB": false,
+							"keys": [
+								"Amount",
+								"Type"
+							]
+						},
+						"sqlWriterUseTableLock": false,
+						"disableMetricsCollection": false
 					},
 					"enableStaging": false,
 					"translator": {
@@ -36,7 +44,7 @@
 									"physicalType": "int"
 								},
 								"sink": {
-									"name": "Total",
+									"name": "Amount",
 									"type": "Int32",
 									"physicalType": "int"
 								}
@@ -48,7 +56,7 @@
 									"physicalType": "nchar"
 								},
 								"sink": {
-									"name": "Fromtable",
+									"name": "Type",
 									"type": "String",
 									"physicalType": "nchar"
 								}

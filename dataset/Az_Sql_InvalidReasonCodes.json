@@ -2,7 +2,7 @@
 	"name": "Az_Sql_InvalidReasonCodes",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "AzureSql_Customs_Dev",
+			"referenceName": "Azure_SQL_CustomsSBox",
 			"type": "LinkedServiceReference"
 		},
 		"folder": {

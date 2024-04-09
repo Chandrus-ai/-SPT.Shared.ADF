@@ -125,37 +125,19 @@
 						"type": "Db2Source"
 					},
 					"sink": {
-						"type": "AzureSqlSink",
-						"writeBehavior": "insert",
-						"sqlWriterUseTableLock": false
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
 					},
 					"enableStaging": false,
 					"translator": {
 						"type": "TabularTranslator",
-						"mappings": [
-							{
-								"source": {
-									"name": "SOURCE",
-									"type": "String"
-								},
-								"sink": {
-									"name": "src",
-									"type": "String",
-									"physicalType": "nchar"
-								}
-							},
-							{
-								"source": {
-									"name": "WAREHOUSE",
-									"type": "String"
-								},
-								"sink": {
-									"name": "warehouse",
-									"type": "String",
-									"physicalType": "nchar"
-								}
-							}
-						],
 						"typeConversion": true,
 						"typeConversionSettings": {
 							"allowDataTruncation": true,
@@ -171,7 +153,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "AzureSqlSbox_dataset",
+						"referenceName": "DelimitedText1",
 						"type": "DatasetReference"
 					}
 				]

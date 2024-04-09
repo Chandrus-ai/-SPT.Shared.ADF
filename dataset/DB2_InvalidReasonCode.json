@@ -2,7 +2,7 @@
 	"name": "DB2_InvalidReasonCode",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "SharedDb2Service",
+			"referenceName": "Db2LinkedService",
 			"type": "LinkedServiceReference"
 		},
 		"folder": {

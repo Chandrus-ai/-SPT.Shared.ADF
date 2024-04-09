@@ -4,10 +4,10 @@
 		"annotations": [],
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
-			"connectionString": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=customssql.database.windows.net;Initial Catalog=StockBalanceDB;TrustServerCertificate=true"
+			"connectionString": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=customssql.database.windows.net;Initial Catalog=StockBalanceDB"
 		},
 		"connectVia": {
-			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"referenceName": "SQLServerIR",
 			"type": "IntegrationRuntimeReference"
 		}
 	}

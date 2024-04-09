@@ -16,9 +16,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "AzureSqlSource",
-						"queryTimeout": "02:00:00",
-						"partitionOption": "None"
+						"type": "Db2Source"
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -31,21 +29,8 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "count",
-									"type": "Int32",
-									"physicalType": "int"
-								},
-								"sink": {
-									"name": "Total",
-									"type": "Int32",
-									"physicalType": "int"
-								}
-							},
-							{
-								"source": {
-									"name": "type",
-									"type": "String",
-									"physicalType": "nchar"
+									"name": "REASON_CODE",
+									"type": "String"
 								},
 								"sink": {
 									"name": "Fromtable",
@@ -63,7 +48,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "AzureSqlSbox_dataset",
+						"referenceName": "DB2_InvalidReasonCode",
 						"type": "DatasetReference"
 					}
 				],

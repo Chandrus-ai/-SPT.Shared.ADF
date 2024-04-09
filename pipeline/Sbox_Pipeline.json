@@ -39,18 +39,6 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "Id",
-									"type": "Int32",
-									"physicalType": "int"
-								},
-								"sink": {
-									"name": "Id",
-									"type": "Int32",
-									"physicalType": "int"
-								}
-							},
-							{
-								"source": {
 									"name": "Code",
 									"type": "String",
 									"physicalType": "nvarchar"

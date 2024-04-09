@@ -2,7 +2,7 @@
 	"name": "AzureSqlCusomsADF",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "Azure_SQL_CustomsSBox",
+			"referenceName": "AzureSql_Customs_Dev",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
@@ -20,7 +20,7 @@
 		],
 		"typeProperties": {
 			"schema": "dbo",
-			"table": "Adftest"
+			"table": "InvalidReasonCodes"
 		}
 	}
 }

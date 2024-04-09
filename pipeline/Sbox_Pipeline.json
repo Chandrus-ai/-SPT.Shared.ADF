@@ -95,7 +95,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "Az_Sql_InvalidReasonCodes",
+						"referenceName": "AzureSqlCusomsADF",
 						"type": "DatasetReference"
 					}
 				],

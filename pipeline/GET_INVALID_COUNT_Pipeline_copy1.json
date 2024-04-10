@@ -164,15 +164,13 @@
 						}
 					},
 					"sink": {
-						"type": "DelimitedTextSink",
+						"type": "ParquetSink",
 						"storeSettings": {
 							"type": "AzureBlobStorageWriteSettings",
 							"copyBehavior": "PreserveHierarchy"
 						},
 						"formatSettings": {
-							"type": "DelimitedTextWriteSettings",
-							"quoteAllText": true,
-							"fileExtension": ".txt"
+							"type": "ParquetWriteSettings"
 						}
 					},
 					"enableStaging": false,
@@ -223,15 +221,8 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlob",
-						"type": "DatasetReference",
-						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query5-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
-							"FileName": "count.csv"
-						}
+						"referenceName": "StockTakeBlobParq",
+						"type": "DatasetReference"
 					}
 				]
 			}

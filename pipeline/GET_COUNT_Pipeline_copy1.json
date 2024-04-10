@@ -202,7 +202,14 @@
 				"outputs": [
 					{
 						"referenceName": "StockTakeBlobParq",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": {
+								"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
+								"type": "Expression"
+							},
+							"FileName": "R_STOCKTAKE_GET_COUNT.parquet"
+						}
 					}
 				]
 			},
@@ -234,15 +241,13 @@
 						}
 					},
 					"sink": {
-						"type": "DelimitedTextSink",
+						"type": "ParquetSink",
 						"storeSettings": {
 							"type": "AzureBlobStorageWriteSettings",
 							"copyBehavior": "PreserveHierarchy"
 						},
 						"formatSettings": {
-							"type": "DelimitedTextWriteSettings",
-							"quoteAllText": true,
-							"fileExtension": ".txt"
+							"type": "ParquetWriteSettings"
 						}
 					},
 					"enableStaging": false,
@@ -293,13 +298,9 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlob",
+						"referenceName": "StockTakeBlobParq",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
 							"FileName": "count.csv"
 						}
 					}

@@ -210,7 +210,7 @@
 								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
-							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.csv"
+							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.parquet"
 						}
 					}
 				]
@@ -309,7 +309,7 @@
 								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
-							"FileName": "count.csv"
+							"FileName": "count.parquet"
 						}
 					}
 				]

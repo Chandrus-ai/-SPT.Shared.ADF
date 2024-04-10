@@ -34,6 +34,151 @@
 					"enableStaging": false,
 					"translator": {
 						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Stocktake_Ref",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Stocktake_Ref",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "Branch_code",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Branch_code",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "Item_Refno",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Item_Refno",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "Option_Number",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Option_Number",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "Adjustment_type",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Adjustment_type",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "Adjustment_On",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Adjustment_On",
+									"type": "DateTime",
+									"physicalType": "INT_96"
+								}
+							},
+							{
+								"source": {
+									"name": "Adjustment_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Adjustment_Qty",
+									"type": "Int32",
+									"physicalType": "INT_32"
+								}
+							},
+							{
+								"source": {
+									"name": "Old_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Old_Qty",
+									"type": "Int32",
+									"physicalType": "INT_32"
+								}
+							},
+							{
+								"source": {
+									"name": "New_Qty",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "New_Qty",
+									"type": "Int32",
+									"physicalType": "INT_32"
+								}
+							},
+							{
+								"source": {
+									"name": "Adjustment_By",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Adjustment_By",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "Overridden",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Overridden",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "BIS_Extract_Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "BIS_Extract_Date",
+									"type": "DateTime",
+									"physicalType": "INT_96"
+								}
+							},
+							{
+								"source": {
+									"name": "Adjustment_desc",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Adjustment_desc",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							}
+						],
 						"typeConversion": true,
 						"typeConversionSettings": {
 							"allowDataTruncation": true,
@@ -59,7 +204,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": {
-								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
+								"value": "@concat('query6-', 'u')",
 								"type": "Expression"
 							},
 							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.parquet"

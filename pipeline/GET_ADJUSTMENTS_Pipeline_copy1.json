@@ -201,7 +201,13 @@
 				"outputs": [
 					{
 						"referenceName": "StockTakeBlobParq",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": {
+								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			},

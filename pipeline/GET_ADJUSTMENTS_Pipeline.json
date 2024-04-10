@@ -210,7 +210,7 @@
 								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
-							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.parquet"
+							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.csv"
 						}
 					}
 				]

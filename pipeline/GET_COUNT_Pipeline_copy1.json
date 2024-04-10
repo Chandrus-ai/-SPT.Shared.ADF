@@ -302,7 +302,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
-							"FileName": "count.csv"
+							"FileName": "count.parquet"
 						}
 					}
 				]

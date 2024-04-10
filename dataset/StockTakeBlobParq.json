@@ -1,0 +1,29 @@
+{
+	"name": "StockTakeBlobParq",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "StockTakeAzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"DirectoryName": {
+				"type": "string"
+			},
+			"FileName": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "Stock Planning/Stock Take"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}

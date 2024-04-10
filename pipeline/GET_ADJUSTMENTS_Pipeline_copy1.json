@@ -206,7 +206,8 @@
 							"DirectoryName": {
 								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
-							}
+							},
+							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.csv"
 						}
 					}
 				]
@@ -239,15 +240,13 @@
 						}
 					},
 					"sink": {
-						"type": "DelimitedTextSink",
+						"type": "ParquetSink",
 						"storeSettings": {
 							"type": "AzureBlobStorageWriteSettings",
 							"copyBehavior": "PreserveHierarchy"
 						},
 						"formatSettings": {
-							"type": "DelimitedTextWriteSettings",
-							"quoteAllText": true,
-							"fileExtension": ".txt"
+							"type": "ParquetWriteSettings"
 						}
 					},
 					"enableStaging": false,
@@ -298,7 +297,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlob",
+						"referenceName": "StockTakeBlobParq",
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": {

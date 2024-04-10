@@ -204,7 +204,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": {
-								"value": "@concat('query6-', 'u')",
+								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
 							"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.parquet"
@@ -261,7 +261,7 @@
 								"sink": {
 									"name": "SOURCE_TABLE",
 									"type": "String",
-									"physicalType": "String"
+									"physicalType": "UTF8"
 								}
 							},
 							{
@@ -271,8 +271,8 @@
 								},
 								"sink": {
 									"name": "TOTAL_ROWS",
-									"type": "String",
-									"physicalType": "String"
+									"type": "Int32",
+									"physicalType": "INT_32"
 								}
 							}
 						],

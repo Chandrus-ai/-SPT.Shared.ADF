@@ -229,7 +229,8 @@
 							"DirectoryName": {
 								"value": "@concat('query5-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
-							}
+							},
+							"FileName": "count.csv"
 						}
 					}
 				]

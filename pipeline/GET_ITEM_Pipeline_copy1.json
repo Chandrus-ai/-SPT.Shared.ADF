@@ -175,7 +175,7 @@
 								"value": "@concat('query4-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
-							"FileName": "R_STOCKTAKE_GET_ITEM.csv"
+							"FileName": "R_STOCKTAKE_GET_ITEM.parquet"
 						}
 					}
 				]
@@ -272,7 +272,7 @@
 								"value": "@concat('query4-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
-							"FileName": "count.csv"
+							"FileName": "count.parquet"
 						}
 					}
 				]

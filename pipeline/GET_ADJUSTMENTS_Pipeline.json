@@ -309,7 +309,7 @@
 								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
-							"FileName": "count.parquet"
+							"FileName": "count.csv"
 						}
 					}
 				]

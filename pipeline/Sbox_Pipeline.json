@@ -16,7 +16,15 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "Db2Source"
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -81,7 +89,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DB2_InvalidReasonCode",
+						"referenceName": "DelimitedText2",
 						"type": "DatasetReference"
 					}
 				],

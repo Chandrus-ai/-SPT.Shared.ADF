@@ -6,10 +6,10 @@
 		"type": "Db2",
 		"typeProperties": {
 			"connectionString": "server=ibm-emerald.next-uk.next.loc:446;database=DND0;username=SVRC015;packagecollection=ADFRETL;authenticationtype=Basic",
-			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJmZGM0ODJhOC1jYTNiLTRiNzctYWVhYS00YTUzNzZlOTMzZWQiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJjZWYzNWQ2Ni03NjdiLTQxZDgtODg5Yy02OGRjOTgzNThiYjUiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
 		},
 		"connectVia": {
-			"referenceName": "Pricing-ADFIR-RSL-EUW",
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
 			"type": "IntegrationRuntimeReference"
 		}
 	}

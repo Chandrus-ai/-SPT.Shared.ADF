@@ -1,0 +1,26 @@
+{
+	"name": "AzureSqlCusomsADF",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSql_Customs_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Total",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Fromtable",
+				"type": "nchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "InvalidReasonCodes"
+		}
+	}
+}

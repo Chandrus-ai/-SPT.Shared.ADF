@@ -1,0 +1,68 @@
+{
+	"name": "AzureSql_DailyDiscrepancies",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSql_Customs_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Customs/Stock Balance"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PartnerCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Item",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WarehouseOpening",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CMUKReceipts",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CMUKRemovals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CMUKBalance",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "WarehouseBalance",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Difference",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Date",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Discrepancies"
+		}
+	}
+}

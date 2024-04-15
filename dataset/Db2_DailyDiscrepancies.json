@@ -1,0 +1,19 @@
+{
+	"name": "Db2_DailyDiscrepancies",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Db2LinkedService",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Customs/Stock Balance"
+		},
+		"annotations": [],
+		"type": "Db2Table",
+		"schema": [],
+		"typeProperties": {
+			"schema": "NDRDA",
+			"table": "R80533_CMS_STOCK_DIFF"
+		}
+	}
+}

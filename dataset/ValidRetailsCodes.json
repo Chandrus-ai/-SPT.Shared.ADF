@@ -1,0 +1,8 @@
+{
+	"name": "ValidRetailsCodes",
+	"properties": {
+		"annotations": [],
+		"type": "RestResource",
+		"schema": []
+	}
+}

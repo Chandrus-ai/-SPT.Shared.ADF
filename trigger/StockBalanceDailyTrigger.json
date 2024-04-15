@@ -1,0 +1,24 @@
+{
+	"name": "StockBalanceDailyTrigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "DailyDiscrepancies_Pipeline",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Hour",
+				"interval": 24,
+				"startTime": "2024-04-15T06:30:00",
+				"timeZone": "GMT Standard Time"
+			}
+		}
+	}
+}

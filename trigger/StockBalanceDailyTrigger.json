@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "DailyDiscrepancies_Pipeline",
+					"referenceName": "DailyOperations_Pipeline",
 					"type": "PipelineReference"
 				}
 			}

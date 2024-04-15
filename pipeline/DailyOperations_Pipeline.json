@@ -1,5 +1,5 @@
 {
-	"name": "DailyDiscrepancies_Pipeline",
+	"name": "DailyOperations_Pipeline",
 	"properties": {
 		"activities": [
 			{

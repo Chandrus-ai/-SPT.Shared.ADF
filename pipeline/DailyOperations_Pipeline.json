@@ -147,7 +147,13 @@
 				"inputs": [
 					{
 						"referenceName": "Db2_DailyDiscrepancies",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DB2Schema": {
+								"value": "@pipeline().globalParameters.DB2SchemaName",
+								"type": "Expression"
+							}
+						}
 					}
 				],
 				"outputs": [
@@ -310,7 +316,13 @@
 				"inputs": [
 					{
 						"referenceName": "DB2_InvalidReasonCode",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DB2Schema": {
+								"value": "@pipeline().globalParameters.DB2SchemaName",
+								"type": "Expression"
+							}
+						}
 					}
 				],
 				"outputs": [

@@ -1,5 +1,13 @@
 {
 	"name": "SharedInf-ADF-RSL-DEV-EUW",
+	"properties": {
+		"globalParameters": {
+			"DB2SchemaName": {
+				"type": "string",
+				"value": "NDRDA"
+			}
+		}
+	},
 	"location": "westeurope",
 	"identity": {
 		"type": "SystemAssigned",

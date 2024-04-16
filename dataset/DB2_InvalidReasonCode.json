@@ -2,8 +2,14 @@
 	"name": "DB2_InvalidReasonCode",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "Db2LinkedService",
+			"referenceName": "SharedDb2Service",
 			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"DB2Schema": {
+				"type": "string",
+				"defaultValue": "NDRDA"
+			}
 		},
 		"folder": {
 			"name": "Customs/Stock Balance"
@@ -12,7 +18,10 @@
 		"type": "Db2Table",
 		"schema": [],
 		"typeProperties": {
-			"schema": "NDRDA",
+			"schema": {
+				"value": "@dataset().DB2Schema",
+				"type": "Expression"
+			},
 			"table": "R80534_CMS_REASON_CODE_ERR"
 		}
 	}

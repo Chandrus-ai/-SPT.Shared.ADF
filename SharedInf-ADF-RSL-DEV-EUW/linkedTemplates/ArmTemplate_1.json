@@ -1,0 +1,2912 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
+		},
+		"ELSBlobTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+		},
+		"StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+			"type": "string",
+			"defaultValue": "NDRDS"
+		},
+		"StorageTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/StockPlanning-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/spstrsldeveuw"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/StockTakeBlob')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "StockTakeAzureBlobStorage",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"DirectoryName": {
+						"type": "string"
+					},
+					"FileName": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"fileName": {
+							"value": "@dataset().FileName",
+							"type": "Expression"
+						},
+						"folderPath": {
+							"value": "@dataset().DirectoryName",
+							"type": "Expression"
+						},
+						"container": "stocktake"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/StockTakeDb2Table')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SharedDb2Service",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": [],
+				"type": "Db2Table",
+				"schema": [],
+				"typeProperties": {
+					"schema": {
+						"value": "@dataset().SchemaName",
+						"type": "Expression"
+					},
+					"table": ""
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TransferToMainframe')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSFileServerConnection",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "FileServerLocation"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TraxData')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSBlobStorageService",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"folderPath": "TraxData",
+						"container": "data"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "branchCode",
+						"type": "String"
+					},
+					{
+						"name": "branchName",
+						"type": "String"
+					},
+					{
+						"name": "clientName",
+						"type": "String"
+					},
+					{
+						"name": "lotNo",
+						"type": "String"
+					},
+					{
+						"name": "dispatched",
+						"type": "String"
+					},
+					{
+						"name": "createdUpdated",
+						"type": "String"
+					},
+					{
+						"name": "boxSets",
+						"type": "String"
+					},
+					{
+						"name": "cartons",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP4",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP1",
+						"type": "String"
+					},
+					{
+						"name": "cartonsIcon",
+						"type": "String"
+					},
+					{
+						"name": "pallets",
+						"type": "String"
+					},
+					{
+						"name": "dimensions",
+						"type": "String"
+					},
+					{
+						"name": "weight",
+						"type": "String"
+					},
+					{
+						"name": "comments",
+						"type": "String"
+					},
+					{
+						"name": "lotNoBoxSet",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TraxDataToMainframe')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSFileServerConnection",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "FileServerLocation",
+						"folderPath": "QSMQFTP"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/DailyOperations_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Copy Discrepancies",
+						"description": "Copy Daily Discrepancies from NDRDA.R80533_CMS_STOCK_DIFF",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source"
+							},
+							"sink": {
+								"type": "AzureSqlSink",
+								"writeBehavior": "upsert",
+								"upsertSettings": {
+									"useTempDB": true,
+									"keys": [
+										"Date",
+										"Item",
+										"PartnerCode"
+									]
+								},
+								"sqlWriterUseTableLock": false,
+								"disableMetricsCollection": false
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "TP_PARTNER",
+											"type": "String"
+										},
+										"sink": {
+											"name": "PartnerCode",
+											"type": "String",
+											"physicalType": "nvarchar"
+										}
+									},
+									{
+										"source": {
+											"name": "ITEM",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Item",
+											"type": "String",
+											"physicalType": "nvarchar"
+										}
+									},
+									{
+										"source": {
+											"name": "WH_OPENING_BALANCE",
+											"type": "Decimal"
+										},
+										"sink": {
+											"name": "WarehouseOpening",
+											"type": "Int32",
+											"physicalType": "int"
+										}
+									},
+									{
+										"source": {
+											"name": "CMUK_RECEIPTS",
+											"type": "Decimal"
+										},
+										"sink": {
+											"name": "CMUKReceipts",
+											"type": "Int32",
+											"physicalType": "int"
+										}
+									},
+									{
+										"source": {
+											"name": "CMUK_REMOVALS",
+											"type": "Decimal"
+										},
+										"sink": {
+											"name": "CMUKRemovals",
+											"type": "Int32",
+											"physicalType": "int"
+										}
+									},
+									{
+										"source": {
+											"name": "CMUK_CLOSING_BALANCE",
+											"type": "Decimal"
+										},
+										"sink": {
+											"name": "CMUKBalance",
+											"type": "Int32",
+											"physicalType": "int"
+										}
+									},
+									{
+										"source": {
+											"name": "WH_CLOSING_BALANCE",
+											"type": "Decimal"
+										},
+										"sink": {
+											"name": "WarehouseBalance",
+											"type": "Int32",
+											"physicalType": "int"
+										}
+									},
+									{
+										"source": {
+											"name": "DIFFERENCE",
+											"type": "Decimal"
+										},
+										"sink": {
+											"name": "Difference",
+											"type": "Int32",
+											"physicalType": "int"
+										}
+									},
+									{
+										"source": {
+											"name": "TRANSMISSION_DATE",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Date",
+											"type": "DateTime",
+											"physicalType": "datetime2"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "Db2_DailyDiscrepancies",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "AzureSql_DailyDiscrepancies",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					},
+					{
+						"name": "Update Discrepancy Count",
+						"type": "Script",
+						"dependsOn": [
+							{
+								"activity": "Copy Discrepancies",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"linkedServiceName": {
+							"referenceName": "AzureSql_Customs_Dev",
+							"type": "LinkedServiceReference"
+						},
+						"typeProperties": {
+							"scripts": [
+								{
+									"type": "Query",
+									"text": {
+										"value": "DECLARE @i INT = 1;\n\nWHILE @i < 31\nBEGIN\n    DECLARE @DATE DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tDECLARE @TOTALCT INT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\n\tBEGIN\n\t\tIF NOT EXISTS (SELECT 1 FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE) AND @TOTALCT > 0 \n\t\tBEGIN \n\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount, InvalidCount)\n\t\t\tSELECT @DATE, count(*), 0 FROM [dbo].[Discrepancies] WHERE [Date] = @DATE\n\t\tEND\n\t\tELSE\n\t\tBEGIN\n\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\tSET [Date] = @DATE,\n\t\t\t\tTotalValidCount = @TOTALCT,\n\t\t\t\tInvalidCount = 0\n\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
+										"type": "Expression"
+									}
+								}
+							],
+							"scriptBlockExecutionTimeout": "02:00:00"
+						}
+					},
+					{
+						"name": "Delete Expired Discrepancies",
+						"type": "Script",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"linkedServiceName": {
+							"referenceName": "AzureSql_Customs_Dev",
+							"type": "LinkedServiceReference"
+						},
+						"typeProperties": {
+							"scripts": [
+								{
+									"type": "Query",
+									"text": {
+										"value": "-- Keeping the expired data for a week more\nDECLARE @BACKUP_DAYS INT = 37;\n\nDELETE FROM [dbo].[Discrepancies] where [Date] < dateadd(day,datediff(day,@BACKUP_DAYS,GETDATE()),0);",
+										"type": "Expression"
+									}
+								}
+							],
+							"scriptBlockExecutionTimeout": "02:00:00"
+						}
+					},
+					{
+						"name": "Copy Invalid Reason Codes",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source"
+							},
+							"sink": {
+								"type": "AzureSqlSink",
+								"writeBehavior": "upsert",
+								"upsertSettings": {
+									"useTempDB": true,
+									"keys": [
+										"Code",
+										"Type"
+									]
+								},
+								"sqlWriterUseTableLock": false,
+								"disableMetricsCollection": false
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "REASON_CODE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Code",
+											"type": "String",
+											"physicalType": "nvarchar"
+										}
+									},
+									{
+										"source": {
+											"name": "SOURCE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Type",
+											"type": "String",
+											"physicalType": "nvarchar"
+										}
+									},
+									{
+										"source": {
+											"name": "WAREHOUSE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Warehouse",
+											"type": "String",
+											"physicalType": "nvarchar"
+										}
+									},
+									{
+										"source": {
+											"name": "TRANSMISSION_DATE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "FirstAddedDate",
+											"type": "DateTime",
+											"physicalType": "datetime2"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "DB2_InvalidReasonCode",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "Az_Sql_InvalidReasonCodes",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"folder": {
+					"name": "Customs/Stock Balance"
+				},
+				"annotations": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ELS_Filetransfer_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "Pipeline created to transfer Trax data to on prem",
+				"activities": [
+					{
+						"name": "ELS File Transfer",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "DelimitedTextSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"wildcardFolderPath": "TraxData",
+									"wildcardFileName": "*.csv",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "FileServerWriteSettings"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "TransferToMainframe",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					},
+					{
+						"name": "Move File",
+						"description": "Move File to processed folder",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "ELS File Transfer",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "DelimitedTextSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"wildcardFolderPath": "TraxData",
+									"wildcardFileName": "*.csv",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "MergeFiles"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "ProcessedTraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					},
+					{
+						"name": "Delete Processed File",
+						"type": "Delete",
+						"dependsOn": [
+							{
+								"activity": "Move File",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"enableLogging": false,
+							"storeSettings": {
+								"type": "AzureBlobStorageReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/TraxData')]",
+				"[concat(variables('factoryId'), '/datasets/TransferToMainframe')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/GET_ADJUSTMENTS_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Extract from DB2",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('SELECT STOCKTAKE_REF        as \"Stocktake_Ref\" , \n       BRANCH_CODE          as \"Branch_code\" , \n       ITEM_REFNO           as \"Item_Refno\" , \n       OPTION_NUMBER        as \"Option_Number\" , \n       ADJUSTMENT_TYPE      as \"Adjustment_type\" ,\n       ADJUSTMENT_ON        as \"Adjustment_On\" , \n       ADJUSTMENT_QTY       as \"Adjustment_Qty\" , \n       OLD_QTY              as \"Old_Qty\" , \n       NEW_QTY              as \"New_Qty\" ,\n       ADJUSTMENT_BY        as \"Adjustment_By\" , \n       OVERRIDDEN           as \"Overridden\" ,\n       BIS_EXTRACT_DATE     as \"BIS_Extract_Date\" , \n       ADJUSTMENT_DESC      as \"Adjustment_desc\"\n  FROM ', pipeline().parameters.SchemaName, '.R80804_STOCKTAKE_ADJUSTMENTS\n WHERE ADJUSTMENT_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                          FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                         WHERE PARM_TYPE = ', variables('ParamType'), ' \n                           AND SUBTYPE = ', variables('SubType'), ')\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "Stocktake_Ref",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Stocktake_Ref",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Branch_code",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Branch_code",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Item_Refno",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Item_Refno",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Option_Number",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Option_Number",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Adjustment_type",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Adjustment_type",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Adjustment_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Adjustment_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Adjustment_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "Adjustment_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Old_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "Old_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "New_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "New_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Adjustment_By",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Adjustment_By",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Overridden",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Overridden",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "BIS_Extract_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "BIS_Extract_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Adjustment_desc",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Adjustment_desc",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "R_STOCKTAKE_GET_ADJUSTMENTS.csv"
+								}
+							}
+						]
+					},
+					{
+						"name": "Update DB2 and fetch count",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Extract from DB2",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(ADJUSTMENT_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80804_STOCKTAKE_ADJUSTMENTS)\n  WHERE PARM_TYPE = ', variables('ParamType'), ' \n    AND SUBTYPE = ', variables('SubType'), ';\n  SELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80804_STOCKTAKE_ADJUSTMENTS \n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "SOURCE_TABLE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "SOURCE_TABLE",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "TOTAL_ROWS",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "TOTAL_ROWS",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "count.csv"
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"variables": {
+					"ParamType": {
+						"type": "String",
+						"defaultValue": "'STOCKTAKE'"
+					},
+					"SubType": {
+						"type": "String",
+						"defaultValue": "'R80804'"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/StockTakeDb2Table')]",
+				"[concat(variables('factoryId'), '/datasets/StockTakeBlob')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/GET_COUNTREF_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Extract from DB2",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('SELECT STOCKTAKE_REF     as \"Stocktake_Ref\" , \n       STOCKTAKE_DESC    as \"Stocktake_Desc\" , \n       SNAPSHOT_DATE     as \"Snapshot_Date\" , \n       PRICE_SEASON      as \"Price_Season\" , \n       CREATED_BY        as \"Created_By\" ,\n       CREATED_ON        as \"Created_On\" , \n       STATUS            as \"Status\" , \n       STATUS_ON         as \"Status_On\" , \n       BIS_EXTRACT_DATE  as \"BIS_Extract_Date\" ,\n       SALE_FROM_DATE    as \"Sale_From_Date\" , \n       SALE_TO_DATE      as \"Sale_To_Date\"\n  FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG\n WHERE STATUS_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                      FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                     WHERE PARM_TYPE = ', variables('ParamType'),' AND SUBTYPE = ', variables('SubType'),')\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "Stocktake_Ref",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Stocktake_Ref",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Stocktake_Desc",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Stocktake_Desc",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Snapshot_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Snapshot_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Price_Season",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Price_Season",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Created_By",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Created_By",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Created_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Created_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Status",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Status",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Status_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Status_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "BIS_Extract_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "BIS_Extract_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Sale_From_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Sale_From_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Sale_To_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Sale_To_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query1-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "R_STOCKTAKE_GET_COUNTREF.csv"
+								}
+							}
+						]
+					},
+					{
+						"name": "Update DB2 and fetch count",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Extract from DB2",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(STATUS_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG)\n   WHERE PARM_TYPE = ', variables('ParamType'), ' \n     AND SUBTYPE = ', variables('SubType'), '; \nSELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80800_STOCKTAKE_CONFIG\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "SOURCE_TABLE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "SOURCE_TABLE",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "TOTAL_ROWS",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "TOTAL_ROWS",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query1-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "count.csv"
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"variables": {
+					"ParamType": {
+						"type": "String",
+						"defaultValue": "'STOCKTAKE'"
+					},
+					"SubType": {
+						"type": "String",
+						"defaultValue": "'R80800'"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/StockTakeDb2Table')]",
+				"[concat(variables('factoryId'), '/datasets/StockTakeBlob')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/GET_COUNT_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Extract from DB2",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('SELECT STOCKTAKE_REF       as \"Stocktake_Ref\" , \n       BRANCH_CODE         as \"Branch_Code\" , \n       ITEM_REFNO          as \"Item_RefNo\" , \n       OPTION_NUMBER       as \"Option_Number\" , \n       BOOK_QTY            as \"Book_Qty\" , \n       ON_DISPLAY_QTY      as \"On_Display_Qty\" , \n       IN_TRANSIT_QTY      as \"In_Transit_Qty\" ,\n       OFFSITE_QTY         as \"Offsite_qty\" , \n       COUNT_QTY           as \"Count_Qty\" , \n       STATUS              as \"Status\" , \n       BOOK_CREATED_ON     as \"Book_Created_On\" ,\n       COUNT_RECEIVED_ON   as \"Count_Received_On\" , \n       BIS_EXTRACT_DATE    as \"BIS_Extract_Date\"\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT\n WHERE BOOK_CREATED_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                            FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                           WHERE PARM_TYPE = ', variables('ParamType'),' \n                             AND SUBTYPE = ', variables('SubType'),')\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "Stocktake_Ref",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Stocktake_Ref",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Branch_Code",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Branch_Code",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Item_RefNo",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Item_RefNo",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Option_Number",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Option_Number",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Book_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "Book_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "On_Display_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "On_Display_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "In_Transit_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "In_Transit_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Offsite_qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "Offsite_qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Count_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "Count_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Status",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Status",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Book_Created_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Book_Created_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Count_Received_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Count_Received_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "BIS_Extract_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "BIS_Extract_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "R_STOCKTAKE_GET_COUNT.csv"
+								}
+							}
+						]
+					},
+					{
+						"name": "Update DB2 and fetch count",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Extract from DB2",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(BOOK_CREATED_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'), ' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80802_STOCKTAKE_COUNT \n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "SOURCE_TABLE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "SOURCE_TABLE",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "TOTAL_ROWS",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "TOTAL_ROWS",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "count.csv"
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"variables": {
+					"ParamType": {
+						"type": "String",
+						"defaultValue": "'STOCKTAKE'"
+					},
+					"SubType": {
+						"type": "String",
+						"defaultValue": "'R80802'"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/StockTakeDb2Table')]",
+				"[concat(variables('factoryId'), '/datasets/StockTakeBlob')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/GET_INVALID_COUNT_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Extract from DB2",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('SELECT BRANCH_CODE        as \"Branch_Code\" , \n       ITEM_REFNO         as \"Item_Refno\"  , \n       OPTION_NUMBER      as \"Option_Number\" , \n       COUNT_ON           as \"Count_On\" ,\n       COUNT_QTY          as \"Count_Qty\" , \n       BIS_EXTRACT_DATE   as \"BIS_Extract_Date\"\n  FROM ', pipeline().parameters.SchemaName, '.R80810_STOCKTAKE_INVALID_COUNT\n WHERE COUNT_ON > (SELECT TIMESTAMP(VALUE_CHAR)\n                     FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                    WHERE PARM_TYPE = ', variables('ParamType'),' \n                      AND SUBTYPE = ', variables('SubType'),')\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "Branch_Code",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Branch_Code",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Item_Refno",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Item_Refno",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Option_Number",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Option_Number",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Count_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Count_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Count_Qty",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "Count_Qty",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "BIS_Extract_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "BIS_Extract_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query5-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "R_STOCKTAKE_GET_INVALID_COUNT.csv"
+								}
+							}
+						]
+					},
+					{
+						"name": "Update DB2 and fetch count",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Extract from DB2",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(COUNT_ON)\n                         FROM ', pipeline().parameters.SchemaName, '.R80810_STOCKTAKE_INVALID_COUNT)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'),' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80810_STOCKTAKE_INVALID_COUNT \n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "SOURCE_TABLE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "SOURCE_TABLE",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "TOTAL_ROWS",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "TOTAL_ROWS",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query5-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "count.csv"
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"variables": {
+					"ParamType": {
+						"type": "String",
+						"defaultValue": "'STOCKTAKE'"
+					},
+					"SubType": {
+						"type": "String",
+						"defaultValue": "'R80810'"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/StockTakeDb2Table')]",
+				"[concat(variables('factoryId'), '/datasets/StockTakeBlob')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/GET_ITEM_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Extract from DB2",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('SELECT STOCKTAKE_REF      as \"Stocktake_Ref\" , \n       ITEM_REFNO         as \"Item_Refno\" , \n       STATUS             as \"Status\" , \n       BIS_EXTRACT_DATE   as \"BIS_Extract_Date\" , \n       COMPANY            as \"Company\" , \n       CHAIN              as \"Chain\" ,\n       PRODUCT_GROUP      as \"Product_Group\" , \n       SUBGROUP           as \"Subgroup\" ,\n       PARTNER_CODE       as \"Partner_Code\" , \n       LAST_CHANGED_AT    as \"Last_Changed_At\"\n  FROM ', pipeline().parameters.SchemaName, '.R80805_STOCKTAKE_ITEMS\n WHERE LAST_CHANGED_AT > (SELECT TIMESTAMP(VALUE_CHAR)\n                            FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                           WHERE PARM_TYPE = ', variables('ParamType'),' \n                             AND SUBTYPE = ', variables('SubType'),')\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "Stocktake_Ref",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Stocktake_Ref",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Item_Refno",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Item_Refno",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Status",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Status",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "BIS_Extract_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "BIS_Extract_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Company",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Company",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Chain",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Chain",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Product_Group",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Product_Group",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Subgroup",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Subgroup",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Partner_Code",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Partner_Code",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Last_Changed_At",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Last_Changed_At",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query4-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "R_STOCKTAKE_GET_ITEM.csv"
+								}
+							}
+						]
+					},
+					{
+						"name": "Update DB2 and fetch count",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Extract from DB2",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(LAST_CHANGED_AT)\n                         FROM ', pipeline().parameters.SchemaName, '.R80805_STOCKTAKE_ITEMS)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'),' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80805_STOCKTAKE_ITEMS \n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "SOURCE_TABLE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "SOURCE_TABLE",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "TOTAL_ROWS",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "TOTAL_ROWS",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query4-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "count.csv"
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"variables": {
+					"ParamType": {
+						"type": "String",
+						"defaultValue": "'STOCKTAKE'"
+					},
+					"SubType": {
+						"type": "String",
+						"defaultValue": "'R80805'"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/StockTakeDb2Table')]",
+				"[concat(variables('factoryId'), '/datasets/StockTakeBlob')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/GET_STORE_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Extract from DB2",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('SELECT STOCKTAKE_REF as \"Stocktake_Ref\" , \n       BRANCH_CODE as \"Branch_Code\" , \n       STATUS as \"Status\" , \n       AUTH_BY as \"Auth_By\" ,\n       AUTH_ON as \"Auth_On\" , \n       BIS_EXTRACT_DATE as \"BIS_Extract_Date\" ,\n       LAST_CHANGED_AT as \"Last_Changed_At\"\n  FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES\n WHERE LAST_CHANGED_AT > (SELECT TIMESTAMP(VALUE_CHAR)\n                            FROM ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n                           WHERE PARM_TYPE = ', variables('ParamType'),' \n                             AND SUBTYPE = ', variables('SubType'),')\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "Stocktake_Ref",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Stocktake_Ref",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Branch_Code",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Branch_Code",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Status",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Status",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Auth_By",
+											"type": "String"
+										},
+										"sink": {
+											"name": "Auth_By",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Auth_On",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Auth_On",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "BIS_Extract_Date",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "BIS_Extract_Date",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "Last_Changed_At",
+											"type": "DateTime"
+										},
+										"sink": {
+											"name": "Last_Changed_At",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query2-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "R_STOCKTAKE_GET_STORE.csv"
+								}
+							}
+						]
+					},
+					{
+						"name": "Update DB2 and fetch count",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Extract from DB2",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "Db2Source",
+								"query": {
+									"value": "@concat('UPDATE ', pipeline().parameters.SchemaName, '.R80060_GLOBAL_PARMSUB\n     SET VALUE_CHAR = (SELECT MAX(LAST_CHANGED_AT)\n                         FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES)\n   WHERE PARM_TYPE = ', variables('ParamType'),' \n     AND SUBTYPE = ', variables('SubType'),';\n  SELECT ', variables('SubType'),' AS SOURCE_TABLE , \n       COUNT(*) AS TOTAL_ROWS\n  FROM ', pipeline().parameters.SchemaName, '.R80803_STOCKTAKE_BRANCHES\n')",
+									"type": "Expression"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "PreserveHierarchy"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"mappings": [
+									{
+										"source": {
+											"name": "SOURCE_TABLE",
+											"type": "String"
+										},
+										"sink": {
+											"name": "SOURCE_TABLE",
+											"type": "String",
+											"physicalType": "String"
+										}
+									},
+									{
+										"source": {
+											"name": "TOTAL_ROWS",
+											"type": "Int32"
+										},
+										"sink": {
+											"name": "TOTAL_ROWS",
+											"type": "String",
+											"physicalType": "String"
+										}
+									}
+								],
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "StockTakeDb2Table",
+								"type": "DatasetReference",
+								"parameters": {
+									"SchemaName": {
+										"value": "@pipeline().parameters.SchemaName",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "StockTakeBlob",
+								"type": "DatasetReference",
+								"parameters": {
+									"DirectoryName": {
+										"value": "@concat('query2-', pipeline()?.TriggeredByPipelineRunId)",
+										"type": "Expression"
+									},
+									"FileName": "count.csv"
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"variables": {
+					"ParamType": {
+						"type": "String",
+						"defaultValue": "'STOCKTAKE'"
+					},
+					"SubType": {
+						"type": "String",
+						"defaultValue": "'R80803'"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/StockTakeDb2Table')]",
+				"[concat(variables('factoryId'), '/datasets/StockTakeBlob')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ExecuteAllPipelines')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Execute GET_ADJUSTMENTS_Pipeline",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GET_ADJUSTMENTS_Pipeline",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SchemaName": {
+									"value": "@pipeline().parameters.SchemaName",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "Execute GET_COUNTREF_Pipeline",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GET_COUNTREF_Pipeline",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SchemaName": {
+									"value": "@pipeline().parameters.SchemaName",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "Execute GET_COUNT_Pipeline",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GET_COUNT_Pipeline",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SchemaName": {
+									"value": "@pipeline().parameters.SchemaName",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "Execute GET_ITEM_Pipeline",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GET_ITEM_Pipeline",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SchemaName": {
+									"value": "@pipeline().parameters.SchemaName",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "Execute GET_INVALID_COUNT_Pipeline",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GET_INVALID_COUNT_Pipeline",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SchemaName": {
+									"value": "@pipeline().parameters.SchemaName",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "Execute GET_STORE_Pipeline",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GET_STORE_Pipeline",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SchemaName": {
+									"value": "@pipeline().parameters.SchemaName",
+									"type": "Expression"
+								}
+							}
+						}
+					}
+				],
+				"concurrency": 1,
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SchemaName": {
+						"type": "string",
+						"defaultValue": "NDRDS"
+					}
+				},
+				"folder": {
+					"name": "Stock Planning/Stock Take"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/GET_ADJUSTMENTS_Pipeline')]",
+				"[concat(variables('factoryId'), '/pipelines/GET_COUNTREF_Pipeline')]",
+				"[concat(variables('factoryId'), '/pipelines/GET_COUNT_Pipeline')]",
+				"[concat(variables('factoryId'), '/pipelines/GET_ITEM_Pipeline')]",
+				"[concat(variables('factoryId'), '/pipelines/GET_INVALID_COUNT_Pipeline')]",
+				"[concat(variables('factoryId'), '/pipelines/GET_STORE_Pipeline')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ELSBlobTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "ELS_Filetransfer_Pipeline",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/data/blobs/TraxData",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('ELSBlobTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/ELS_Filetransfer_Pipeline')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/StockBalanceDailyTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "DailyOperations_Pipeline",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Hour",
+						"interval": 24,
+						"startTime": "2024-04-15T06:30:00",
+						"timeZone": "GMT Standard Time"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/DailyOperations_Pipeline')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "ExecuteAllPipelines",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"SchemaName": "[parameters('StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/stocktake/blobs/trigger",
+					"blobPathEndsWith": ".csv",
+					"ignoreEmptyBlobs": false,
+					"scope": "[parameters('StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/ExecuteAllPipelines')]"
+			]
+		}
+	]
+}

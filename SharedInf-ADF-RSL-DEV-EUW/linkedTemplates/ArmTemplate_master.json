@@ -7,6 +7,19 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"AzureBlobStorage1_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'AzureBlobStorage1'"
+		},
+		"AzureSql_Customs_Dev_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
+			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
+		},
+		"CustomsBlobService_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'CustomsBlobService'"
+		},
 		"Db2LinkedService_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'Db2LinkedService'"
@@ -18,6 +31,10 @@
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://customscommon.vault.azure.net/"
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
@@ -35,9 +52,25 @@
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
+		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
+			"type": "string",
+			"defaultValue": "sp-storageacc-connectionstring"
+		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+		},
+		"StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+			"type": "string",
+			"defaultValue": "NDRDS"
+		},
+		"StorageTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/StockPlanning-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/spstrsldeveuw"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
@@ -70,6 +103,15 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"AzureBlobStorage1_connectionString": {
+						"value": "[parameters('AzureBlobStorage1_connectionString')]"
+					},
+					"CustomsBlobService_connectionString": {
+						"value": "[parameters('CustomsBlobService_connectionString')]"
+					},
+					"AzureSql_Customs_Dev_connectionString": {
+						"value": "[parameters('AzureSql_Customs_Dev_connectionString')]"
+					},
 					"Db2LinkedService_connectionString": {
 						"value": "[parameters('Db2LinkedService_connectionString')]"
 					},
@@ -79,8 +121,14 @@
 					"SharedDb2Service_connectionString": {
 						"value": "[parameters('SharedDb2Service_connectionString')]"
 					},
+					"AzureKeyVault1_properties_typeProperties_baseUrl": {
+						"value": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
+					},
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('StockPlanningKeyVault_properties_typeProperties_baseUrl')]"
 					},
 					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"
@@ -94,12 +142,41 @@
 					"ELSFileServerConnection_properties_typeProperties_userId": {
 						"value": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]"
 					},
-					"ELSBlobTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('ELSBlobTrigger_properties_typeProperties_scope')]"
+					"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
+						"value": "[parameters('StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName')]"
 					}
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2018-02-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"ELSBlobTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('ELSBlobTrigger_properties_typeProperties_scope')]"
+					},
+					"StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+						"value": "[parameters('StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName')]"
+					},
+					"StorageTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('StorageTrigger_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0')]"
+			]
 		}
 	]
 }

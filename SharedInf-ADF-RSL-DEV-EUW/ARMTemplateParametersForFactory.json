@@ -5,6 +5,15 @@
 		"factoryName": {
 			"value": "SharedInf-ADF-RSL-DEV-EUW"
 		},
+		"AzureBlobStorage1_connectionString": {
+			"value": ""
+		},
+		"AzureSql_Customs_Dev_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
+		},
+		"CustomsBlobService_connectionString": {
+			"value": ""
+		},
 		"Db2LinkedService_connectionString": {
 			"value": ""
 		},
@@ -13,6 +22,9 @@
 		},
 		"SharedDb2Service_connectionString": {
 			"value": ""
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://customscommon.vault.azure.net/"
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"value": "els-storageacc-connectionstring"
@@ -26,8 +38,20 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
+		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
+			"value": "sp-storageacc-connectionstring"
+		},
 		"ELSBlobTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+		},
+		"StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+			"value": "NDRDS"
+		},
+		"StorageTrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/StockPlanning-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/spstrsldeveuw"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"

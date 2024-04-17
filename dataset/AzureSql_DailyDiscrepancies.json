@@ -2,7 +2,7 @@
 	"name": "AzureSql_DailyDiscrepancies",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "AzureSql_Customs_Dev",
+			"referenceName": "CustomsAzureSqlService",
 			"type": "LinkedServiceReference"
 		},
 		"folder": {

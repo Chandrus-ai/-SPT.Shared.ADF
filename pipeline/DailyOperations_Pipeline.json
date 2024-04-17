@@ -183,7 +183,7 @@
 				},
 				"userProperties": [],
 				"linkedServiceName": {
-					"referenceName": "AzureSql_Customs_Dev",
+					"referenceName": "CustomsAzureSqlService",
 					"type": "LinkedServiceReference"
 				},
 				"typeProperties": {
@@ -191,7 +191,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "DECLARE @i INT = 1;\n\nWHILE @i < 31\nBEGIN\n    DECLARE @DATE DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tDECLARE @TOTALCT INT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\n\tBEGIN\n\t\tIF NOT EXISTS (SELECT 1 FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE) AND @TOTALCT > 0 \n\t\tBEGIN \n\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount, InvalidCount)\n\t\t\tSELECT @DATE, count(*), 0 FROM [dbo].[Discrepancies] WHERE [Date] = @DATE\n\t\tEND\n\t\tELSE\n\t\tBEGIN\n\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\tSET [Date] = @DATE,\n\t\t\t\tTotalValidCount = @TOTALCT,\n\t\t\t\tInvalidCount = 0\n\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
+								"value": "DECLARE @i INT = 1;\n\nWHILE @i < 31\nBEGIN\n    DECLARE @DATE DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tDECLARE @TOTALCT INT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\n\tBEGIN\n\t\tIF NOT EXISTS (SELECT 1 FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE) AND @TOTALCT > 0 \n\t\tBEGIN \n\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount)\n\t\t\tSELECT @DATE, count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE\n\t\tEND\n\t\tELSE\n\t\tBEGIN\n\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\tSET [Date] = @DATE,\n\t\t\t\tTotalValidCount = @TOTALCT\n\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
 								"type": "Expression"
 							}
 						}
@@ -212,7 +212,7 @@
 				},
 				"userProperties": [],
 				"linkedServiceName": {
-					"referenceName": "AzureSql_Customs_Dev",
+					"referenceName": "CustomsAzureSqlService",
 					"type": "LinkedServiceReference"
 				},
 				"typeProperties": {

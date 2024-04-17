@@ -1,5 +1,5 @@
 {
-	"name": "AzureSql_Customs_Dev",
+	"name": "CustomsAzureSqlService",
 	"properties": {
 		"annotations": [],
 		"type": "AzureSqlDatabase",

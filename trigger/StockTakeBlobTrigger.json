@@ -1,5 +1,5 @@
 {
-	"name": "StorageTrigger",
+	"name": "StockTakeBlobTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

@@ -331,6 +331,42 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "Convert Type",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "Copy Invalid Reason Codes",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "CustomsAzureSqlService",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "UPDATE [dbo].[InvalidReasonCodes] SET [Type] = 'Retail' WHERE TYPE = 'RET';\nUPDATE [dbo].[InvalidReasonCodes] SET [Type] = 'Directory' WHERE TYPE = 'DIR';",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
 			}
 		],
 		"folder": {

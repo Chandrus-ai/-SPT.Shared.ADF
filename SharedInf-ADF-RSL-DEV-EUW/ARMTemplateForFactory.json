@@ -7,9 +7,9 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"AzureSql_Customs_Dev_connectionString": {
+		"CustomsAzureSqlService_connectionString": {
 			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
+			"metadata": "Secure string for 'connectionString' of 'CustomsAzureSqlService'",
 			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
 		"SharedDb2Service_connectionString": {
@@ -32,7 +32,7 @@
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
-		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
@@ -253,7 +253,7 @@
 						},
 						"userProperties": [],
 						"linkedServiceName": {
-							"referenceName": "AzureSql_Customs_Dev",
+							"referenceName": "CustomsAzureSqlService",
 							"type": "LinkedServiceReference"
 						},
 						"typeProperties": {
@@ -261,7 +261,7 @@
 								{
 									"type": "Query",
 									"text": {
-										"value": "DECLARE @i INT = 1;\n\nWHILE @i < 31\nBEGIN\n    DECLARE @DATE DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tDECLARE @TOTALCT INT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\n\tBEGIN\n\t\tIF NOT EXISTS (SELECT 1 FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE) AND @TOTALCT > 0 \n\t\tBEGIN \n\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount, InvalidCount)\n\t\t\tSELECT @DATE, count(*), 0 FROM [dbo].[Discrepancies] WHERE [Date] = @DATE\n\t\tEND\n\t\tELSE\n\t\tBEGIN\n\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\tSET [Date] = @DATE,\n\t\t\t\tTotalValidCount = @TOTALCT,\n\t\t\t\tInvalidCount = 0\n\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
+										"value": "DECLARE @i INT = 1;\n\nWHILE @i < 31\nBEGIN\n    DECLARE @DATE DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tDECLARE @TOTALCT INT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\n\tBEGIN\n\t\tIF NOT EXISTS (SELECT 1 FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE) AND @TOTALCT > 0 \n\t\tBEGIN \n\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount)\n\t\t\tSELECT @DATE, count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE\n\t\tEND\n\t\tELSE\n\t\tBEGIN\n\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\tSET [Date] = @DATE,\n\t\t\t\tTotalValidCount = @TOTALCT\n\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
 										"type": "Expression"
 									}
 								}
@@ -282,7 +282,7 @@
 						},
 						"userProperties": [],
 						"linkedServiceName": {
-							"referenceName": "AzureSql_Customs_Dev",
+							"referenceName": "CustomsAzureSqlService",
 							"type": "LinkedServiceReference"
 						},
 						"typeProperties": {
@@ -415,7 +415,7 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/Db2_DailyDiscrepancies')]",
 				"[concat(variables('factoryId'), '/datasets/AzureSql_DailyDiscrepancies')]",
-				"[concat(variables('factoryId'), '/linkedServices/AzureSql_Customs_Dev')]",
+				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]",
 				"[concat(variables('factoryId'), '/datasets/DB2_InvalidReasonCode')]",
 				"[concat(variables('factoryId'), '/datasets/Az_Sql_InvalidReasonCodes')]"
 			]
@@ -2664,7 +2664,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "AzureSql_Customs_Dev",
+					"referenceName": "CustomsAzureSqlService",
 					"type": "LinkedServiceReference"
 				},
 				"folder": {
@@ -2702,7 +2702,7 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/AzureSql_Customs_Dev')]"
+				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]"
 			]
 		},
 		{
@@ -2711,7 +2711,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "AzureSql_Customs_Dev",
+					"referenceName": "CustomsAzureSqlService",
 					"type": "LinkedServiceReference"
 				},
 				"folder": {
@@ -2775,7 +2775,7 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/AzureSql_Customs_Dev')]"
+				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]"
 			]
 		},
 		{
@@ -3166,14 +3166,14 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/AzureSql_Customs_Dev')]",
+			"name": "[concat(parameters('factoryName'), '/CustomsAzureSqlService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
 				"type": "AzureSqlDatabase",
 				"typeProperties": {
-					"connectionString": "[parameters('AzureSql_Customs_Dev_connectionString')]"
+					"connectionString": "[parameters('CustomsAzureSqlService_connectionString')]"
 				},
 				"connectVia": {
 					"referenceName": "SQLServerIR",
@@ -3224,7 +3224,7 @@
 					"password": {
 						"type": "AzureKeyVaultSecret",
 						"store": {
-							"referenceName": "ShareAzureKeyVault",
+							"referenceName": "SharedAzureKeyVault",
 							"type": "LinkedServiceReference"
 						},
 						"secretName": "ADF-ServiceAccountPassword"
@@ -3237,7 +3237,7 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
-				"[concat(variables('factoryId'), '/linkedServices/ShareAzureKeyVault')]"
+				"[concat(variables('factoryId'), '/linkedServices/SharedAzureKeyVault')]"
 			]
 		},
 		{
@@ -3254,14 +3254,14 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ShareAzureKeyVault')]",
+			"name": "[concat(parameters('factoryName'), '/SharedAzureKeyVault')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
 				"type": "AzureKeyVault",
 				"typeProperties": {
-					"baseUrl": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
+					"baseUrl": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []

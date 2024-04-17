@@ -7,9 +7,9 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"AzureSql_Customs_Dev_connectionString": {
+		"CustomsAzureSqlService_connectionString": {
 			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
+			"metadata": "Secure string for 'connectionString' of 'CustomsAzureSqlService'",
 			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
 		"SharedDb2Service_connectionString": {
@@ -20,7 +20,7 @@
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
-		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
@@ -67,14 +67,14 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ShareAzureKeyVault')]",
+			"name": "[concat(parameters('factoryName'), '/SharedAzureKeyVault')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
 				"type": "AzureKeyVault",
 				"typeProperties": {
-					"baseUrl": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
+					"baseUrl": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []
@@ -162,14 +162,14 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/AzureSql_Customs_Dev')]",
+			"name": "[concat(parameters('factoryName'), '/CustomsAzureSqlService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
 				"type": "AzureSqlDatabase",
 				"typeProperties": {
-					"connectionString": "[parameters('AzureSql_Customs_Dev_connectionString')]"
+					"connectionString": "[parameters('CustomsAzureSqlService_connectionString')]"
 				},
 				"connectVia": {
 					"referenceName": "SQLServerIR",
@@ -220,7 +220,7 @@
 					"password": {
 						"type": "AzureKeyVaultSecret",
 						"store": {
-							"referenceName": "ShareAzureKeyVault",
+							"referenceName": "SharedAzureKeyVault",
 							"type": "LinkedServiceReference"
 						},
 						"secretName": "ADF-ServiceAccountPassword"
@@ -233,7 +233,7 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
-				"[concat(variables('factoryId'), '/linkedServices/ShareAzureKeyVault')]"
+				"[concat(variables('factoryId'), '/linkedServices/SharedAzureKeyVault')]"
 			]
 		},
 		{
@@ -288,7 +288,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "AzureSql_Customs_Dev",
+					"referenceName": "CustomsAzureSqlService",
 					"type": "LinkedServiceReference"
 				},
 				"folder": {
@@ -326,7 +326,7 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/AzureSql_Customs_Dev')]"
+				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]"
 			]
 		},
 		{
@@ -335,7 +335,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "AzureSql_Customs_Dev",
+					"referenceName": "CustomsAzureSqlService",
 					"type": "LinkedServiceReference"
 				},
 				"folder": {
@@ -399,7 +399,7 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/AzureSql_Customs_Dev')]"
+				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]"
 			]
 		},
 		{

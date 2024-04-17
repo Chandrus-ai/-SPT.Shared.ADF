@@ -7,9 +7,9 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"AzureSql_Customs_Dev_connectionString": {
+		"CustomsAzureSqlService_connectionString": {
 			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
+			"metadata": "Secure string for 'connectionString' of 'CustomsAzureSqlService'",
 			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
 		"SharedDb2Service_connectionString": {
@@ -32,7 +32,7 @@
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
-		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
@@ -87,8 +87,8 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"AzureSql_Customs_Dev_connectionString": {
-						"value": "[parameters('AzureSql_Customs_Dev_connectionString')]"
+					"CustomsAzureSqlService_connectionString": {
+						"value": "[parameters('CustomsAzureSqlService_connectionString')]"
 					},
 					"SharedDb2Service_connectionString": {
 						"value": "[parameters('SharedDb2Service_connectionString')]"
@@ -96,8 +96,8 @@
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
 					},
-					"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
-						"value": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
+					"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
 					},
 					"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('StockPlanningKeyVault_properties_typeProperties_baseUrl')]"

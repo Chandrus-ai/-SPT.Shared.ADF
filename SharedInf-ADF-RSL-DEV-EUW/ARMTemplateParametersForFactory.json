@@ -5,7 +5,7 @@
 		"factoryName": {
 			"value": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"AzureSql_Customs_Dev_connectionString": {
+		"CustomsAzureSqlService_connectionString": {
 			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
 		"SharedDb2Service_connectionString": {
@@ -23,7 +23,7 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
-		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {

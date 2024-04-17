@@ -48,11 +48,11 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
 		},
-		"StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 			"type": "string",
 			"defaultValue": "NDRDS"
 		},
-		"StorageTrigger_properties_typeProperties_scope": {
+		"StockTakeBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/StockPlanning-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/spstrsldeveuw"
 		},
@@ -3368,7 +3368,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/StorageTrigger')]",
+			"name": "[concat(parameters('factoryName'), '/StockTakeBlobTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -3381,7 +3381,7 @@
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"SchemaName": "[parameters('StorageTrigger_properties_ExecuteAllPipelines_parameters_SchemaName')]"
+							"SchemaName": "[parameters('StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName')]"
 						}
 					}
 				],
@@ -3390,7 +3390,7 @@
 					"blobPathBeginsWith": "/stocktake/blobs/trigger",
 					"blobPathEndsWith": ".csv",
 					"ignoreEmptyBlobs": false,
-					"scope": "[parameters('StorageTrigger_properties_typeProperties_scope')]",
+					"scope": "[parameters('StockTakeBlobTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]

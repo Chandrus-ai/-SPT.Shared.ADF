@@ -5,26 +5,14 @@
 		"factoryName": {
 			"value": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"AzureBlobStorage1_connectionString": {
-			"value": ""
-		},
 		"AzureSql_Customs_Dev_connectionString": {
 			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
-		},
-		"CustomsBlobService_connectionString": {
-			"value": ""
-		},
-		"Db2LinkedService_connectionString": {
-			"value": ""
 		},
 		"ELSFileServerConnection_password": {
 			"value": ""
 		},
 		"SharedDb2Service_connectionString": {
 			"value": ""
-		},
-		"AzureKeyVault1_properties_typeProperties_baseUrl": {
-			"value": "https://customscommon.vault.azure.net/"
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"value": "els-storageacc-connectionstring"

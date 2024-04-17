@@ -12,10 +12,6 @@
 			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
 			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
-		"ELSFileServerConnection_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
-		},
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
@@ -35,6 +31,10 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
@@ -90,14 +90,14 @@
 					"AzureSql_Customs_Dev_connectionString": {
 						"value": "[parameters('AzureSql_Customs_Dev_connectionString')]"
 					},
-					"ELSFileServerConnection_password": {
-						"value": "[parameters('ELSFileServerConnection_password')]"
-					},
 					"SharedDb2Service_connectionString": {
 						"value": "[parameters('SharedDb2Service_connectionString')]"
 					},
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
 					},
 					"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('StockPlanningKeyVault_properties_typeProperties_baseUrl')]"

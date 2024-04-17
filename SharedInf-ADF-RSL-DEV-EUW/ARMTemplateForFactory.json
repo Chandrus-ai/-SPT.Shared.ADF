@@ -12,10 +12,6 @@
 			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
 			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
-		"ELSFileServerConnection_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
-		},
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
@@ -35,6 +31,10 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
@@ -3222,8 +3222,12 @@
 					"host": "[parameters('ELSFileServerConnection_properties_typeProperties_host')]",
 					"userId": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]",
 					"password": {
-						"type": "SecureString",
-						"value": "[parameters('ELSFileServerConnection_password')]"
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "ShareAzureKeyVault",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "ADF-ServiceAccountPassword"
 					}
 				},
 				"connectVia": {
@@ -3232,7 +3236,8 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
+				"[concat(variables('factoryId'), '/linkedServices/ShareAzureKeyVault')]"
 			]
 		},
 		{
@@ -3244,6 +3249,19 @@
 				"type": "AzureKeyVault",
 				"typeProperties": {
 					"baseUrl": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ShareAzureKeyVault')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []

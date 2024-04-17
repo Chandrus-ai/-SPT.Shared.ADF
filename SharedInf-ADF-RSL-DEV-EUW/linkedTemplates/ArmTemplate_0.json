@@ -12,10 +12,6 @@
 			"metadata": "Secure string for 'connectionString' of 'AzureSql_Customs_Dev'",
 			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
-		"ELSFileServerConnection_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'ELSFileServerConnection'"
-		},
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
@@ -23,6 +19,10 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
@@ -62,6 +62,19 @@
 				"type": "AzureKeyVault",
 				"typeProperties": {
 					"baseUrl": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ShareAzureKeyVault')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('ShareAzureKeyVault_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []
@@ -205,8 +218,12 @@
 					"host": "[parameters('ELSFileServerConnection_properties_typeProperties_host')]",
 					"userId": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]",
 					"password": {
-						"type": "SecureString",
-						"value": "[parameters('ELSFileServerConnection_password')]"
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "ShareAzureKeyVault",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "ADF-ServiceAccountPassword"
 					}
 				},
 				"connectVia": {
@@ -215,7 +232,8 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
+				"[concat(variables('factoryId'), '/linkedServices/ShareAzureKeyVault')]"
 			]
 		},
 		{
@@ -649,99 +667,6 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TraxData')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ELSBlobStorageService",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobStorageLocation",
-						"folderPath": "TraxData",
-						"container": "data"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "branchCode",
-						"type": "String"
-					},
-					{
-						"name": "branchName",
-						"type": "String"
-					},
-					{
-						"name": "clientName",
-						"type": "String"
-					},
-					{
-						"name": "lotNo",
-						"type": "String"
-					},
-					{
-						"name": "dispatched",
-						"type": "String"
-					},
-					{
-						"name": "createdUpdated",
-						"type": "String"
-					},
-					{
-						"name": "boxSets",
-						"type": "String"
-					},
-					{
-						"name": "cartons",
-						"type": "String"
-					},
-					{
-						"name": "cartonsP4",
-						"type": "String"
-					},
-					{
-						"name": "cartonsP1",
-						"type": "String"
-					},
-					{
-						"name": "cartonsIcon",
-						"type": "String"
-					},
-					{
-						"name": "pallets",
-						"type": "String"
-					},
-					{
-						"name": "dimensions",
-						"type": "String"
-					},
-					{
-						"name": "weight",
-						"type": "String"
-					},
-					{
-						"name": "comments",
-						"type": "String"
-					},
-					{
-						"name": "lotNoBoxSet",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/ELSBlobStorageService')]"
 			]
 		}
 	]

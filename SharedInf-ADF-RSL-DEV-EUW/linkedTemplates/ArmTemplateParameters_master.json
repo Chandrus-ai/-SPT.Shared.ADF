@@ -8,9 +8,6 @@
 		"AzureSql_Customs_Dev_connectionString": {
 			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
 		},
-		"ELSFileServerConnection_password": {
-			"value": ""
-		},
 		"SharedDb2Service_connectionString": {
 			"value": ""
 		},
@@ -25,6 +22,9 @@
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"ShareAzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"

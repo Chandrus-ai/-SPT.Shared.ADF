@@ -26,6 +26,9 @@
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
+		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
 		},

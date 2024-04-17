@@ -464,8 +464,14 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "Db2LinkedService",
+					"referenceName": "SharedDb2Service",
 					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"DB2Schema": {
+						"type": "string",
+						"defaultValue": "NDRDA"
+					}
 				},
 				"folder": {
 					"name": "Customs/Stock Balance"
@@ -474,12 +480,15 @@
 				"type": "Db2Table",
 				"schema": [],
 				"typeProperties": {
-					"schema": "NDRDA",
+					"schema": {
+						"value": "@dataset().DB2Schema",
+						"type": "Expression"
+					},
 					"table": "R80534_CMS_REASON_CODE_ERR"
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/Db2LinkedService')]"
+				"[concat(variables('factoryId'), '/linkedServices/SharedDb2Service')]"
 			]
 		},
 		{
@@ -488,8 +497,13 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "Db2LinkedService",
+					"referenceName": "SharedDb2Service",
 					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"DB2Schema": {
+						"type": "string"
+					}
 				},
 				"folder": {
 					"name": "Customs/Stock Balance"
@@ -498,12 +512,15 @@
 				"type": "Db2Table",
 				"schema": [],
 				"typeProperties": {
-					"schema": "NDRDA",
+					"schema": {
+						"value": "@dataset().DB2Schema",
+						"type": "Expression"
+					},
 					"table": "R80533_CMS_STOCK_DIFF"
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/Db2LinkedService')]"
+				"[concat(variables('factoryId'), '/linkedServices/SharedDb2Service')]"
 			]
 		},
 		{

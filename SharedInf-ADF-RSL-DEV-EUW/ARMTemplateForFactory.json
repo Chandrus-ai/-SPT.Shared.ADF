@@ -261,7 +261,7 @@
 								{
 									"type": "Query",
 									"text": {
-										"value": "DECLARE @i INT = 1;\n\nWHILE @i < 31\nBEGIN\n    DECLARE @DATE DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tDECLARE @TOTALCT INT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\n\tBEGIN\n\t\tIF NOT EXISTS (SELECT 1 FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE) AND @TOTALCT > 0 \n\t\tBEGIN \n\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount)\n\t\t\tSELECT @DATE, count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE\n\t\tEND\n\t\tELSE\n\t\tBEGIN\n\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\tSET [Date] = @DATE,\n\t\t\t\tTotalValidCount = @TOTALCT\n\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
+										"value": "DECLARE @i INT = 1;\nDECLARE @DATE DATE;\nDECLARE @TOTALCT INT;\nDECLARE @COUNT INT = 0;\n\nWHILE @i < 31\nBEGIN\n    SET @DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tSET @TOTALCT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\t\n\tBEGIN\n\t\tSET @COUNT = (SELECT count(*) FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE)\n\t\tIF (@COUNT > 0)\n\t\t\tBEGIN \t\t\t\n\t\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\t\tSET [Date] = @DATE,\n\t\t\t\t\tTotalValidCount = @TOTALCT\n\t\t\t\tWHERE [Date] = @DATE;\n\t\t\tEND\n\t\tELSE\n\t\t\tBEGIN\n\t\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount)\n\t\t\t\tSELECT @DATE, count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE;\n\t\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
 										"type": "Expression"
 									}
 								}

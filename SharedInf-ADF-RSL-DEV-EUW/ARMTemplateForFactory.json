@@ -59,6 +59,10 @@
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"default_properties_DB2SchemaName_value": {
+			"type": "string",
+			"defaultValue": "NDRDA"
 		}
 	},
 	"variables": {
@@ -3520,6 +3524,18 @@
 				"type": "SelfHosted",
 				"description": "Self hosted integration runtime for Current Environment",
 				"typeProperties": {}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/default')]",
+			"type": "Microsoft.DataFactory/factories/globalparameters",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"DB2SchemaName": {
+					"type": "string",
+					"value": "[parameters('default_properties_DB2SchemaName_value')]"
+				}
 			},
 			"dependsOn": []
 		}

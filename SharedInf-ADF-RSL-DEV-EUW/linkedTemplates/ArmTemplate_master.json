@@ -60,6 +60,10 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
+		"default_properties_DB2SchemaName_value": {
+			"type": "string",
+			"defaultValue": "NDRDA"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -92,6 +96,9 @@
 					},
 					"SharedDb2Service_connectionString": {
 						"value": "[parameters('SharedDb2Service_connectionString')]"
+					},
+					"default_properties_DB2SchemaName_value": {
+						"value": "[parameters('default_properties_DB2SchemaName_value')]"
 					},
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"

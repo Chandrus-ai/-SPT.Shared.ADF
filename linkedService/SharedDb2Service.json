@@ -1,16 +1,23 @@
 {
 	"name": "SharedDb2Service",
-	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "Db2",
 		"typeProperties": {
-			"connectionString": "server=ibm-emerald.next-uk.next.loc:446;database=DND0;username=SVRC015;packagecollection=ADFRETL;authenticationtype=Basic",
-			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJjYjZhNzNlOC0yOTVlLTQxYjEtYmM5Yy0xNjE2ZGQxYzMzMjYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+			"connectionString": "server=ibm-emerald.next-uk.next.loc:446;database=DND0;username=SVRC015;packageCollection=ADFRETL;authenticationType=Basic",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "SharedAzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "DB2ADFKEY"
+			}
 		},
 		"connectVia": {
 			"referenceName": "SharedInf-ADFIR-RSL-EUW",
 			"type": "IntegrationRuntimeReference"
 		}
-	}
+	},
+	"type": "Microsoft.DataFactory/factories/linkedservices"
 }

@@ -14,7 +14,8 @@
 		},
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'"
+			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'",
+			"defaultValue": "server=ibm-emerald.next-uk.next.loc:446;database=DND0;username=SVRC015;packageCollection=ADFRETL;authenticationType=Basic"
 		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
@@ -3314,7 +3315,15 @@
 				"annotations": [],
 				"type": "Db2",
 				"typeProperties": {
-					"connectionString": "[parameters('SharedDb2Service_connectionString')]"
+					"connectionString": "[parameters('SharedDb2Service_connectionString')]",
+					"password": {
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "SharedAzureKeyVault",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "DB2ADFKEY"
+					}
 				},
 				"connectVia": {
 					"referenceName": "SharedInf-ADFIR-RSL-EUW",
@@ -3322,7 +3331,8 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
+				"[concat(variables('factoryId'), '/linkedServices/SharedAzureKeyVault')]"
 			]
 		},
 		{

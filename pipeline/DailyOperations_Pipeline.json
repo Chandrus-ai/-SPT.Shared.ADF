@@ -242,7 +242,11 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "Db2Source"
+						"type": "Db2Source",
+						"query": {
+							"value": "@concat('SELECT TRANSMISSION_DATE AS FirstAddedDate, \nCASE SOURCE\nWHEN ''DIR''  THEN ''Directory''\nELSE ''Retail''\nEND AS Type\n, REASON_CODE AS CODE, WAREHOUSE\nFROM '\n, pipeline().globalParameters.DB2SchemaName, \n'.R80534_CMS_REASON_CODE_ERR')",
+							"type": "Expression"
+						}
 					},
 					"sink": {
 						"type": "AzureSqlSink",
@@ -263,7 +267,7 @@
 						"mappings": [
 							{
 								"source": {
-									"name": "REASON_CODE",
+									"name": "CODE",
 									"type": "String"
 								},
 								"sink": {
@@ -274,7 +278,7 @@
 							},
 							{
 								"source": {
-									"name": "SOURCE",
+									"name": "TYPE",
 									"type": "String"
 								},
 								"sink": {
@@ -296,8 +300,8 @@
 							},
 							{
 								"source": {
-									"name": "TRANSMISSION_DATE",
-									"type": "String"
+									"name": "FIRSTADDEDDATE",
+									"type": "DateTime"
 								},
 								"sink": {
 									"name": "FirstAddedDate",
@@ -331,42 +335,6 @@
 						"type": "DatasetReference"
 					}
 				]
-			},
-			{
-				"name": "Convert Type",
-				"type": "Script",
-				"dependsOn": [
-					{
-						"activity": "Copy Invalid Reason Codes",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"linkedServiceName": {
-					"referenceName": "CustomsAzureSqlService",
-					"type": "LinkedServiceReference"
-				},
-				"typeProperties": {
-					"scripts": [
-						{
-							"type": "Query",
-							"text": {
-								"value": "UPDATE [dbo].[InvalidReasonCodes] SET [Type] = 'Retail' WHERE TYPE = 'RET';\nUPDATE [dbo].[InvalidReasonCodes] SET [Type] = 'Directory' WHERE TYPE = 'DIR';",
-								"type": "Expression"
-							}
-						}
-					],
-					"scriptBlockExecutionTimeout": "02:00:00"
-				}
 			}
 		],
 		"folder": {

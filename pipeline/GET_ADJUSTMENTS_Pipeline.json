@@ -304,10 +304,6 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query6-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
 							"FileName": "count.csv"
 						}
 					}

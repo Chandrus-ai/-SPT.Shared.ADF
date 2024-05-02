@@ -17,7 +17,11 @@
 		"type": "Parquet",
 		"typeProperties": {
 			"location": {
-				"type": "FileServerLocation"
+				"type": "FileServerLocation",
+				"fileName": {
+					"value": "@dataset().FileName",
+					"type": "Expression"
+				}
 			},
 			"compressionCodec": "snappy"
 		},

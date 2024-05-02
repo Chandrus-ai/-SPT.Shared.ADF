@@ -129,7 +129,8 @@
 						"referenceName": "StockTakeFileCsv",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "item"
+							"DirectoryName": "item_errors",
+							"FileName": "stocktake_item_errors.csv"
 						}
 					}
 				]
@@ -162,13 +163,14 @@
 						}
 					},
 					"sink": {
-						"type": "ParquetSink",
+						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "AzureBlobStorageWriteSettings",
-							"copyBehavior": "PreserveHierarchy"
+							"type": "FileServerWriteSettings"
 						},
 						"formatSettings": {
-							"type": "ParquetWriteSettings"
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
 						}
 					},
 					"enableStaging": false,
@@ -219,13 +221,10 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlobParq",
+						"referenceName": "StockTakeFileCsv",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query5-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
+							"DirectoryName": "item_errors",
 							"FileName": "count.csv"
 						}
 					}

@@ -23,12 +23,14 @@
 						}
 					},
 					"sink": {
-						"type": "ParquetSink",
+						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "FileServerWriteSettings"
+							"type": "AzureBlobStorageWriteSettings"
 						},
 						"formatSettings": {
-							"type": "ParquetWriteSettings"
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
 						}
 					},
 					"enableStaging": false,
@@ -200,7 +202,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeFileParq",
+						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference"
 					}
 				]

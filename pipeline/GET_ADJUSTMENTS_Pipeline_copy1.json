@@ -203,7 +203,11 @@
 						"referenceName": "StockTakeFileParq",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": "adjustments"
+							"DirectoryName": "adjustments",
+							"FileName": {
+								"value": "@concat(formatDatetime(utcnow(),'YYYYMMDD'),  '_stocktake_setup_count.parquet')",
+								"type": "Expression"
+							}
 						}
 					}
 				]

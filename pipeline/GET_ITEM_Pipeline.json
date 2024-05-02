@@ -25,7 +25,7 @@
 					"sink": {
 						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "AzureBlobStorageWriteSettings",
+							"type": "FileServerWriteSettings",
 							"copyBehavior": "PreserveHierarchy"
 						},
 						"formatSettings": {
@@ -170,15 +170,8 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlob",
-						"type": "DatasetReference",
-						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query4-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
-							"FileName": "R_STOCKTAKE_GET_ITEM.csv"
-						}
+						"referenceName": "StockTakeFileCsv",
+						"type": "DatasetReference"
 					}
 				]
 			},

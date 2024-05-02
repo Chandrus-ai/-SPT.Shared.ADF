@@ -25,7 +25,7 @@
 					"sink": {
 						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "AzureBlobStorageWriteSettings",
+							"type": "FileServerWriteSettings",
 							"copyBehavior": "PreserveHierarchy"
 						},
 						"formatSettings": {
@@ -203,14 +203,11 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlob",
+						"referenceName": "StockTakeFileCsv",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
-							"FileName": "R_STOCKTAKE_GET_COUNT.csv"
+							"DirectoryName": "position",
+							"FileName": "stocktake_position.csv"
 						}
 					}
 				]
@@ -305,10 +302,6 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query3-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
 							"FileName": "count.csv"
 						}
 					}

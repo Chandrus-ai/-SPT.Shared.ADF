@@ -207,7 +207,7 @@
 						"parameters": {
 							"DirectoryName": "adjustments",
 							"FileName": {
-								"value": "@concat(formatDatetime(utcnow(),'yyyyMMdd'),  '_stocktake_setup_count.csv')",
+								"value": "@concat(formatDatetime(utcnow(),'yyyyMMdd_HHmmss'),  '_stocktake_setup_count.csv')",
 								"type": "Expression"
 							}
 						}

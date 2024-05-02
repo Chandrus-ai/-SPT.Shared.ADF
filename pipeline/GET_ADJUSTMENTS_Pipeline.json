@@ -206,7 +206,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "adjustments",
-							"FileName": "stocktake_setup_count.csv"
+							"FileName": ".csv"
 						}
 					}
 				]

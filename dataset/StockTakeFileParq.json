@@ -1,0 +1,21 @@
+{
+	"name": "StockTakeFileParq",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "StockTakeBISFileServer",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Stock Planning/Stock Take"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}

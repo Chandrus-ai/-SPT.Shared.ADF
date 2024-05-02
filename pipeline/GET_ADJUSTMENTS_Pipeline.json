@@ -304,6 +304,7 @@
 						"referenceName": "StockTakeBlob",
 						"type": "DatasetReference",
 						"parameters": {
+							"DirectoryName": "adjustments",
 							"FileName": "count.csv"
 						}
 					}

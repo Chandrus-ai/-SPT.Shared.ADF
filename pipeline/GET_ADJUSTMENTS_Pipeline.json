@@ -206,10 +206,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "adjustments",
-							"FileName": {
-								"value": "@concat(formatDatetime(utcnow(),'yyyyMMdd_HHmmss'),  '_stocktake_setup_count.csv')",
-								"type": "Expression"
-							}
+							"FileName": "_stocktake_setup_count.csv"
 						}
 					}
 				]

@@ -5,6 +5,11 @@
 			"referenceName": "StockTakeBISFileServer",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"FileName": {
+				"type": "string"
+			}
+		},
 		"folder": {
 			"name": "Stock Planning/Stock Take"
 		},

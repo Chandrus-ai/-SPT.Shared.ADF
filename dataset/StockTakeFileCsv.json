@@ -22,7 +22,7 @@
 			"location": {
 				"type": "FileServerLocation",
 				"fileName": {
-					"value": "@dataset().FileName",
+					"value": "@concat(formatDatetime(utcnow(),'yyyyMMdd_HHmmss'), '_', dataset().FileName)",
 					"type": "Expression"
 				},
 				"folderPath": {

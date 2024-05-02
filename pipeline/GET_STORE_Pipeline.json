@@ -138,7 +138,11 @@
 				"outputs": [
 					{
 						"referenceName": "StockTakeFileCsv",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": "setup_stores",
+							"FileName": "stocktake_setup_stores.csv"
+						}
 					}
 				]
 			},
@@ -172,7 +176,7 @@
 					"sink": {
 						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "AzureBlobStorageWriteSettings",
+							"type": "FileServerWriteSettings",
 							"copyBehavior": "PreserveHierarchy"
 						},
 						"formatSettings": {
@@ -229,13 +233,10 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "StockTakeBlob",
+						"referenceName": "StockTakeFileCsv",
 						"type": "DatasetReference",
 						"parameters": {
-							"DirectoryName": {
-								"value": "@concat('query2-', pipeline()?.TriggeredByPipelineRunId)",
-								"type": "Expression"
-							},
+							"DirectoryName": "setup_stores",
 							"FileName": "count.csv"
 						}
 					}

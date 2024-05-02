@@ -201,7 +201,10 @@
 				"outputs": [
 					{
 						"referenceName": "StockTakeFileParq",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"DirectoryName": "adjustments"
+						}
 					}
 				]
 			},

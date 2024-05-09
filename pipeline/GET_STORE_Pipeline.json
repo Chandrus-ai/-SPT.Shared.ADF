@@ -237,7 +237,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "setup_stores",
-							"FileName": "count.csv"
+							"FileName": "stocktake_setup_stores_trigger.csv"
 						}
 					}
 				]

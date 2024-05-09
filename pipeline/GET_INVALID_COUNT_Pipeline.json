@@ -225,7 +225,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "item_errors",
-							"FileName": "count.csv"
+							"FileName": "stocktake_item_errors_trigger.csv"
 						}
 					}
 				]

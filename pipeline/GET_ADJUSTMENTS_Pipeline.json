@@ -302,7 +302,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "adjustments",
-							"FileName": "count.csv"
+							"FileName": "stocktake_adjustments_trigger.csv"
 						}
 					}
 				]

@@ -303,7 +303,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"DirectoryName": "position",
-							"FileName": "count.csv"
+							"FileName": "stocktake_position_trigger.csv"
 						}
 					}
 				]

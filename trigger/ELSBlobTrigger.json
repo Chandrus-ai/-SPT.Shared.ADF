@@ -1,5 +1,5 @@
 {
-	"name": "ELSBlobTriggerEG",
+	"name": "ELSBlobTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

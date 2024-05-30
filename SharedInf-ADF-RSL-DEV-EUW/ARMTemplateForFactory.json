@@ -7,11 +7,6 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"CustomsAzureSqlService_connectionString": {
-			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'CustomsAzureSqlService'",
-			"defaultValue": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
-		},
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'",
@@ -45,10 +40,6 @@
 			"type": "string",
 			"defaultValue": "sp-storageacc-connectionstring"
 		},
-		"ELSBlobTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
-		},
 		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 			"type": "string",
 			"defaultValue": "NDRDS"
@@ -61,6 +52,10 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
+		"ELSBlobTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+		},
 		"default_properties_DB2SchemaName_value": {
 			"type": "string",
 			"defaultValue": "NDRDA"
@@ -70,365 +65,6 @@
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
-		{
-			"name": "[concat(parameters('factoryName'), '/DailyOperations_Pipeline')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "Copy Discrepancies",
-						"description": "Copy Daily Discrepancies from NDRDA.R80533_CMS_STOCK_DIFF",
-						"type": "Copy",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"source": {
-								"type": "Db2Source"
-							},
-							"sink": {
-								"type": "AzureSqlSink",
-								"writeBehavior": "upsert",
-								"upsertSettings": {
-									"useTempDB": true,
-									"keys": [
-										"Date",
-										"Item",
-										"PartnerCode"
-									]
-								},
-								"sqlWriterUseTableLock": false,
-								"disableMetricsCollection": false
-							},
-							"enableStaging": false,
-							"translator": {
-								"type": "TabularTranslator",
-								"mappings": [
-									{
-										"source": {
-											"name": "TP_PARTNER",
-											"type": "String"
-										},
-										"sink": {
-											"name": "PartnerCode",
-											"type": "String",
-											"physicalType": "nvarchar"
-										}
-									},
-									{
-										"source": {
-											"name": "ITEM",
-											"type": "String"
-										},
-										"sink": {
-											"name": "Item",
-											"type": "String",
-											"physicalType": "nvarchar"
-										}
-									},
-									{
-										"source": {
-											"name": "WH_OPENING_BALANCE",
-											"type": "Decimal"
-										},
-										"sink": {
-											"name": "WarehouseOpening",
-											"type": "Int32",
-											"physicalType": "int"
-										}
-									},
-									{
-										"source": {
-											"name": "CMUK_RECEIPTS",
-											"type": "Decimal"
-										},
-										"sink": {
-											"name": "CMUKReceipts",
-											"type": "Int32",
-											"physicalType": "int"
-										}
-									},
-									{
-										"source": {
-											"name": "CMUK_REMOVALS",
-											"type": "Decimal"
-										},
-										"sink": {
-											"name": "CMUKRemovals",
-											"type": "Int32",
-											"physicalType": "int"
-										}
-									},
-									{
-										"source": {
-											"name": "CMUK_CLOSING_BALANCE",
-											"type": "Decimal"
-										},
-										"sink": {
-											"name": "CMUKBalance",
-											"type": "Int32",
-											"physicalType": "int"
-										}
-									},
-									{
-										"source": {
-											"name": "WH_CLOSING_BALANCE",
-											"type": "Decimal"
-										},
-										"sink": {
-											"name": "WarehouseBalance",
-											"type": "Int32",
-											"physicalType": "int"
-										}
-									},
-									{
-										"source": {
-											"name": "DIFFERENCE",
-											"type": "Decimal"
-										},
-										"sink": {
-											"name": "Difference",
-											"type": "Int32",
-											"physicalType": "int"
-										}
-									},
-									{
-										"source": {
-											"name": "TRANSMISSION_DATE",
-											"type": "DateTime"
-										},
-										"sink": {
-											"name": "Date",
-											"type": "DateTime",
-											"physicalType": "datetime2"
-										}
-									}
-								],
-								"typeConversion": true,
-								"typeConversionSettings": {
-									"allowDataTruncation": true,
-									"treatBooleanAsNumber": false
-								}
-							}
-						},
-						"inputs": [
-							{
-								"referenceName": "Db2_DailyDiscrepancies",
-								"type": "DatasetReference",
-								"parameters": {
-									"DB2Schema": {
-										"value": "@pipeline().globalParameters.DB2SchemaName",
-										"type": "Expression"
-									}
-								}
-							}
-						],
-						"outputs": [
-							{
-								"referenceName": "AzureSql_DailyDiscrepancies",
-								"type": "DatasetReference",
-								"parameters": {}
-							}
-						]
-					},
-					{
-						"name": "Update Discrepancy Count",
-						"type": "Script",
-						"dependsOn": [
-							{
-								"activity": "Copy Discrepancies",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"linkedServiceName": {
-							"referenceName": "CustomsAzureSqlService",
-							"type": "LinkedServiceReference"
-						},
-						"typeProperties": {
-							"scripts": [
-								{
-									"type": "Query",
-									"text": {
-										"value": "DECLARE @i INT = 1;\nDECLARE @DATE DATE;\nDECLARE @TOTALCT INT;\nDECLARE @COUNT INT = 0;\n\nWHILE @i < 31\nBEGIN\n    SET @DATE = dateadd(day,datediff(day,@i,GETDATE()),0);\n\tSET @TOTALCT = (SELECT count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE);\n\n\tIF @TOTALCT > 0\t\n\tBEGIN\n\t\tSET @COUNT = (SELECT count(*) FROM [dbo].[DiscrepancyCounts] WHERE [Date] = @DATE)\n\t\tIF (@COUNT > 0)\n\t\t\tBEGIN \t\t\t\n\t\t\t\tUPDATE [dbo].[DiscrepancyCounts]\n\t\t\t\tSET [Date] = @DATE,\n\t\t\t\t\tTotalValidCount = @TOTALCT\n\t\t\t\tWHERE [Date] = @DATE;\n\t\t\tEND\n\t\tELSE\n\t\t\tBEGIN\n\t\t\t\tINSERT INTO [dbo].[DiscrepancyCounts] ([Date], TotalValidCount)\n\t\t\t\tSELECT @DATE, count(*) FROM [dbo].[Discrepancies] WHERE [Date] = @DATE;\n\t\t\tEND\n\tEND\n    SET @i = @i + 1;\nEND;",
-										"type": "Expression"
-									}
-								}
-							],
-							"scriptBlockExecutionTimeout": "02:00:00"
-						}
-					},
-					{
-						"name": "Delete Expired Discrepancies",
-						"type": "Script",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"linkedServiceName": {
-							"referenceName": "CustomsAzureSqlService",
-							"type": "LinkedServiceReference"
-						},
-						"typeProperties": {
-							"scripts": [
-								{
-									"type": "Query",
-									"text": {
-										"value": "-- Keeping the expired data for a week more\nDECLARE @BACKUP_DAYS INT = 37;\n\nDELETE FROM [dbo].[Discrepancies] where [Date] < dateadd(day,datediff(day,@BACKUP_DAYS,GETDATE()),0);",
-										"type": "Expression"
-									}
-								}
-							],
-							"scriptBlockExecutionTimeout": "02:00:00"
-						}
-					},
-					{
-						"name": "Copy Invalid Reason Codes",
-						"type": "Copy",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"source": {
-								"type": "Db2Source",
-								"query": {
-									"value": "@concat('SELECT TRANSMISSION_DATE AS FirstAddedDate, \nCASE SOURCE\nWHEN ''DIR''  THEN ''Directory''\nELSE ''Retail''\nEND AS Type\n, REASON_CODE AS CODE, WAREHOUSE\nFROM '\n, pipeline().globalParameters.DB2SchemaName, \n'.R80534_CMS_REASON_CODE_ERR')",
-									"type": "Expression"
-								}
-							},
-							"sink": {
-								"type": "AzureSqlSink",
-								"writeBehavior": "upsert",
-								"upsertSettings": {
-									"useTempDB": true,
-									"keys": [
-										"Code",
-										"Type"
-									]
-								},
-								"sqlWriterUseTableLock": false,
-								"disableMetricsCollection": false
-							},
-							"enableStaging": false,
-							"translator": {
-								"type": "TabularTranslator",
-								"mappings": [
-									{
-										"source": {
-											"name": "CODE",
-											"type": "String"
-										},
-										"sink": {
-											"name": "Code",
-											"type": "String",
-											"physicalType": "nvarchar"
-										}
-									},
-									{
-										"source": {
-											"name": "TYPE",
-											"type": "String"
-										},
-										"sink": {
-											"name": "Type",
-											"type": "String",
-											"physicalType": "nvarchar"
-										}
-									},
-									{
-										"source": {
-											"name": "WAREHOUSE",
-											"type": "String"
-										},
-										"sink": {
-											"name": "Warehouse",
-											"type": "String",
-											"physicalType": "nvarchar"
-										}
-									},
-									{
-										"source": {
-											"name": "FIRSTADDEDDATE",
-											"type": "DateTime"
-										},
-										"sink": {
-											"name": "FirstAddedDate",
-											"type": "DateTime",
-											"physicalType": "datetime2"
-										}
-									}
-								],
-								"typeConversion": true,
-								"typeConversionSettings": {
-									"allowDataTruncation": true,
-									"treatBooleanAsNumber": false
-								}
-							}
-						},
-						"inputs": [
-							{
-								"referenceName": "DB2_InvalidReasonCode",
-								"type": "DatasetReference",
-								"parameters": {
-									"DB2Schema": {
-										"value": "@pipeline().globalParameters.DB2SchemaName",
-										"type": "Expression"
-									}
-								}
-							}
-						],
-						"outputs": [
-							{
-								"referenceName": "Az_Sql_InvalidReasonCodes",
-								"type": "DatasetReference",
-								"parameters": {}
-							}
-						]
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"folder": {
-					"name": "Customs/Stock Balance"
-				},
-				"annotations": []
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/datasets/Db2_DailyDiscrepancies')]",
-				"[concat(variables('factoryId'), '/datasets/AzureSql_DailyDiscrepancies')]",
-				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]",
-				"[concat(variables('factoryId'), '/datasets/DB2_InvalidReasonCode')]",
-				"[concat(variables('factoryId'), '/datasets/Az_Sql_InvalidReasonCodes')]"
-			]
-		},
 		{
 			"name": "[concat(parameters('factoryName'), '/ELS_Filetransfer_Pipeline')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
@@ -2668,191 +2304,6 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/Az_Sql_InvalidReasonCodes')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "CustomsAzureSqlService",
-					"type": "LinkedServiceReference"
-				},
-				"folder": {
-					"name": "Customs/Stock Balance"
-				},
-				"annotations": [],
-				"type": "AzureSqlTable",
-				"schema": [
-					{
-						"name": "Id",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "Code",
-						"type": "nvarchar"
-					},
-					{
-						"name": "Type",
-						"type": "nvarchar"
-					},
-					{
-						"name": "Warehouse",
-						"type": "nvarchar"
-					},
-					{
-						"name": "FirstAddedDate",
-						"type": "datetime2",
-						"scale": 7
-					}
-				],
-				"typeProperties": {
-					"schema": "dbo",
-					"table": "InvalidReasonCodes"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/AzureSql_DailyDiscrepancies')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "CustomsAzureSqlService",
-					"type": "LinkedServiceReference"
-				},
-				"folder": {
-					"name": "Customs/Stock Balance"
-				},
-				"annotations": [],
-				"type": "AzureSqlTable",
-				"schema": [
-					{
-						"name": "Id",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "PartnerCode",
-						"type": "nvarchar"
-					},
-					{
-						"name": "Item",
-						"type": "nvarchar"
-					},
-					{
-						"name": "WarehouseOpening",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "CMUKReceipts",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "CMUKRemovals",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "CMUKBalance",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "WarehouseBalance",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "Difference",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "Date",
-						"type": "datetime2",
-						"scale": 7
-					}
-				],
-				"typeProperties": {
-					"schema": "dbo",
-					"table": "Discrepancies"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/CustomsAzureSqlService')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/DB2_InvalidReasonCode')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "SharedDb2Service",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"DB2Schema": {
-						"type": "string",
-						"defaultValue": "NDRDA"
-					}
-				},
-				"folder": {
-					"name": "Customs/Stock Balance"
-				},
-				"annotations": [],
-				"type": "Db2Table",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().DB2Schema",
-						"type": "Expression"
-					},
-					"table": "R80534_CMS_REASON_CODE_ERR"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/SharedDb2Service')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/Db2_DailyDiscrepancies')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "SharedDb2Service",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"DB2Schema": {
-						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "Customs/Stock Balance"
-				},
-				"annotations": [],
-				"type": "Db2Table",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().DB2Schema",
-						"type": "Expression"
-					},
-					"table": "R80533_CMS_STOCK_DIFF"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/SharedDb2Service')]"
-			]
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/ProcessedTraxData')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -3175,25 +2626,6 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/CustomsAzureSqlService')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureSqlDatabase",
-				"typeProperties": {
-					"connectionString": "[parameters('CustomsAzureSqlService_connectionString')]"
-				},
-				"connectVia": {
-					"referenceName": "SQLServerIR",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SQLServerIR')]"
-			]
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobStorageService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -3344,66 +2776,6 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ELSBlobTrigger')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "ELS_Filetransfer_Pipeline",
-							"type": "PipelineReference"
-						},
-						"parameters": {}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/data/blobs/TraxData",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('ELSBlobTrigger_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/ELS_Filetransfer_Pipeline')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/StockBalanceDailyTrigger')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "DailyOperations_Pipeline",
-							"type": "PipelineReference"
-						},
-						"parameters": {}
-					}
-				],
-				"type": "ScheduleTrigger",
-				"typeProperties": {
-					"recurrence": {
-						"frequency": "Hour",
-						"interval": 24,
-						"startTime": "2024-04-15T06:30:00",
-						"timeZone": "GMT Standard Time"
-					}
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/DailyOperations_Pipeline')]"
-			]
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/StockTakeBlobTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
@@ -3504,6 +2876,36 @@
 				"typeProperties": {}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ELSBlobTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "ELS_Filetransfer_Pipeline",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/data/blobs/TraxData",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('ELSBlobTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/ELS_Filetransfer_Pipeline')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/default')]",

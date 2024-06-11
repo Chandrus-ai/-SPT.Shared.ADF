@@ -1,5 +1,5 @@
 {
-	"name": "ELSBlobTrigger_TRAX",
+	"name": "ELSBlobTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

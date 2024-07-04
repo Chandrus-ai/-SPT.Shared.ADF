@@ -40,10 +40,6 @@
 			"type": "string",
 			"defaultValue": "sp-storageacc-connectionstring"
 		},
-		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
-		},
 		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 			"type": "string",
 			"defaultValue": "NDRDS"
@@ -55,6 +51,10 @@
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"ELSTRAXTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
 		"containerUri": {
 			"type": "string",
@@ -128,8 +128,8 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
-						"value": "[parameters('ELSBlobTriggerTRAX_properties_typeProperties_scope')]"
+					"ELSTRAXTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('ELSTRAXTrigger_properties_typeProperties_scope')]"
 					},
 					"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 						"value": "[parameters('StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName')]"

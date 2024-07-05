@@ -7,7 +7,7 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-PREPROD-EUW"
 		},
-		"ELSTRAXTrigger_properties_typeProperties_scope": {
+		"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
@@ -1714,7 +1714,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ELSTRAXTrigger')]",
+			"name": "[concat(parameters('factoryName'), '/ELSTRAXBlobTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1733,7 +1733,7 @@
 				"typeProperties": {
 					"blobPathBeginsWith": "/data/blobs/TraxData",
 					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('ELSTRAXTrigger_properties_typeProperties_scope')]",
+					"scope": "[parameters('ELSTRAXBlobTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]

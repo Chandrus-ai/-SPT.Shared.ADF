@@ -12,6 +12,10 @@
 				},
 				"secretName": "els-storageacc-connectionstring"
 			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
 		}
 	}
 }

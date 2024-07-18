@@ -2,6 +2,9 @@
 	"name": "SharedInf-ADFIR-RSL-EUW",
 	"properties": {
 		"type": "SelfHosted",
-		"description": "Self hosted integration runtime for Current Environment"
+		"description": "Self hosted integration runtime for Current Environment",
+		"typeProperties": {
+			"selfContainedInteractiveAuthoringEnabled": true
+		}
 	}
 }

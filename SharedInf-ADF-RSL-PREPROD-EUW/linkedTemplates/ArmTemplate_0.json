@@ -160,7 +160,9 @@
 			"properties": {
 				"type": "SelfHosted",
 				"description": "Self hosted integration runtime for Current Environment",
-				"typeProperties": {}
+				"typeProperties": {
+					"selfContainedInteractiveAuthoringEnabled": true
+				}
 			},
 			"dependsOn": []
 		},

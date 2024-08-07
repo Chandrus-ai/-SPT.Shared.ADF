@@ -113,7 +113,12 @@ else {
     Write-Output "Starting active triggers"
     $activeTriggerNames | ForEach-Object { 
         Write-Output "Enabling trigger " $_
-        Start-AzDataFactoryV2Trigger -ResourceGroupName $DataFactoryResourceGroupName -DataFactoryName $DataFactoryName -Name $_ -Force 
+        try {
+            Start-AzDataFactoryV2Trigger -ResourceGroupName $DataFactoryResourceGroupName -DataFactoryName $DataFactoryName -Name $_ -Force
+            } 
+        catch {
+            Write-Output "Failed to start trigger $_. Error: $($Error[0].Message)"
+              }
     }
   } 
   elseif ($State -eq "Stop") {

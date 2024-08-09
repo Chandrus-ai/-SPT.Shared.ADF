@@ -17,7 +17,7 @@
 		},
 		"StockTakeBlobTrigger_properties_typeProperties_scope": {
 			"type": "string",
-			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourcegroups/SharedInf-RG-RSL-PREPROD-EUW/providers/Microsoft.DataFactory/factories/SharedInf-ADF-RSL-PREPROD-EUW/triggers/StockTakeBlobTrigger" 
+			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/StockPlanning-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/spstrslppeuw" 
 		}
 	},
 	"variables": {

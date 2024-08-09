@@ -35,12 +35,6 @@
 		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
 			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
-		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
-			"value": "NDRDS"
-		},
-		"StockTakeBlobTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/StockPlanning-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/spstrslppeuw" 
-		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/PricingService-RG-RSL-PREPROD-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-PREPROD-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},

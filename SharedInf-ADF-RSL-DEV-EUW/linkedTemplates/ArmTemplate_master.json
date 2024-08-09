@@ -5,7 +5,7 @@
 		"factoryName": {
 			"type": "string",
 			"metadata": "Data Factory name",
-			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
+			"defaultValue": "SharedInf-ADF-RSL-PREPROD-EUW"
 		},
 		"SharedDb2Service_connectionString": {
 			"type": "secureString",
@@ -26,15 +26,15 @@
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
-			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+			"defaultValue": "https://ELSKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
-			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
+			"defaultValue": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
-			"defaultValue": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
+			"defaultValue": "https://SP-KV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
@@ -42,7 +42,7 @@
 		},
 		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
 			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
 		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 			"type": "string",
@@ -54,7 +54,7 @@
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/PricingService-RG-RSL-PREPROD-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-PREPROD-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
 		"default_properties_DB2SchemaName_value": {
 			"type": "string",
@@ -74,7 +74,7 @@
 	},
 	"resources": [
 		{
-			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0",
+			"name": "SharedInf-ADF-RSL-PREPROD-EUW_ArmTemplate_0",
 			"type": "Microsoft.Resources/deployments",
 			"apiVersion": "2018-02-01",
 			"properties": {
@@ -122,7 +122,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_1",
+			"name": "SharedInf-ADF-RSL-PREPROD-EUW_ArmTemplate_1",
 			"type": "Microsoft.Resources/deployments",
 			"apiVersion": "2018-02-01",
 			"properties": {
@@ -147,7 +147,7 @@
 				}
 			},
 			"dependsOn": [
-				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0')]"
+				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-PREPROD-EUW_ArmTemplate_0')]"
 			]
 		}
 	]

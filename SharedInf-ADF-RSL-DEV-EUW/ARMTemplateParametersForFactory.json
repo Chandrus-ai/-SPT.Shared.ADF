@@ -3,7 +3,7 @@
 	"contentVersion": "1.0.0.0",
 	"parameters": {
 		"factoryName": {
-			"value": "SharedInf-ADF-RSL-DEV-EUW"
+			"value": "SharedInf-ADF-RSL-PREPROD-EUW"
 		},
 		"CustomsAzureSqlService_connectionString": {
 			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=az-sqldb-rsl-dev-euw-customstax.database.windows.net;Initial Catalog=SPTCustomsStockBalance"
@@ -21,19 +21,19 @@
 			"value": "next-plc\\SVC-SPT-ADF-ELS-QA"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+			"value": "https://ELSKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
+			"value": "https://shinfKV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
+			"value": "https://SP-KV-RSL-PP-EUW.vault.azure.net/"
 		},
 		"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
 			"value": "sp-storageacc-connectionstring"
 		},
 		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
 		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 			"value": "NDRDS"
@@ -42,7 +42,7 @@
 			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/StockPlanning-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/spstrslppeuw" 
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/PricingService-RG-RSL-PREPROD-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-PREPROD-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
 		"default_properties_DB2SchemaName_value": {
 			"value": "NDRDA"

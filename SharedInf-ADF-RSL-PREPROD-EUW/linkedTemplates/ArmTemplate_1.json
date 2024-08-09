@@ -5,11 +5,11 @@
 		"factoryName": {
 			"type": "string",
 			"metadata": "Data Factory name",
-			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
+			"defaultValue": "SharedInf-ADF-RSL-PREPROD-EUW"
 		},
 		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
 			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
 		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
 			"type": "string",

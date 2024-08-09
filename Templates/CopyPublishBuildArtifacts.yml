@@ -11,7 +11,7 @@
         - task: CopyFiles@2
           displayName: 'Copy Files to: $(build.artifactstagingdirectory)'
           inputs:
-            SourceFolder: '$(Build.SourcesDirectory)/SharedInf-ADF-RSL-DEV-EUW'
+            SourceFolder: '$(Build.SourcesDirectory)/SharedInf-ADF-RSL-PREPROD-EUW'
             Contents: '**'
             TargetFolder: '$(Build.ArtifactStagingDirectory)/drop'
   

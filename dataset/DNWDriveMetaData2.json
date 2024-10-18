@@ -5,6 +5,12 @@
 			"referenceName": "PoCNetworkDriveConnectorService",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"name": {
+				"type": "string",
+				"defaultValue": "@item().name"
+			}
+		},
 		"folder": {
 			"name": "PoCDataSets"
 		},

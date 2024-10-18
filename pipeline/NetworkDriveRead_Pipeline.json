@@ -35,7 +35,14 @@
 			{
 				"name": "Set variable1",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Get Metadata1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -53,7 +60,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "Append variable2",
+						"activity": "Set variable1",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -62,7 +69,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@variables('items')",
+						"value": "@variables('items')[0]",
 						"type": "Expression"
 					},
 					"activities": [
@@ -202,23 +209,6 @@
 				"typeProperties": {
 					"variableName": "result",
 					"value": "@variables('lastm')"
-				}
-			},
-			{
-				"name": "Append variable2",
-				"type": "AppendVariable",
-				"dependsOn": [
-					{
-						"activity": "Get Metadata1",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"userProperties": [],
-				"typeProperties": {
-					"variableName": "items",
-					"value": "@activity('Get Metadata1').output.childItems"
 				}
 			}
 		],

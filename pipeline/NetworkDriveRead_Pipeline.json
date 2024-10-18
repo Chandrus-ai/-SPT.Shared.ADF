@@ -50,7 +50,9 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "poc_nwdrive_items",
-					"value": "@activity('Get Metadata1').output.childItems"
+					"value": [
+						"@activity('Get Metadata1').output.childItems"
+					]
 				}
 			},
 			{
@@ -207,7 +209,7 @@
 		],
 		"variables": {
 			"poc_nwdrive_items": {
-				"type": "String"
+				"type": "Array"
 			},
 			"lf": {
 				"type": "String"

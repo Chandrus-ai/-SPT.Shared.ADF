@@ -66,10 +66,6 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
-					"items": {
-						"value": "@variables('items')",
-						"type": "Expression"
-					},
 					"activities": [
 						{
 							"name": "Get Metadata2",

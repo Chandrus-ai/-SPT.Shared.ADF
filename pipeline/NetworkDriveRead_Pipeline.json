@@ -168,7 +168,9 @@
 							"userProperties": [],
 							"typeProperties": {
 								"variableName": "lf",
-								"value": "@activity('Get Metadata3').output.childItems"
+								"value": [
+									"@activity('Get Metadata3').output.childItems"
+								]
 							}
 						},
 						{
@@ -218,7 +220,7 @@
 				"type": "Array"
 			},
 			"lf": {
-				"type": "String"
+				"type": "Array"
 			},
 			"lastm": {
 				"type": "Array"

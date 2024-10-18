@@ -31,8 +31,34 @@
 						"type": "DelimitedTextReadSettings"
 					}
 				}
+			},
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Get Metadata1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "poc_nwdrive_items",
+					"value": "@activity('Get Metadata1').output.childItems"
+				}
 			}
 		],
+		"variables": {
+			"poc_nwdrive_items": {
+				"type": "String"
+			}
+		},
 		"folder": {
 			"name": "PoC Pipelines"
 		},

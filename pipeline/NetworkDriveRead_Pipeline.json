@@ -223,7 +223,7 @@
 				"type": "Array"
 			},
 			"lastm": {
-				"type": "Array"
+				"type": "String"
 			},
 			"result": {
 				"type": "String"

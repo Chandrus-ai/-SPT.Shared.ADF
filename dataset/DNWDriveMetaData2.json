@@ -7,8 +7,7 @@
 		},
 		"parameters": {
 			"name": {
-				"type": "array",
-				"defaultValue": "@item().name"
+				"type": "array"
 			}
 		},
 		"folder": {

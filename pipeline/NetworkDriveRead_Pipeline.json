@@ -66,6 +66,10 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"items": {
+						"value": "@variables('poc_nwdrive_items')",
+						"type": "Expression"
+					},
 					"activities": [
 						{
 							"name": "Get Metadata2",

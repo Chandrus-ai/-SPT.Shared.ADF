@@ -1,0 +1,23 @@
+{
+	"name": "PoCNetworkDriveConnectorService",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "\\\\end-epdf01.next-uk.next.loc\\eCommerce\\Content-AUTH\\COMMON\\Items\\Default\\Default\\ItemImages\\AltItemSearch",
+			"userId": "next-plc\\SVC-SPT-ADF-ELS-QA",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "SharedAzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "ADF-ServiceAccountPassword"
+			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

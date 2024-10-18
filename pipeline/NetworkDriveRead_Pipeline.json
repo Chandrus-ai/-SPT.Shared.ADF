@@ -91,7 +91,7 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"name": {
-											"value": "@item().id",
+											"value": "@item().name",
 											"type": "Expression"
 										}
 									}

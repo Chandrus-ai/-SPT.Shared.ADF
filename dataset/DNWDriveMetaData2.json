@@ -7,7 +7,7 @@
 		},
 		"parameters": {
 			"name": {
-				"type": "int",
+				"type": "array",
 				"defaultValue": "@item().name"
 			}
 		},

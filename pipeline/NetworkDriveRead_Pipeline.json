@@ -87,13 +87,10 @@
 							"userProperties": [],
 							"typeProperties": {
 								"dataset": {
-									"referenceName": "NwDriveMetaDeta3",
+									"referenceName": "DNWDriveMetaData2",
 									"type": "DatasetReference",
 									"parameters": {
-										"name": {
-											"value": "@item().name",
-											"type": "Expression"
-										}
+										"name": "@item().name"
 									}
 								},
 								"fieldList": [
@@ -104,7 +101,7 @@
 									"enablePartitionDiscovery": false
 								},
 								"formatSettings": {
-									"type": "JsonReadSettings"
+									"type": "DelimitedTextReadSettings"
 								}
 							}
 						},

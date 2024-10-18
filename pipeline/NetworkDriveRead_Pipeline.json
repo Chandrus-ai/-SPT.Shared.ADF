@@ -208,7 +208,9 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "result",
-					"value": "@variables('lastm')"
+					"value": [
+						"@variables('lastm')"
+					]
 				}
 			}
 		],
@@ -223,7 +225,7 @@
 				"type": "Array"
 			},
 			"result": {
-				"type": "String"
+				"type": "Array"
 			}
 		},
 		"folder": {

@@ -176,6 +176,27 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "Set variable3",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "ForEach1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "result",
+					"value": "@variables('lastm')"
+				}
 			}
 		],
 		"variables": {
@@ -187,6 +208,9 @@
 			},
 			"lastm": {
 				"type": "Array"
+			},
+			"result": {
+				"type": "String"
 			}
 		},
 		"folder": {

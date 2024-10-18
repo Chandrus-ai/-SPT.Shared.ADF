@@ -88,7 +88,13 @@
 							"typeProperties": {
 								"dataset": {
 									"referenceName": "DNWDriveMetaData2",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"name": {
+											"value": "@item().name",
+											"type": "Expression"
+										}
+									}
 								},
 								"fieldList": [
 									"lastModified"

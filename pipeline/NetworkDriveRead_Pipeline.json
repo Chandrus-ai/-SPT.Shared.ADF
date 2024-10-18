@@ -1,0 +1,10 @@
+{
+	"name": "NetworkDriveRead_Pipeline",
+	"properties": {
+		"description": "Get a list of filenames in a Network drive",
+		"folder": {
+			"name": "PoC Pipelines"
+		},
+		"annotations": []
+	}
+}

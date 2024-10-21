@@ -1,5 +1,6 @@
 {
 	"name": "StockPlanningKeyVault",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "AzureKeyVault",

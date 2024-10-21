@@ -334,6 +334,8 @@
 		"folder": {
 			"name": "Stock Planning/Stock Take"
 		},
-		"annotations": []
-	}
+		"annotations": [],
+		"lastPublishTime": "2024-04-16T14:40:16Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
 }

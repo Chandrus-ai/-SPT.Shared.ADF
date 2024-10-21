@@ -1,5 +1,6 @@
 {
 	"name": "ELSFileServerConnection",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "FileServer",
@@ -19,6 +20,5 @@
 			"referenceName": "SharedInf-ADFIR-RSL-EUW",
 			"type": "IntegrationRuntimeReference"
 		}
-	},
-	"type": "Microsoft.DataFactory/factories/linkedservices"
+	}
 }

@@ -1,0 +1,26 @@
+{
+	"name": "Db2Table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SharedDb2Service",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"SchemaName": {
+				"type": "string",
+				"defaultValue": "NDRDS"
+			}
+		},
+		"annotations": [],
+		"type": "Db2Table",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().SchemaName",
+				"type": "Expression"
+			},
+			"table": "R80800_STOCKTAKE_CONFIG"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

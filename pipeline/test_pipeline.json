@@ -1,0 +1,9 @@
+{
+	"name": "test_pipeline",
+	"properties": {
+		"folder": {
+			"name": "PoC Pipelines"
+		},
+		"annotations": []
+	}
+}

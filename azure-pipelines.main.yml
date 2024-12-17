@@ -1,0 +1,45 @@
+parameters:
+  - name: stage
+    displayName: Deployment Stage
+    type: string
+    default: "Pre-Prod"
+    values:
+      - "Pre-Prod"
+      - "Prod"
+
+
+trigger:
+  - None
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+
+  - stage: CopyPublishBuildArtifacts
+    displayName: 'Copy and Publish Build Artifacts'
+    jobs:
+      - template: "Templates/CopyPublishBuildArtifacts.yml"
+
+  - stage: Deploy
+    displayName: 'Deploy Build Artifacts'
+    dependsOn: 
+      - CopyPublishBuildArtifacts
+    variables:
+      - ${{ if eq(parameters.stage, 'Pre-Prod') }}:
+          - group: "ELSADF-QA"
+      - ${{ if eq(parameters.stage, 'Prod') }}:
+          - group: "ELSADF-Prod"
+    jobs:
+      - ${{ if eq(parameters.stage, 'Pre-Prod') }}:
+          - template: "Templates/Deploy.yml"
+            parameters:
+              azureSubscription: "SharedInf-Spn-RSL-PREPROD"
+              environment: "ELSADF-PreProd"
+
+ 
+      - ${{ if eq(parameters.stage, 'Prod') }}:
+          - template: "Templates/Deploy.yml"
+            parameters:
+              azureSubscription: "SharedInf-Spn-RSL-PROD"
+              environment: "ELSADF-Prod" 

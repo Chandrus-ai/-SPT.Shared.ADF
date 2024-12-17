@@ -1,0 +1,231 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
+		},
+		"AzureSqlDatabase1_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'AzureSqlDatabase1'"
+		},
+		"FileServer1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'FileServer1'"
+		},
+		"Pricing_Extract_Audit_Architect_POC_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'Pricing_Extract_Audit_Architect_POC'"
+		},
+		"SharedDb2Service_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'",
+			"defaultValue": "server=ibm-emerald.next-uk.next.loc:446;database=DND0;username=SVRC015;packageCollection=ADFRETL;authenticationType=Basic"
+		},
+		"StockTakeBISFileServer_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'StockTakeBISFileServer'"
+		},
+		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
+			"type": "string",
+			"defaultValue": "els-storageacc-connectionstring"
+		},
+		"ELSFileServerConnection_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy\\Stock\\QSMQFTP"
+		},
+		"ELSFileServerConnection_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
+		},
+		"ELSKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"FileServer1_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy"
+		},
+		"FileServer1_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
+		},
+		"Pricing_Extract_Audit_Architect_POC_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "\\\\end-ipdf01\\sitedrv\\MFT\\mft\\Usr\\NEXT-PLC.SPTFinOps\\Stocktake\\QS\\ToBeProcessed\\Archive"
+		},
+		"Pricing_Extract_Audit_Architect_POC_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "next-plc\\MASHAIk"
+		},
+		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
+		},
+		"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
+			"type": "string",
+			"defaultValue": "sp-storageacc-connectionstring"
+		},
+		"StockTakeBISFileServer_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "\\\\end-ipdf01\\sitedrv\\GS\\MFT-B\\Usr\\NEXT-PLC.BIS_Azure\\Prod\\Retail\\StockAndPricingTechnology\\Stocktake"
+		},
+		"StockTakeBISFileServer_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "next-plc\\SVC-SPT-STCKPLAN-ADF"
+		},
+		"ELSBlobTriggerEG_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+		},
+		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
+		},
+		"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
+		},
+		"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+			"type": "string",
+			"defaultValue": "NDRDS"
+		},
+		"StockTakeBlobTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/StockPlanning-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/spstrsldeveuw"
+		},
+		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AzureSqlDatabase1_connectionString": {
+						"value": "[parameters('AzureSqlDatabase1_connectionString')]"
+					},
+					"FileServer1_password": {
+						"value": "[parameters('FileServer1_password')]"
+					},
+					"Pricing_Extract_Audit_Architect_POC_password": {
+						"value": "[parameters('Pricing_Extract_Audit_Architect_POC_password')]"
+					},
+					"SharedDb2Service_connectionString": {
+						"value": "[parameters('SharedDb2Service_connectionString')]"
+					},
+					"StockTakeBISFileServer_password": {
+						"value": "[parameters('StockTakeBISFileServer_password')]"
+					},
+					"ELSKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('StockPlanningKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"
+					},
+					"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
+						"value": "[parameters('ELSBlobStorageService_properties_typeProperties_connectionString_secretName')]"
+					},
+					"ELSFileServerConnection_properties_typeProperties_host": {
+						"value": "[parameters('ELSFileServerConnection_properties_typeProperties_host')]"
+					},
+					"ELSFileServerConnection_properties_typeProperties_userId": {
+						"value": "[parameters('ELSFileServerConnection_properties_typeProperties_userId')]"
+					},
+					"FileServer1_properties_typeProperties_host": {
+						"value": "[parameters('FileServer1_properties_typeProperties_host')]"
+					},
+					"FileServer1_properties_typeProperties_userId": {
+						"value": "[parameters('FileServer1_properties_typeProperties_userId')]"
+					},
+					"Pricing_Extract_Audit_Architect_POC_properties_typeProperties_host": {
+						"value": "[parameters('Pricing_Extract_Audit_Architect_POC_properties_typeProperties_host')]"
+					},
+					"Pricing_Extract_Audit_Architect_POC_properties_typeProperties_userId": {
+						"value": "[parameters('Pricing_Extract_Audit_Architect_POC_properties_typeProperties_userId')]"
+					},
+					"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
+						"value": "[parameters('StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName')]"
+					},
+					"StockTakeBISFileServer_properties_typeProperties_host": {
+						"value": "[parameters('StockTakeBISFileServer_properties_typeProperties_host')]"
+					},
+					"StockTakeBISFileServer_properties_typeProperties_userId": {
+						"value": "[parameters('StockTakeBISFileServer_properties_typeProperties_userId')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"ELSBlobTriggerEG_properties_typeProperties_scope": {
+						"value": "[parameters('ELSBlobTriggerEG_properties_typeProperties_scope')]"
+					},
+					"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
+						"value": "[parameters('ELSBlobTriggerTRAX_properties_typeProperties_scope')]"
+					},
+					"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('ELSTRAXBlobTrigger_properties_typeProperties_scope')]"
+					},
+					"StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName": {
+						"value": "[parameters('StockTakeBlobTrigger_properties_ExecuteAllPipelines_parameters_SchemaName')]"
+					},
+					"StockTakeBlobTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('StockTakeBlobTrigger_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0')]"
+			]
+		}
+	]
+}

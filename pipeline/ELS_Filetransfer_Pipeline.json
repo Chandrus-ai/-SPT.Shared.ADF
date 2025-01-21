@@ -4,7 +4,7 @@
 		"description": "Pipeline created to transfer Trax data to on prem",
 		"activities": [
 			{
-				"name": "ELS File Transfer",
+				"name": "ELS File Transfers",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
@@ -69,7 +69,7 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "ELS File Transfer",
+						"activity": "ELS File Transfers",
 						"dependencyConditions": [
 							"Succeeded"
 						]

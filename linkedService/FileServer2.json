@@ -1,0 +1,23 @@
+{
+	"name": "FileServer2",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "\\\\end-ipdf01\\sitedrv\\MFT\\mft\\Usr\\",
+			"userId": "SVRC015",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "SharedAzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "ADF-ServiceAccount"
+			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"name": "giftcardlinkedsftpservice",
+	"properties": {
+		"annotations": [],
+		"type": "Sftp",
+		"typeProperties": {
+			"host": "ibm-idtcp1",
+			"port": 22,
+			"skipHostKeyValidation": false,
+			"hostKeyFingerprint": "ssh-rsa 2048 c1:9e:b2:28:16:b8:d1:9b:00:57:d7:02:a2:71:c4:18",
+			"authenticationType": "SshPublicKey",
+			"userName": "SVRC015",
+			"privateKeyContent": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "SharedAzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "shared-sftp-privatekey"
+			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

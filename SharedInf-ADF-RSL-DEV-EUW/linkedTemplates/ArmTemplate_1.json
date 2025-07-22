@@ -158,6 +158,8 @@
 					{
 						"name": "ELS File Transfer",
 						"type": "Copy",
+						"state": "Inactive",
+						"onInactiveMarkAs": "Succeeded",
 						"dependsOn": [],
 						"policy": {
 							"timeout": "0.12:00:00",
@@ -221,6 +223,8 @@
 						"name": "Move File",
 						"description": "Move File to processed folder",
 						"type": "Copy",
+						"state": "Inactive",
+						"onInactiveMarkAs": "Succeeded",
 						"dependsOn": [
 							{
 								"activity": "ELS File Transfer",
@@ -291,6 +295,8 @@
 					{
 						"name": "Delete Processed File",
 						"type": "Delete",
+						"state": "Inactive",
+						"onInactiveMarkAs": "Succeeded",
 						"dependsOn": [
 							{
 								"activity": "Move File",

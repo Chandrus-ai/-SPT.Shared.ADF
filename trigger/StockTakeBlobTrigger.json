@@ -3,17 +3,7 @@
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",
-		"pipelines": [
-			{
-				"pipelineReference": {
-					"referenceName": "ExecuteAllPipelines",
-					"type": "PipelineReference"
-				},
-				"parameters": {
-					"SchemaName": "NDRDS"
-				}
-			}
-		],
+		"pipelines": [],
 		"type": "BlobEventsTrigger",
 		"typeProperties": {
 			"blobPathBeginsWith": "/stocktake/blobs/trigger",

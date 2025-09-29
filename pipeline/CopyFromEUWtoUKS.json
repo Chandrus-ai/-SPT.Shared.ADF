@@ -20,7 +20,14 @@
 						"storeSettings": {
 							"type": "AzureBlobStorageReadSettings",
 							"recursive": true,
-							"wildcardFileName": "*",
+							"wildcardFolderPath": {
+								"value": "@triggerBody().folderPath",
+								"type": "Expression"
+							},
+							"wildcardFileName": {
+								"value": "@triggerBody().fileName",
+								"type": "Expression"
+							},
 							"enablePartitionDiscovery": false
 						},
 						"formatSettings": {

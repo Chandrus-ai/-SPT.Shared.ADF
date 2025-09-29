@@ -44,6 +44,17 @@
 				]
 			}
 		],
+		"parameters": {
+			"containerName": {
+				"type": "string"
+			},
+			"folderPath": {
+				"type": "string"
+			},
+			"fileName": {
+				"type": "string"
+			}
+		},
 		"folder": {
 			"name": "ZEOS_COPY_EUW_to_UKS"
 		},

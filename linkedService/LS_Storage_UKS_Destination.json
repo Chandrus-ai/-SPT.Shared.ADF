@@ -1,0 +1,20 @@
+{
+	"name": "LS_Storage_UKS_Destination",
+	"properties": {
+		"parameters": {
+			"destination_container": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"serviceEndpoint": "https://dlistrsldevuks.blob.core.windows.net/",
+			"accountKind": "StorageV2"
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

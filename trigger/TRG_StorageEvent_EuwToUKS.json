@@ -8,6 +8,11 @@
 				"pipelineReference": {
 					"referenceName": "CopyFromEUWtoUKS",
 					"type": "PipelineReference"
+				},
+				"parameters": {
+					"containerName": "@triggerOutputs().body.containerName",
+					"folderPath": "@triggerOutputs().body.folderPath",
+					"fileName": "@triggerOutputs().body.fileName"
 				}
 			}
 		],

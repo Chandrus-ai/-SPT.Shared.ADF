@@ -1,6 +1,11 @@
 {
 	"name": "LS_Storage_EUW_Source",
 	"properties": {
+		"parameters": {
+			"source_container": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "AzureBlobStorage",
 		"typeProperties": {

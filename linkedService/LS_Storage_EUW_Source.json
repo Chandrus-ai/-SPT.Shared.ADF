@@ -1,0 +1,15 @@
+{
+	"name": "LS_Storage_EUW_Source",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"serviceEndpoint": "https://dlistrsldeveuw.blob.core.windows.net/",
+			"accountKind": "StorageV2"
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

@@ -10,7 +10,7 @@
 					"type": "PipelineReference"
 				},
 				"parameters": {
-					"containerName": "@triggerOutputs().body.containerName",
+					"sourceContainer": "@triggerOutputs().body.containerName",
 					"folderPath": "@triggerOutputs().body.folderPath",
 					"fileName": "@triggerOutputs().body.fileName"
 				}

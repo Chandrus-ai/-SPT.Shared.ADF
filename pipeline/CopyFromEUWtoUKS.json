@@ -21,11 +21,11 @@
 							"type": "AzureBlobStorageReadSettings",
 							"recursive": true,
 							"wildcardFolderPath": {
-								"value": "@triggerBody().folderPath",
+								"value": "@pipeline().parameters.folderPath",
 								"type": "Expression"
 							},
 							"wildcardFileName": {
-								"value": "@triggerBody().fileName",
+								"value": "@pipeline().parameters.fileName",
 								"type": "Expression"
 							},
 							"enablePartitionDiscovery": false
@@ -39,13 +39,16 @@
 				"inputs": [
 					{
 						"referenceName": "DS_Blob_EuwSource",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"containerName": "@pipeline().parameters.sourceContainer"
+						}
 					}
 				]
 			}
 		],
 		"parameters": {
-			"containerName": {
+			"sourceContainer": {
 				"type": "string"
 			},
 			"folderPath": {

@@ -6,9 +6,14 @@
 			"type": "LinkedServiceReference",
 			"parameters": {
 				"source_container": {
-					"value": "@triggerBody().containerName",
+					"value": "@dataset().containerName",
 					"type": "Expression"
 				}
+			}
+		},
+		"parameters": {
+			"containerName": {
+				"type": "string"
 			}
 		},
 		"folder": {

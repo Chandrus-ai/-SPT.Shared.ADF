@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "CopyFromEUWtoUKS",
+					"referenceName": "TransferEUWtoUKS",
 					"type": "PipelineReference"
 				},
 				"parameters": {

@@ -3,13 +3,7 @@
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "LS_Storage_EUW_Source",
-			"type": "LinkedServiceReference",
-			"parameters": {
-				"source_container": {
-					"value": "@dataset().containerName",
-					"type": "Expression"
-				}
-			}
+			"type": "LinkedServiceReference"
 		},
 		"parameters": {
 			"containerName": {
@@ -30,8 +24,16 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().fileName",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().folderPath",
+					"type": "Expression"
+				},
 				"container": {
-					"value": "@pipeline().parameters.containerName",
+					"value": "@dataset().containerName",
 					"type": "Expression"
 				}
 			},

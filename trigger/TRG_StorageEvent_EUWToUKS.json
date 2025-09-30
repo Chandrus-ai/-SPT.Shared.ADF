@@ -2,7 +2,7 @@
 	"name": "TRG_StorageEvent_EUWToUKS",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Stopped",
+		"runtimeState": "Started",
 		"pipelines": [
 			{
 				"pipelineReference": {

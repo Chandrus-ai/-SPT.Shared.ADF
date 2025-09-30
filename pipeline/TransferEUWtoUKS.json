@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "CopyFromEUWtoUKS",
+				"name": "Copy files from EUW to UKS",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {

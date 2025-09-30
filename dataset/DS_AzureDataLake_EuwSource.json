@@ -1,35 +1,41 @@
 {
-	"name": "StockTakeBlob",
+	"name": "DS_AzureDataLake_EuwSource",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "StockTakeAzureBlobStorage",
+			"referenceName": "LS_AzureDataLakeStorage_EUW_Source",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"DirectoryName": {
+			"containerName": {
 				"type": "string"
 			},
-			"FileName": {
+			"folderPath": {
+				"type": "string"
+			},
+			"fileName": {
 				"type": "string"
 			}
 		},
 		"folder": {
-			"name": "Stock Planning/Stock Take"
+			"name": "ZEOS_COPY_EUW_to_UKS"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
-				"type": "AzureBlobStorageLocation",
+				"type": "AzureBlobFSLocation",
 				"fileName": {
-					"value": "@dataset().FileName",
+					"value": "@dataset().fileName",
 					"type": "Expression"
 				},
 				"folderPath": {
-					"value": "@dataset().DirectoryName",
+					"value": "@dataset().folderPath",
 					"type": "Expression"
 				},
-				"container": "stocktake"
+				"fileSystem": {
+					"value": "@dataset().containerName",
+					"type": "Expression"
+				}
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
@@ -37,6 +43,5 @@
 			"quoteChar": "\""
 		},
 		"schema": []
-	},
-	"type": "Microsoft.DataFactory/factories/datasets"
+	}
 }

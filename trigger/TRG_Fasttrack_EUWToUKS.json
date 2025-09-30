@@ -1,0 +1,29 @@
+{
+	"name": "TRG_Fasttrack_EUWToUKS",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "TransferEUWtoUKS",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"sourceContainer": "@triggerBody().containerName",
+					"folderPath": "@triggerBody().folderPath",
+					"fileName": "@triggerBody().fileName"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/fasttrack/blobs/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

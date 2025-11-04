@@ -1,5 +1,6 @@
 {
 	"name": "LS_AzureDataLakeStorage_EUW_Source",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "AzureBlobFS",

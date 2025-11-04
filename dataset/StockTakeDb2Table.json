@@ -1,0 +1,29 @@
+{
+	"name": "StockTakeDb2Table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SharedDb2Service",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"SchemaName": {
+				"type": "string",
+				"defaultValue": "NDRDS"
+			}
+		},
+		"folder": {
+			"name": "Stock Planning/Stock Take"
+		},
+		"annotations": [],
+		"type": "Db2Table",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().SchemaName",
+				"type": "Expression"
+			},
+			"table": ""
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

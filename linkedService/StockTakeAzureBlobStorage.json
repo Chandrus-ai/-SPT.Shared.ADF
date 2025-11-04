@@ -1,0 +1,22 @@
+{
+	"name": "StockTakeAzureBlobStorage",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"connectionString": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "StockPlanningKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "sp-storageacc-connectionstring"
+			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

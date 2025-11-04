@@ -89,6 +89,8 @@
 		"folder": {
 			"name": "ZEOS_COPY_EUW_to_UKS"
 		},
-		"annotations": []
-	}
+		"annotations": [],
+		"lastPublishTime": "2025-09-30T14:06:04Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
 }

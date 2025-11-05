@@ -114,6 +114,38 @@
 		"TRG_Fasttrack_EUWToUKS_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
+		},
+		"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
+			"type": "string",
+			"defaultValue": "@triggerBody().containerName"
+		},
+		"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"TRG_GiftCards_EUWToUKS_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
+		},
+		"TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
+			"type": "string",
+			"defaultValue": "@triggerBody().containerName"
+		},
+		"TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"TRG_Imports_EUWToUKS_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		}
 	},
 	"variables": {
@@ -335,81 +367,6 @@
 						"type": "String"
 					}
 				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/StockTakeBlob')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "StockTakeAzureBlobStorage",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"DirectoryName": {
-						"type": "string"
-					},
-					"FileName": {
-						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "Stock Planning/Stock Take"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobStorageLocation",
-						"fileName": {
-							"value": "@dataset().FileName",
-							"type": "Expression"
-						},
-						"folderPath": {
-							"value": "@dataset().DirectoryName",
-							"type": "Expression"
-						},
-						"container": "stocktake"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/StockTakeDb2Table')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "SharedDb2Service",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"SchemaName": {
-						"type": "string",
-						"defaultValue": "NDRDS"
-					}
-				},
-				"folder": {
-					"name": "Stock Planning/Stock Take"
-				},
-				"annotations": [],
-				"type": "Db2Table",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().SchemaName",
-						"type": "Expression"
-					},
-					"table": ""
-				}
 			},
 			"dependsOn": []
 		},
@@ -1127,6 +1084,74 @@
 					"blobPathBeginsWith": "/fasttrack/blobs/",
 					"ignoreEmptyBlobs": true,
 					"scope": "[parameters('TRG_Fasttrack_EUWToUKS_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TRG_GiftCards_EUWToUKS')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Stopped",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "TransferEUWtoUKS",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"sourceContainer": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
+							"folderPath": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
+							"fileName": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/giftcards/blobs/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('TRG_GiftCards_EUWToUKS_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TRG_Imports_EUWToUKS')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Stopped",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "TransferEUWtoUKS",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"sourceContainer": "[parameters('TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
+							"folderPath": "[parameters('TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
+							"fileName": "[parameters('TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/imports/blobs/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('TRG_Imports_EUWToUKS_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]

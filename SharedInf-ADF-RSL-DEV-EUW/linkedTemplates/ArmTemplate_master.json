@@ -491,26 +491,6 @@
 					},
 					"TRG_Fasttrack_EUWToUKS_properties_typeProperties_scope": {
 						"value": "[parameters('TRG_Fasttrack_EUWToUKS_properties_typeProperties_scope')]"
-					}
-				}
-			},
-			"dependsOn": [
-				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0')]"
-			]
-		},
-		{
-			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_2",
-			"type": "Microsoft.Resources/deployments",
-			"apiVersion": "2024-03-01",
-			"properties": {
-				"mode": "incremental",
-				"templateLink": {
-					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
-					"contentVersion": "1.0.0.0"
-				},
-				"parameters": {
-					"factoryName": {
-						"value": "[parameters('factoryName')]"
 					},
 					"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
 						"value": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]"
@@ -535,6 +515,26 @@
 					},
 					"TRG_Imports_EUWToUKS_properties_typeProperties_scope": {
 						"value": "[parameters('TRG_Imports_EUWToUKS_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
 					},
 					"TRG_ItemManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
 						"value": "[parameters('TRG_ItemManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]"

@@ -1,0 +1,57 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+ - None
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Publish
+    displayName: 'Publish Artifacts'
+    jobs:
+      - job: Publish
+        displayName: 'Publish ARM Templates'
+        steps:
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Pipeline Artifact'
+            inputs:
+              targetPath: '$(Build.Repository.LocalPath)'
+              artifact: 'ArmTemplates'
+              publishLocation: 'pipeline'
+              
+  - stage: DeployPreProd
+    displayName: 'Deploy To PreProd'
+    dependsOn: Publish
+    condition: succeeded('Publish')    
+    variables:
+      - group: 'EnvironmentsPlatform-ADF-PREPROD'
+    jobs:
+      - template: 'Templates/azure-adf-deploy-arm-template.yml'
+        parameters:
+          serviceConnection: 'SharedInf-SPN-RSL-PREPROD'
+          environment: 'EnvironmentsPlatform-PreProd'
+          subscriptionId: 'd4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068'
+          manageLock: false
+
+  - stage: DeployToProd
+    displayName: 'Deploy To Prod'
+    dependsOn: DeployPreProd
+    condition: succeeded('DeployPreProd')    
+    variables:
+      - group: 'EnvironmentsPlatform-ADF-PROD'
+    jobs:
+      - template: 'Templates/azure-adf-deploy-arm-template.yml'
+        parameters:
+          serviceConnection: 'SharedInf-SPN-RSL-PROD'
+          environment: 'EnvironmentsPlatform-Prod'
+          subscriptionId: 'adc5475a-e3ab-44fe-b8bf-0819168f57c8'
+          manageLock: true
+    
+              
+
+
+

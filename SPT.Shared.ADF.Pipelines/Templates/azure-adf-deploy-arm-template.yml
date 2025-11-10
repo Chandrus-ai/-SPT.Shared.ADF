@@ -1,0 +1,123 @@
+parameters:
+- name: serviceConnection
+  type: string
+- name: environment
+  type: string
+- name: subscriptionId
+  type: string
+- name: manageLock
+  type: boolean
+  default: false
+
+jobs:
+- deployment: Deploy
+  displayName: 'Deploy to ${{ parameters.environment }}'
+
+  environment: 
+    name: ${{ parameters.environment }}
+
+  variables:
+  - name: ArtifactsDirectory
+    value: $(Pipeline.Workspace)
+  - name: ArtifactName
+    value: 'ArmTemplates'
+  - name: CICDFolder
+    value: 'SPT.Shared.ADF.Pipelines'
+  - name: LockName
+    value: 'rg-delete-lock'
+
+  strategy:
+    runOnce:
+        deploy:
+            steps:
+              - task: DownloadPipelineArtifact@2
+                displayName: 'Download Pipeline Artifact'
+                inputs:
+                  buildType: 'current'
+                  artifactName: $(ArtifactName)
+                  targetPath: '$(ArtifactsDirectory)'
+
+              - ${{ if eq(parameters.manageLock, true) }}:
+                - task: AzurePowerShell@5
+                  displayName: 'Delete resource group locks'
+                  inputs:
+                    azureSubscription: ${{ parameters.serviceConnection }}
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
+                    ScriptArguments: >        
+                        -Operation Delete     
+                        -ResourceGroupNamesForDelete $(Shared_ResourceGroup)
+                        -LockNameToDelete $(LockName)
+                        -WaitSeconds 20 
+                    azurePowerShellVersion: 'LatestVersion'
+                    pwsh: true               
+
+              - task: AzurePowerShell@5
+                displayName: 'Stop Triggers'
+                inputs:
+                  azureSubscription: ${{ parameters.serviceConnection }}
+                  ScriptType: 'FilePath'
+                  ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/PrePostDeploymentScript.ps1'
+                  ScriptArguments: >        
+                      -armTemplate '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateForFactory.json'       
+                      -ResourceGroupName $(Shared_ResourceGroup)       
+                      -DataFactoryName $(Shared_DataFactory)       
+                      -predeployment $true       
+                      -deleteDeployment $false
+                  azurePowerShellVersion: 'LatestVersion'
+                  pwsh: true
+              
+              - task: AzureResourceManagerTemplateDeployment@3
+                displayName: 'ARM Template deployment'
+                inputs:
+                  deploymentScope: 'Resource Group'
+                  azureResourceManagerConnection: ${{ parameters.serviceConnection }}
+                  subscriptionId: ${{ parameters.subscriptionId }}
+                  action: 'Create Or Update Resource Group'
+                  resourceGroupName: $(StockPlanning_ResourceGroup)
+                  location: 'West Europe'
+                  templateLocation: 'Linked artifact'
+                  csmFile: '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateForFactory.json'
+                  csmParametersFile: '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateParametersForFactory.json'
+                  overrideParameters: >
+                      -factoryName $(Shared_DataFactory)
+                      -SharedDb2Service_connectionString $(Shared_DB2_ConnectionString)
+                      -SharedKeyVault_properties_typeProperties_baseUrl $(Shared_KeyVault)
+                      -SharedSftp_properties_typeProperties_host $(Shared_Sftp_Host)
+                      -SharedSftp_properties_typeProperties_userName $(Shared_Sftp_UserName)
+                      -SharedInf-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId $(Shared_IntegrationRuntime)                      
+                      -CommonDataLakeStorage_properties_typeProperties_url $(Common_DataLakeStorage_Url)
+                      -CommonMainframeZipEventsTriggerExternal_properties_typeProperties_scope $(Shared_EventGrid_Scope)
+                      -CommonMainframeZipEventsTriggerInternal_properties_typeProperties_scope $(Shared_EventGrid_Scope) 
+                  deploymentMode: 'Incremental'
+              
+              - task: AzurePowerShell@5
+                displayName: 'Start Triggers'
+                inputs:
+                  azureSubscription: ${{ parameters.serviceConnection }}
+                  ScriptType: 'FilePath'
+                  ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/PrePostDeploymentScript.ps1'
+                  ScriptArguments: >        
+                      -armTemplate '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateForFactory.json'  
+                      -ResourceGroupName $(Shared_ResourceGroup)       
+                      -DataFactoryName $(Shared_DataFactory)       
+                      -predeployment $false       
+                      -deleteDeployment $false
+                  azurePowerShellVersion: 'LatestVersion'
+                  pwsh: true
+
+              - ${{ if eq(parameters.manageLock, true) }}:
+                - task: AzurePowerShell@5
+                  displayName: 'Enable resource group locks'
+                  inputs:
+                    azureSubscription: ${{ parameters.serviceConnection }}
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
+                    ScriptArguments: >        
+                        -Operation Create
+                        -ResourceGroupNamesForCreate $(Shared_ResourceGroup)
+                        -LockNameToCreate $(LockName)
+                        -LockLevel 'CanNotDelete'
+                        -LockNotes 'Created by SPT.Shared.ADF deployment pipeline'
+                    azurePowerShellVersion: 'LatestVersion'
+                    pwsh: true                      

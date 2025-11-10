@@ -1,5 +1,13 @@
 {
 	"name": "SharedInf-ADF-RSL-DEV-EUW",
+	"properties": {
+		"globalParameters": {
+			"Shared_KeyVault_Url": {
+				"type": "string",
+				"value": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
+			}
+		}
+	},
 	"location": "westeurope",
 	"identity": {
 		"type": "SystemAssigned",

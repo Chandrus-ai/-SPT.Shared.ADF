@@ -22,6 +22,9 @@
 				"type": "string"
 			}
 		},
+		"folder": {
+			"name": "Common"
+		},
 		"annotations": [],
 		"type": "Binary",
 		"typeProperties": {

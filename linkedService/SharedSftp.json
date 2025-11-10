@@ -1,0 +1,32 @@
+{
+	"name": "SharedSftp",
+	"properties": {
+		"parameters": {
+			"FingerPrint": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Sftp",
+		"typeProperties": {
+			"host": "ibm-idtcp1",
+			"port": 22,
+			"skipHostKeyValidation": false,
+			"hostKeyFingerprint": "@{linkedService().FingerPrint}",
+			"authenticationType": "SshPublicKey",
+			"userName": "svrc015",
+			"privateKeyContent": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "SharedAzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "shared-sftp-privatekey"
+			}
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

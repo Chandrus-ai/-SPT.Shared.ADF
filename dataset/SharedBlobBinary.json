@@ -1,5 +1,5 @@
 {
-	"name": "SharedBlobStorage",
+	"name": "SharedBlobBinary",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "SharedBlobStorage",

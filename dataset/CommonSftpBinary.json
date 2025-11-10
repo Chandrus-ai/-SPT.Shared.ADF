@@ -1,0 +1,45 @@
+{
+	"name": "CommonSftpBinary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SharedSftp",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"FingerPrint": {
+					"value": "@dataset().HostKey_FingerPrint",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"FileName": {
+				"type": "string"
+			},
+			"DirectoryPath": {
+				"type": "string"
+			},
+			"HostKey_FingerPrint": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "SftpLocation",
+				"fileName": {
+					"value": "@dataset().FileName",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().DirectoryPath",
+					"type": "Expression"
+				}
+			},
+			"compression": {
+				"type": "ZipDeflate",
+				"level": "Optimal"
+			}
+		}
+	}
+}

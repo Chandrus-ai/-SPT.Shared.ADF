@@ -1,0 +1,128 @@
+{
+	"name": "PushMainframeFeed",
+	"properties": {
+		"activities": [
+			{
+				"name": "Get Shared Host Key FingerPrint",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "GetSharedKeyVaultSecret",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"SecretName": "shared-sftp-hostkey-fingerprint"
+					}
+				}
+			},
+			{
+				"name": "Copy to Mainframe",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Get Shared Host Key FingerPrint",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 3,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "SftpWriteSettings",
+							"operationTimeout": "01:00:00",
+							"useTempFileRename": true
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "SharedBlobBinary",
+						"type": "DatasetReference",
+						"parameters": {
+							"FileName": {
+								"value": "@pipeline().parameters.SourceFileName",
+								"type": "Expression"
+							},
+							"Directory": {
+								"value": "@pipeline().parameters.SourceFolderPath",
+								"type": "Expression"
+							},
+							"Container": {
+								"value": "@pipeline().parameters.SourceContainer",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "CommonSftpBinary",
+						"type": "DatasetReference",
+						"parameters": {
+							"FileName": {
+								"value": "@pipeline().parameters.DestinationFileName",
+								"type": "Expression"
+							},
+							"DirectoryPath": {
+								"value": "@concat(pipeline().globalParameters.Shared_SFTP_DirectoryPath, pipeline().parameters.DestinationFolderPath)",
+								"type": "Expression"
+							},
+							"HostKey_FingerPrint": {
+								"value": "@activity('Get Shared Host Key FingerPrint').output.pipelineReturnValue.Secret",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"DestinationFileName": {
+				"type": "string"
+			},
+			"DestinationFolderPath": {
+				"type": "string"
+			},
+			"SourceFileName": {
+				"type": "string"
+			},
+			"SourceFolderPath": {
+				"type": "string"
+			},
+			"SourceContainer": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "Common"
+		},
+		"annotations": []
+	}
+}

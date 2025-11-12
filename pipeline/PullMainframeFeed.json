@@ -96,10 +96,7 @@
 								"value": "@pipeline().parameters.DestinationFolderPath",
 								"type": "Expression"
 							},
-							"Container": {
-								"value": "@pipeline().parameters.ContainerName",
-								"type": "Expression"
-							}
+							"Container": "stock-and-planning"
 						}
 					}
 				]

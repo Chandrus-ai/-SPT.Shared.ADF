@@ -2,7 +2,7 @@
 	"name": "DS_AzureDataLake_Euw_BinarySource",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "LS_AzureDataLakeStorage_EUW_BinarySource",
+			"referenceName": "CommonDataLakeStorageEUW",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
@@ -17,7 +17,7 @@
 			}
 		},
 		"folder": {
-			"name": "ZEOS_COPY_EUW_to_UKS"
+			"name": "Dlist"
 		},
 		"annotations": [],
 		"type": "Binary",

@@ -1,5 +1,5 @@
 {
-	"name": "TransferEUWtoUKS",
+	"name": "SynchroniseDlist",
 	"properties": {
 		"activities": [
 			{
@@ -87,7 +87,7 @@
 			}
 		},
 		"folder": {
-			"name": "ZEOS_COPY_EUW_to_UKS"
+			"name": "Shared"
 		},
 		"annotations": [],
 		"lastPublishTime": "2025-09-30T14:06:04Z"

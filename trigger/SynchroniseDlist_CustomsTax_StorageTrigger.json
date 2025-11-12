@@ -1,5 +1,5 @@
 {
-	"name": "TRG_CustomsTax_EUWToUKS",
+	"name": "SynchroniseDlist_CustomsTax_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Stopped",

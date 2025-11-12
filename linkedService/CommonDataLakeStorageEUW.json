@@ -1,0 +1,14 @@
+{
+	"name": "CommonDataLakeStorageEUW",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://dlistrsldeveuw.dfs.core.windows.net/"
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

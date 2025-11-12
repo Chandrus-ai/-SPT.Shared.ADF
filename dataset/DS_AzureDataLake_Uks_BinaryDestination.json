@@ -2,7 +2,7 @@
 	"name": "DS_AzureDataLake_Uks_BinaryDestination",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "LS_AzureDataLakeStorage_UKS_BinaryDestination",
+			"referenceName": "CommonDataLakeStorageUKS",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
@@ -17,7 +17,7 @@
 			}
 		},
 		"folder": {
-			"name": "ZEOS_COPY_EUW_to_UKS"
+			"name": "Dlist"
 		},
 		"annotations": [],
 		"type": "Binary",

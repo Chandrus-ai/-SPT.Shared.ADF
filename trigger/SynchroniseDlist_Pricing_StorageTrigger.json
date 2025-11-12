@@ -1,5 +1,5 @@
 {
-	"name": "TRG_Pricing_EUWToUKS",
+	"name": "SynchroniseDlist_Pricing_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Stopped",

@@ -39,11 +39,11 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
-								"value": "@pipeline().parameters.sourceContainer",
+								"value": "@split(pipeline().parameters.Directory, '/')[0]",
 								"type": "Expression"
 							},
 							"FolderPath": {
-								"value": "@pipeline().parameters.folderPath",
+								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
 								"type": "Expression"
 							},
 							"FileName": {
@@ -59,15 +59,15 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
-								"value": "@pipeline().parameters.sourceContainer",
+								"value": "@split(pipeline().parameters.Directory, '/')[0]",
 								"type": "Expression"
 							},
 							"FolderPath": {
-								"value": "@pipeline().parameters.folderPath",
+								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
 								"type": "Expression"
 							},
 							"FileName": {
-								"value": "@pipeline().parameters.fileName",
+								"value": "@pipeline().parameters.FileName",
 								"type": "Expression"
 							}
 						}

@@ -1,5 +1,5 @@
 {
-	"name": "DS_AzureDataLake_Uks_BinaryDestination",
+	"name": "CommonDlistUKSBinary",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "CommonDataLakeStorageUKS",

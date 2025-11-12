@@ -1,5 +1,5 @@
 {
-	"name": "TRG_Imports_EUWToUKS",
+	"name": "SynchroniseDlist_Imports_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Stopped",

@@ -14,12 +14,6 @@
 					"folderPath": "@triggerBody().folderPath",
 					"fileName": "@triggerBody().fileName"
 				}
-			},
-			{
-				"pipelineReference": {
-					"referenceName": "SynchroniseDlist",
-					"type": "PipelineReference"
-				}
 			}
 		],
 		"type": "BlobEventsTrigger",

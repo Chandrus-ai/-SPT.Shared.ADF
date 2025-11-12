@@ -35,7 +35,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DS_AzureDataLake_Euw_BinarySource",
+						"referenceName": "CommonDlistEUWBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"containerName": {
@@ -55,7 +55,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DS_AzureDataLake_Uks_BinaryDestination",
+						"referenceName": "CommonDlistUKSBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"containerName": {

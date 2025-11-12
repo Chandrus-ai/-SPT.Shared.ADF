@@ -1,5 +1,5 @@
 {
-	"name": "DS_AzureDataLake_Euw_BinarySource",
+	"name": "CommonDlistEUWBinary",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "CommonDataLakeStorageEUW",

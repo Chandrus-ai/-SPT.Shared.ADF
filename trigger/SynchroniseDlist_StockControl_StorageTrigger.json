@@ -1,5 +1,5 @@
 {
-	"name": "TRG_StockControl_EUWToUKS",
+	"name": "SynchroniseDlist_StockControl_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Stopped",

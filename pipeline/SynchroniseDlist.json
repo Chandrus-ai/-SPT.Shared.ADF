@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Copy files from EUW to UKS",
+				"name": "Copy Blob",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
@@ -38,15 +38,15 @@
 						"referenceName": "CommonDlistEUWBinary",
 						"type": "DatasetReference",
 						"parameters": {
-							"containerName": {
+							"ContainerName": {
 								"value": "@pipeline().parameters.sourceContainer",
 								"type": "Expression"
 							},
-							"folderPath": {
+							"FolderPath": {
 								"value": "@pipeline().parameters.folderPath",
 								"type": "Expression"
 							},
-							"fileName": {
+							"FileName": {
 								"value": "@pipeline().parameters.fileName",
 								"type": "Expression"
 							}
@@ -58,15 +58,15 @@
 						"referenceName": "CommonDlistUKSBinary",
 						"type": "DatasetReference",
 						"parameters": {
-							"containerName": {
+							"ContainerName": {
 								"value": "@pipeline().parameters.sourceContainer",
 								"type": "Expression"
 							},
-							"folderPath": {
+							"FolderPath": {
 								"value": "@pipeline().parameters.folderPath",
 								"type": "Expression"
 							},
-							"fileName": {
+							"FileName": {
 								"value": "@pipeline().parameters.fileName",
 								"type": "Expression"
 							}
@@ -76,13 +76,10 @@
 			}
 		],
 		"parameters": {
-			"sourceContainer": {
+			"Directory": {
 				"type": "string"
 			},
-			"folderPath": {
-				"type": "string"
-			},
-			"fileName": {
+			"FileName": {
 				"type": "string"
 			}
 		},

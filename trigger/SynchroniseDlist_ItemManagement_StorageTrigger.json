@@ -1,5 +1,5 @@
 {
-	"name": "TRG_ItemManagement_EUWToUKS",
+	"name": "SynchroniseDlist_ItemManagement_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Stopped",

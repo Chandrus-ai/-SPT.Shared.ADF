@@ -1,5 +1,5 @@
 {
-	"name": "CommonExternalUKSBinary",
+	"name": "ExternalUKSBinary",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "CommonDataLakeStorageExternal",
@@ -17,7 +17,7 @@
 			}
 		},
 		"folder": {
-			"name": "Dlist"
+			"name": "DataLanding"
 		},
 		"annotations": [],
 		"type": "Binary",

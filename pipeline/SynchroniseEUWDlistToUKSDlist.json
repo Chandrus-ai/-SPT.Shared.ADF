@@ -35,19 +35,14 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DlistEUWBinary",
+						"referenceName": "DataLakeBinary",
 						"type": "DatasetReference",
 						"parameters": {
-							"ContainerName": {
-								"value": "@split(pipeline().parameters.Directory, '/')[0]",
-								"type": "Expression"
-							},
-							"FolderPath": {
-								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
-								"type": "Expression"
-							},
-							"FileName": {
-								"value": "@pipeline().parameters.fileName",
+							"ContainerName": "@split(pipeline().parameters.Directory, '/')[0]",
+							"FolderPath": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+							"FileName": "@pipeline().parameters.FileName",
+							"AccountName": {
+								"value": "@pipeline().globalParameters.DataLanding_DlistEUW_StorageAccount",
 								"type": "Expression"
 							}
 						}
@@ -55,19 +50,14 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DlistUKSBinary",
+						"referenceName": "DataLakeBinary",
 						"type": "DatasetReference",
 						"parameters": {
-							"ContainerName": {
-								"value": "@split(pipeline().parameters.Directory, '/')[0]",
-								"type": "Expression"
-							},
-							"FolderPath": {
-								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
-								"type": "Expression"
-							},
-							"FileName": {
-								"value": "@pipeline().parameters.FileName",
+							"ContainerName": "@split(pipeline().parameters.Directory, '/')[0]",
+							"FolderPath": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+							"FileName": "@pipeline().parameters.FileName",
+							"AccountName": {
+								"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
 								"type": "Expression"
 							}
 						}

@@ -101,14 +101,20 @@
 		"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
+		"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
+			"value": "@triggerBody().folderPath"
+		},
+		"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
+			"value": "@triggerBody().fileName"
+		},
+		"SynchroniseDlist_StorageTrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
+		},
 		"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
 			"value": "subject"
 		},
 		"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
-		},
-		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
 		"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
 			"value": "@triggerBody().folderPath"
@@ -118,6 +124,9 @@
 		},
 		"SynchroniseExternal_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
+		},
+		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
 		"containerUri": {
 			"value": ""

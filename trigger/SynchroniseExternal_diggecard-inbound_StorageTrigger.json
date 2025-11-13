@@ -1,5 +1,5 @@
 {
-	"name": "ExternalToDlist_diggecard-inbound_StorageTrigger",
+	"name": "SynchroniseExternal_diggecard-inbound_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

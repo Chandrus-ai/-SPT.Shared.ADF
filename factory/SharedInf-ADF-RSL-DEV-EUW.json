@@ -13,6 +13,10 @@
 			"DataLanding_DlistEUW_StorageAccount": {
 				"type": "string",
 				"value": "dlistrsldeveuw"
+			},
+			"DataLanding_DlistUKS_StorageAccount": {
+				"type": "string",
+				"value": "dlistrsldevuks"
 			}
 		}
 	},

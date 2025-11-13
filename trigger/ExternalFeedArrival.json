@@ -8,6 +8,9 @@
 				"pipelineReference": {
 					"referenceName": "ExternalToUKDlist",
 					"type": "PipelineReference"
+				},
+				"parameters": {
+					"Subject": "subject"
 				}
 			}
 		],

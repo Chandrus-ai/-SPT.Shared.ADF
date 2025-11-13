@@ -1,5 +1,5 @@
 {
-	"name": "SynchroniseDlist",
+	"name": "SynchroniseEUWDlistToUKSDlist",
 	"properties": {
 		"activities": [
 			{
@@ -35,7 +35,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "CommonDlistEUWBinary",
+						"referenceName": "DlistEUWBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
@@ -55,7 +55,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "CommonDlistUKSBinary",
+						"referenceName": "DlistUKSBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
@@ -84,7 +84,7 @@
 			}
 		},
 		"folder": {
-			"name": "Shared"
+			"name": "DataLanding"
 		},
 		"annotations": [],
 		"lastPublishTime": "2025-09-30T14:06:04Z"

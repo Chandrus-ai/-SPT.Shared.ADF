@@ -1,5 +1,5 @@
 {
-	"name": "ExternalToUKDlist",
+	"name": "SynchroniseExternalToUKDlist",
 	"properties": {
 		"activities": [
 			{
@@ -35,7 +35,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "CommonExternalUKSBinary",
+						"referenceName": "ExternalUKSBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
@@ -52,7 +52,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "CommonDlistUKSBinary",
+						"referenceName": "DlistUKSBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
@@ -75,7 +75,7 @@
 			}
 		},
 		"folder": {
-			"name": "Shared"
+			"name": "DataLanding"
 		},
 		"annotations": []
 	}

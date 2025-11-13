@@ -135,17 +135,29 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
+		"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
 			"type": "string",
 			"defaultValue": "subject"
 		},
-		"Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope": {
+		"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
 		"containerUri": {
 			"type": "string",
@@ -291,11 +303,20 @@
 					"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
 						"value": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope')]"
 					},
-					"Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
-						"value": "[parameters('Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject')]"
+					"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
+						"value": "[parameters('SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject')]"
 					},
-					"Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope')]"
+					"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('SynchroniseExternal_EventsTrigger_properties_typeProperties_scope')]"
+					},
+					"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
+						"value": "[parameters('SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory')]"
+					},
+					"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName": {
+						"value": "[parameters('SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName')]"
+					},
+					"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_typeProperties_scope')]"
 					}
 				}
 			},

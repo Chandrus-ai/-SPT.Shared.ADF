@@ -91,13 +91,25 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
+		"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
 			"type": "string",
 			"defaultValue": "subject"
 		},
-		"Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope": {
+		"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
+		},
+		"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		}
 	},
 	"variables": {
@@ -588,6 +600,111 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseExternalToDlist2')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Copy Blob",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 3,
+							"retryIntervalInSeconds": 60,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "BinarySource",
+								"storeSettings": {
+									"type": "AzureBlobFSReadSettings",
+									"recursive": true
+								},
+								"formatSettings": {
+									"type": "BinaryReadSettings"
+								}
+							},
+							"sink": {
+								"type": "BinarySink",
+								"storeSettings": {
+									"type": "AzureBlobFSWriteSettings"
+								}
+							},
+							"enableStaging": false
+						},
+						"inputs": [
+							{
+								"referenceName": "DataLakeBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"ContainerName": {
+										"value": "@split(pipeline().parameters.Directory, '/')[0]",
+										"type": "Expression"
+									},
+									"FolderPath": {
+										"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+										"type": "Expression"
+									},
+									"FileName": {
+										"value": "@pipeline().parameters.FileName",
+										"type": "Expression"
+									},
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_ExternalUKS_StorageAccount",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "DataLakeBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"ContainerName": {
+										"value": "@split(pipeline().parameters.Directory, '/')[0]",
+										"type": "Expression"
+									},
+									"FolderPath": {
+										"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+										"type": "Expression"
+									},
+									"FileName": {
+										"value": "@pipeline().parameters.FileName",
+										"type": "Expression"
+									},
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
+										"type": "Expression"
+									}
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"Directory": {
+						"type": "string"
+					},
+					"FileName": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "DataLanding"
+				},
+				"annotations": []
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobTriggerEG')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
@@ -870,7 +987,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/Synchronise_ExternalFeed_EventsTrigger')]",
+			"name": "[concat(parameters('factoryName'), '/SynchroniseExternal_EventsTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -883,7 +1000,7 @@
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"Subject": "[parameters('Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject')]"
+							"Subject": "[parameters('SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject')]"
 						}
 					}
 				],
@@ -891,7 +1008,7 @@
 				"typeProperties": {
 					"subjectEndsWith": "",
 					"subjectBeginsWith": "",
-					"scope": "[parameters('Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope')]",
+					"scope": "[parameters('SynchroniseExternal_EventsTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]
@@ -899,6 +1016,39 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/SynchroniseExternalToDlist')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseExternal_diggecard-inbound_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "SynchroniseExternalToDlist2",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/diggecard-inbound/blobs/",
+					"ignoreEmptyBlobs": false,
+					"scope": "[parameters('SynchroniseExternal_diggecard-inbound_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseExternalToDlist2')]"
 			]
 		}
 	]

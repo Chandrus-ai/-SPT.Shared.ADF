@@ -2,7 +2,7 @@
 	"name": "SynchroniseDlist_ItemManagement_StorageTrigger",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Stopped",
+		"runtimeState": "Started",
 		"pipelines": [
 			{
 				"pipelineReference": {

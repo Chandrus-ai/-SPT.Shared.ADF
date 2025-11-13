@@ -1,5 +1,5 @@
 {
-	"name": "CommonDlistEUWBinary",
+	"name": "DlistEUWBinary",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "CommonDataLakeStorageEUW",
@@ -17,7 +17,7 @@
 			}
 		},
 		"folder": {
-			"name": "Dlist"
+			"name": "DataLanding"
 		},
 		"annotations": [],
 		"type": "Binary",

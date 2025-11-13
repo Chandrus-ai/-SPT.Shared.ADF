@@ -9,6 +9,10 @@
 			"Shared_SFTP_DirectoryPath": {
 				"type": "string",
 				"value": "/DEVT/next/dev/SPT/"
+			},
+			"DataLanding_DlistEUW_StorageAccount": {
+				"type": "string",
+				"value": "dlistrsldeveuw"
 			}
 		}
 	},

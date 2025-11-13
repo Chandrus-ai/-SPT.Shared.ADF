@@ -6,11 +6,10 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "SynchroniseDlist",
+					"referenceName": "SynchroniseEUWDlistToUKSDlist",
 					"type": "PipelineReference"
 				},
 				"parameters": {
-					"sourceContainer": "@triggerBody().containerName",
 					"Directory": "@triggerBody().folderPath",
 					"FileName": "@triggerBody().fileName"
 				}

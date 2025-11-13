@@ -1,5 +1,5 @@
 {
-	"name": "Synchronise_ExternalFeed_EventsTrigger",
+	"name": "SynchroniseExternal_EventsTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

@@ -19,133 +19,85 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
-		"TRG_Bookings_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_Bookings_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"TRG_Bookings_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"TRG_Bookings_EUWToUKS_properties_typeProperties_scope": {
+		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"TRG_BranchManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_BranchManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"TRG_BranchManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+		"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"TRG_BranchManagement_EUWToUKS_properties_typeProperties_scope": {
+		"SynchroniseDlist_Exports_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"TRG_BranchPlanning_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_BranchPlanning_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"TRG_BranchPlanning_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+		"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"TRG_BranchPlanning_EUWToUKS_properties_typeProperties_scope": {
+		"SynchroniseDlist_Imports_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"TRG_CustomsTax_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_CustomsTax_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"TRG_CustomsTax_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"TRG_CustomsTax_EUWToUKS_properties_typeProperties_scope": {
+		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"TRG_Exports_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_Exports_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"TRG_Exports_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+		"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"TRG_Exports_EUWToUKS_properties_typeProperties_scope": {
+		"SynchroniseDlist_Pricing_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"TRG_Fasttrack_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_Fasttrack_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"TRG_Fasttrack_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
+		"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"TRG_Fasttrack_EUWToUKS_properties_typeProperties_scope": {
+		"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
+		"Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
 			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
+			"defaultValue": "subject"
 		},
-		"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
+		"Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope": {
 			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"TRG_GiftCards_EUWToUKS_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer": {
-			"type": "string",
-			"defaultValue": "@triggerBody().containerName"
-		},
-		"TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"TRG_Imports_EUWToUKS_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
 		}
 	},
 	"variables": {
@@ -153,439 +105,36 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/DS_AzureDataLake_UksDestination')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "LS_AzureDataLakeStorage_UKS_Destination",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"containerName": {
-						"type": "string"
-					},
-					"folderPath": {
-						"type": "string"
-					},
-					"fileName": {
-						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "ZEOS_COPY_EUW_to_UKS"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobFSLocation",
-						"fileName": {
-							"value": "@dataset().fileName",
-							"type": "Expression"
-						},
-						"folderPath": {
-							"value": "@dataset().folderPath",
-							"type": "Expression"
-						},
-						"fileSystem": {
-							"value": "@dataset().containerName",
-							"type": "Expression"
-						}
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/DS_AzureDataLake_Uks_BinaryDestination')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "LS_AzureDataLakeStorage_UKS_BinaryDestination",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"containerName": {
-						"type": "string"
-					},
-					"folderPath": {
-						"type": "string"
-					},
-					"fileName": {
-						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "ZEOS_COPY_EUW_to_UKS"
-				},
-				"annotations": [],
-				"type": "Binary",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobFSLocation",
-						"fileName": {
-							"value": "@dataset().fileName",
-							"type": "Expression"
-						},
-						"folderPath": {
-							"value": "@dataset().folderPath",
-							"type": "Expression"
-						},
-						"fileSystem": {
-							"value": "@dataset().containerName",
-							"type": "Expression"
-						}
-					}
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/Db2Table')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "SharedDb2Service",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"SchemaName": {
-						"type": "string",
-						"defaultValue": "NDRDS"
-					}
-				},
-				"annotations": [],
-				"type": "Db2Table",
-				"schema": [],
-				"typeProperties": {
-					"schema": {
-						"value": "@dataset().SchemaName",
-						"type": "Expression"
-					},
-					"table": "R80800_STOCKTAKE_CONFIG"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/ProcessedTraxData')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ELSBlobStorageService",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobStorageLocation",
-						"fileName": {
-							"value": "@concat('trax_', formatDateTime(utcnow(), 'yyyyMMdd_HHmmss'), '.csv')",
-							"type": "Expression"
-						},
-						"folderPath": "Processed",
-						"container": "data"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "branchCode",
-						"type": "String"
-					},
-					{
-						"name": "branchName",
-						"type": "String"
-					},
-					{
-						"name": "clientName",
-						"type": "String"
-					},
-					{
-						"name": "lotNo",
-						"type": "String"
-					},
-					{
-						"name": "dispatched",
-						"type": "String"
-					},
-					{
-						"name": "createdUpdated",
-						"type": "String"
-					},
-					{
-						"name": "boxSets",
-						"type": "String"
-					},
-					{
-						"name": "cartons",
-						"type": "String"
-					},
-					{
-						"name": "cartonsP4",
-						"type": "String"
-					},
-					{
-						"name": "cartonsP1",
-						"type": "String"
-					},
-					{
-						"name": "cartonsIcon",
-						"type": "String"
-					},
-					{
-						"name": "pallets",
-						"type": "String"
-					},
-					{
-						"name": "dimensions",
-						"type": "String"
-					},
-					{
-						"name": "weight",
-						"type": "String"
-					},
-					{
-						"name": "comments",
-						"type": "String"
-					},
-					{
-						"name": "lotNoBoxSet",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TransferToMainframe')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ELSFileServerConnection",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "FileServerLocation"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TraxData')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ELSBlobStorageService",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobStorageLocation",
-						"folderPath": "TraxData",
-						"container": "data"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": [
-					{
-						"name": "branchCode",
-						"type": "String"
-					},
-					{
-						"name": "branchName",
-						"type": "String"
-					},
-					{
-						"name": "clientName",
-						"type": "String"
-					},
-					{
-						"name": "lotNo",
-						"type": "String"
-					},
-					{
-						"name": "dispatched",
-						"type": "String"
-					},
-					{
-						"name": "createdUpdated",
-						"type": "String"
-					},
-					{
-						"name": "boxSets",
-						"type": "String"
-					},
-					{
-						"name": "cartons",
-						"type": "String"
-					},
-					{
-						"name": "cartonsP4",
-						"type": "String"
-					},
-					{
-						"name": "cartonsP1",
-						"type": "String"
-					},
-					{
-						"name": "cartonsIcon",
-						"type": "String"
-					},
-					{
-						"name": "pallets",
-						"type": "String"
-					},
-					{
-						"name": "dimensions",
-						"type": "String"
-					},
-					{
-						"name": "weight",
-						"type": "String"
-					},
-					{
-						"name": "comments",
-						"type": "String"
-					},
-					{
-						"name": "lotNoBoxSet",
-						"type": "String"
-					}
-				]
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TraxDataToMainframe')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ELSFileServerConnection",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "FileServerLocation",
-						"folderPath": "QSMQFTP"
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/ELS_Filetransfer_Pipeline')]",
+			"name": "[concat(parameters('factoryName'), '/PullMainframeFeed')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
-				"description": "Pipeline created to transfer Trax data to on prem",
 				"activities": [
 					{
-						"name": "ELS File Transfer",
-						"type": "Copy",
+						"name": "Get Shared Host Key FingerPrint",
+						"type": "ExecutePipeline",
 						"dependsOn": [],
 						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
 							"secureInput": false
 						},
 						"userProperties": [],
 						"typeProperties": {
-							"source": {
-								"type": "DelimitedTextSource",
-								"storeSettings": {
-									"type": "AzureBlobStorageReadSettings",
-									"recursive": true,
-									"wildcardFolderPath": "TraxData",
-									"wildcardFileName": "*.csv",
-									"enablePartitionDiscovery": false
-								},
-								"formatSettings": {
-									"type": "DelimitedTextReadSettings"
-								}
+							"pipeline": {
+								"referenceName": "GetSharedKeyVaultSecret",
+								"type": "PipelineReference"
 							},
-							"sink": {
-								"type": "DelimitedTextSink",
-								"storeSettings": {
-									"type": "FileServerWriteSettings"
-								},
-								"formatSettings": {
-									"type": "DelimitedTextWriteSettings",
-									"quoteAllText": true,
-									"fileExtension": ".csv"
-								}
-							},
-							"enableStaging": false,
-							"translator": {
-								"type": "TabularTranslator",
-								"typeConversion": true,
-								"typeConversionSettings": {
-									"allowDataTruncation": true,
-									"treatBooleanAsNumber": false
-								}
+							"waitOnCompletion": true,
+							"parameters": {
+								"SecretName": "shared-sftp-hostkey-fingerprint"
 							}
-						},
-						"inputs": [
-							{
-								"referenceName": "TraxData",
-								"type": "DatasetReference",
-								"parameters": {}
-							}
-						],
-						"outputs": [
-							{
-								"referenceName": "TransferToMainframe",
-								"type": "DatasetReference",
-								"parameters": {}
-							}
-						]
+						}
 					},
 					{
-						"name": "Move File",
-						"description": "Move File to processed folder",
+						"name": "Copy Feed",
 						"type": "Copy",
 						"dependsOn": [
 							{
-								"activity": "ELS File Transfer",
+								"activity": "Get Shared Host Key FingerPrint",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -593,69 +142,79 @@
 						],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
+							"retry": 3,
+							"retryIntervalInSeconds": 60,
 							"secureOutput": false,
 							"secureInput": false
 						},
 						"userProperties": [],
 						"typeProperties": {
 							"source": {
-								"type": "DelimitedTextSource",
+								"type": "BinarySource",
 								"storeSettings": {
-									"type": "AzureBlobStorageReadSettings",
+									"type": "SftpReadSettings",
 									"recursive": true,
-									"wildcardFolderPath": "TraxData",
-									"wildcardFileName": "*.csv",
-									"enablePartitionDiscovery": false
+									"disableChunking": false
 								},
 								"formatSettings": {
-									"type": "DelimitedTextReadSettings"
+									"type": "BinaryReadSettings",
+									"compressionProperties": {
+										"type": "ZipDeflateReadSettings"
+									}
 								}
 							},
 							"sink": {
-								"type": "DelimitedTextSink",
+								"type": "BinarySink",
 								"storeSettings": {
-									"type": "AzureBlobStorageWriteSettings",
-									"copyBehavior": "MergeFiles"
-								},
-								"formatSettings": {
-									"type": "DelimitedTextWriteSettings",
-									"quoteAllText": true,
-									"fileExtension": ".txt"
+									"type": "AzureBlobStorageWriteSettings"
 								}
 							},
-							"enableStaging": false,
-							"translator": {
-								"type": "TabularTranslator",
-								"typeConversion": true,
-								"typeConversionSettings": {
-									"allowDataTruncation": true,
-									"treatBooleanAsNumber": false
-								}
-							}
+							"enableStaging": false
 						},
 						"inputs": [
 							{
-								"referenceName": "TraxData",
+								"referenceName": "CommonSftpBinary",
 								"type": "DatasetReference",
-								"parameters": {}
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.SourceFileName",
+										"type": "Expression"
+									},
+									"DirectoryPath": {
+										"value": "@concat(pipeline().globalParameters.Shared_SFTP_DirectoryPath, pipeline().parameters.SourceFolderPath)",
+										"type": "Expression"
+									},
+									"HostKey_FingerPrint": {
+										"value": "@activity('Get Shared Host Key FingerPrint').output.pipelineReturnValue.Secret",
+										"type": "Expression"
+									}
+								}
 							}
 						],
 						"outputs": [
 							{
-								"referenceName": "ProcessedTraxData",
+								"referenceName": "SharedBlobBinary",
 								"type": "DatasetReference",
-								"parameters": {}
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.DestinationFileName",
+										"type": "Expression"
+									},
+									"Directory": {
+										"value": "@pipeline().parameters.DestinationFolderPath",
+										"type": "Expression"
+									},
+									"Container": "stock-and-planning"
+								}
 							}
 						]
 					},
 					{
-						"name": "Delete Processed File",
+						"name": "Delete Feed at source",
 						"type": "Delete",
 						"dependsOn": [
 							{
-								"activity": "Move File",
+								"activity": "Copy Feed",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -671,15 +230,29 @@
 						"userProperties": [],
 						"typeProperties": {
 							"dataset": {
-								"referenceName": "TraxData",
+								"referenceName": "CommonSftpBinary",
 								"type": "DatasetReference",
-								"parameters": {}
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.SourceFileName",
+										"type": "Expression"
+									},
+									"DirectoryPath": {
+										"value": "@concat(pipeline().globalParameters.Shared_SFTP_DirectoryPath, pipeline().parameters.SourceFolderPath)",
+										"type": "Expression"
+									},
+									"HostKey_FingerPrint": {
+										"value": "@activity('Get Shared Host Key FingerPrint').output.pipelineReturnValue.Secret",
+										"type": "Expression"
+									}
+								}
 							},
 							"enableLogging": false,
 							"storeSettings": {
-								"type": "AzureBlobStorageReadSettings",
+								"type": "SftpReadSettings",
 								"recursive": true,
-								"enablePartitionDiscovery": false
+								"enablePartitionDiscovery": false,
+								"disableChunking": false
 							}
 						}
 					}
@@ -687,23 +260,169 @@
 				"policy": {
 					"elapsedTimeMetric": {}
 				},
-				"annotations": [],
-				"lastPublishTime": "2025-09-30T14:06:02Z"
+				"parameters": {
+					"SourceFileName": {
+						"type": "string"
+					},
+					"DestinationFileName": {
+						"type": "string"
+					},
+					"DestinationFolderPath": {
+						"type": "string"
+					},
+					"SourceFolderPath": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": []
 			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/datasets/TraxData')]",
-				"[concat(variables('factoryId'), '/datasets/TransferToMainframe')]",
-				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]"
-			]
+			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/TransferEUWtoUKS')]",
+			"name": "[concat(parameters('factoryName'), '/PushMainframeFeed')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"activities": [
 					{
-						"name": "Copy files from EUW to UKS",
+						"name": "Get Shared Host Key FingerPrint",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "GetSharedKeyVaultSecret",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"SecretName": "shared-sftp-hostkey-fingerprint"
+							}
+						}
+					},
+					{
+						"name": "Copy to Mainframe",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Get Shared Host Key FingerPrint",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 3,
+							"retryIntervalInSeconds": 60,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "BinarySource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true
+								},
+								"formatSettings": {
+									"type": "BinaryReadSettings"
+								}
+							},
+							"sink": {
+								"type": "BinarySink",
+								"storeSettings": {
+									"type": "SftpWriteSettings",
+									"operationTimeout": "01:00:00",
+									"useTempFileRename": true
+								}
+							},
+							"enableStaging": false
+						},
+						"inputs": [
+							{
+								"referenceName": "SharedBlobBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.SourceFileName",
+										"type": "Expression"
+									},
+									"Directory": {
+										"value": "@pipeline().parameters.SourceFolderPath",
+										"type": "Expression"
+									},
+									"Container": {
+										"value": "@pipeline().parameters.SourceContainer",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "CommonSftpBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.DestinationFileName",
+										"type": "Expression"
+									},
+									"DirectoryPath": {
+										"value": "@concat(pipeline().globalParameters.Shared_SFTP_DirectoryPath, pipeline().parameters.DestinationFolderPath)",
+										"type": "Expression"
+									},
+									"HostKey_FingerPrint": {
+										"value": "@activity('Get Shared Host Key FingerPrint').output.pipelineReturnValue.Secret",
+										"type": "Expression"
+									}
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"DestinationFileName": {
+						"type": "string"
+					},
+					"DestinationFolderPath": {
+						"type": "string"
+					},
+					"SourceFileName": {
+						"type": "string"
+					},
+					"SourceFolderPath": {
+						"type": "string"
+					},
+					"SourceContainer": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseEUWDlistToUKSDlist')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Copy Blob",
 						"type": "Copy",
 						"dependsOn": [],
 						"policy": {
@@ -735,19 +454,14 @@
 						},
 						"inputs": [
 							{
-								"referenceName": "DS_AzureDataLake_Euw_BinarySource",
+								"referenceName": "DataLakeBinary",
 								"type": "DatasetReference",
 								"parameters": {
-									"containerName": {
-										"value": "@pipeline().parameters.sourceContainer",
-										"type": "Expression"
-									},
-									"folderPath": {
-										"value": "@pipeline().parameters.folderPath",
-										"type": "Expression"
-									},
-									"fileName": {
-										"value": "@pipeline().parameters.fileName",
+									"ContainerName": "@split(pipeline().parameters.Directory, '/')[0]",
+									"FolderPath": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+									"FileName": "@pipeline().parameters.FileName",
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_DlistEUW_StorageAccount",
 										"type": "Expression"
 									}
 								}
@@ -755,19 +469,14 @@
 						],
 						"outputs": [
 							{
-								"referenceName": "DS_AzureDataLake_Uks_BinaryDestination",
+								"referenceName": "DataLakeBinary",
 								"type": "DatasetReference",
 								"parameters": {
-									"containerName": {
-										"value": "@pipeline().parameters.sourceContainer",
-										"type": "Expression"
-									},
-									"folderPath": {
-										"value": "@pipeline().parameters.folderPath",
-										"type": "Expression"
-									},
-									"fileName": {
-										"value": "@pipeline().parameters.fileName",
+									"ContainerName": "@split(pipeline().parameters.Directory, '/')[0]",
+									"FolderPath": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+									"FileName": "@pipeline().parameters.FileName",
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
 										"type": "Expression"
 									}
 								}
@@ -779,25 +488,104 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"sourceContainer": {
+					"Directory": {
 						"type": "string"
 					},
-					"folderPath": {
-						"type": "string"
-					},
-					"fileName": {
+					"FileName": {
 						"type": "string"
 					}
 				},
 				"folder": {
-					"name": "ZEOS_COPY_EUW_to_UKS"
+					"name": "DataLanding"
 				},
 				"annotations": [],
 				"lastPublishTime": "2025-09-30T14:06:04Z"
 			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/datasets/DS_AzureDataLake_Uks_BinaryDestination')]"
-			]
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseExternalToDlist')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Copy Blob",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 3,
+							"retryIntervalInSeconds": 60,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "BinarySource",
+								"storeSettings": {
+									"type": "AzureBlobFSReadSettings",
+									"recursive": true
+								},
+								"formatSettings": {
+									"type": "BinaryReadSettings"
+								}
+							},
+							"sink": {
+								"type": "BinarySink",
+								"storeSettings": {
+									"type": "AzureBlobFSWriteSettings"
+								}
+							},
+							"enableStaging": false
+						},
+						"inputs": [
+							{
+								"referenceName": "DataLakeBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"ContainerName": "@split(pipeline().parameters.Subject, '/')[4]",
+									"FolderPath": "@join(skip(array(split(pipeline().parameters.Subject, '/')), 6), '/')",
+									"FileName": " ",
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_ExternalUKS_StorageAccount",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "DataLakeBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"ContainerName": "@split(pipeline().parameters.Subject, '/')[4]",
+									"FolderPath": "@join(skip(array(split(pipeline().parameters.Subject, '/')), 6), '/')",
+									"FileName": " ",
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
+										"type": "Expression"
+									}
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"Subject": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "DataLanding"
+				},
+				"annotations": []
+			},
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobTriggerEG')]",
@@ -825,9 +613,7 @@
 					]
 				}
 			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/ELS_Filetransfer_Pipeline')]"
-			]
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobTriggerTRAX')]",
@@ -855,9 +641,7 @@
 					]
 				}
 			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/ELS_Filetransfer_Pipeline')]"
-			]
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/ELSTRAXBlobTrigger')]",
@@ -885,12 +669,10 @@
 					]
 				}
 			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/ELS_Filetransfer_Pipeline')]"
-			]
+			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/TRG_Bookings_EUWToUKS')]",
+			"name": "[concat(parameters('factoryName'), '/SynchroniseDlist_CustomsTax_StorageTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -899,115 +681,12 @@
 				"pipelines": [
 					{
 						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
+							"referenceName": "SynchroniseEUWDlistToUKSDlist",
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"sourceContainer": "[parameters('TRG_Bookings_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_Bookings_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_Bookings_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/bookings/blobs/",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_Bookings_EUWToUKS_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TRG_BranchManagement_EUWToUKS')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Stopped",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"sourceContainer": "[parameters('TRG_BranchManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_BranchManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_BranchManagement_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/branch-management/blobs/",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_BranchManagement_EUWToUKS_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TRG_BranchPlanning_EUWToUKS')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Stopped",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"sourceContainer": "[parameters('TRG_BranchPlanning_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_BranchPlanning_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_BranchPlanning_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/branch-planning/blobs/",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_BranchPlanning_EUWToUKS_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TRG_CustomsTax_EUWToUKS')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Stopped",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"sourceContainer": "[parameters('TRG_CustomsTax_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_CustomsTax_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_CustomsTax_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
+							"Directory": "[parameters('SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
 						}
 					}
 				],
@@ -1015,18 +694,18 @@
 				"typeProperties": {
 					"blobPathBeginsWith": "/customs-tax/blobs/",
 					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_CustomsTax_EUWToUKS_properties_typeProperties_scope')]",
+					"scope": "[parameters('SynchroniseDlist_CustomsTax_StorageTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseEUWDlistToUKSDlist')]"
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/TRG_Exports_EUWToUKS')]",
+			"name": "[concat(parameters('factoryName'), '/SynchroniseDlist_Exports_StorageTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1035,13 +714,12 @@
 				"pipelines": [
 					{
 						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
+							"referenceName": "SynchroniseEUWDlistToUKSDlist",
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"sourceContainer": "[parameters('TRG_Exports_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_Exports_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_Exports_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
+							"Directory": "[parameters('SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
 						}
 					}
 				],
@@ -1049,18 +727,150 @@
 				"typeProperties": {
 					"blobPathBeginsWith": "/exports/blobs/",
 					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_Exports_EUWToUKS_properties_typeProperties_scope')]",
+					"scope": "[parameters('SynchroniseDlist_Exports_StorageTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseEUWDlistToUKSDlist')]"
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/TRG_Fasttrack_EUWToUKS')]",
+			"name": "[concat(parameters('factoryName'), '/SynchroniseDlist_Imports_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Stopped",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "SynchroniseEUWDlistToUKSDlist",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/imports/blobs/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('SynchroniseDlist_Imports_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseEUWDlistToUKSDlist')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseDlist_ItemManagement_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Stopped",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "SynchroniseEUWDlistToUKSDlist",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/item-management/blobs/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('SynchroniseDlist_ItemManagement_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseEUWDlistToUKSDlist')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseDlist_Pricing_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Stopped",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "SynchroniseEUWDlistToUKSDlist",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/pricing/blobs/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('SynchroniseDlist_Pricing_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseEUWDlistToUKSDlist')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SynchroniseDlist_StockControl_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Stopped",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "SynchroniseEUWDlistToUKSDlist",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]",
+							"FileName": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/stock-control/blobs/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseEUWDlistToUKSDlist')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/Synchronise_ExternalFeed_EventsTrigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1069,96 +879,26 @@
 				"pipelines": [
 					{
 						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
+							"referenceName": "SynchroniseExternalToDlist",
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"sourceContainer": "[parameters('TRG_Fasttrack_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_Fasttrack_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_Fasttrack_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
+							"Subject": "[parameters('Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject')]"
 						}
 					}
 				],
-				"type": "BlobEventsTrigger",
+				"type": "CustomEventsTrigger",
 				"typeProperties": {
-					"blobPathBeginsWith": "/fasttrack/blobs/",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_Fasttrack_EUWToUKS_properties_typeProperties_scope')]",
+					"subjectEndsWith": "",
+					"subjectBeginsWith": "",
+					"scope": "[parameters('Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TRG_GiftCards_EUWToUKS')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Stopped",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"sourceContainer": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_GiftCards_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/giftcards/blobs/",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_GiftCards_EUWToUKS_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TRG_Imports_EUWToUKS')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Stopped",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "TransferEUWtoUKS",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"sourceContainer": "[parameters('TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_sourceContainer')]",
-							"folderPath": "[parameters('TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_folderPath')]",
-							"fileName": "[parameters('TRG_Imports_EUWToUKS_properties_TransferEUWtoUKS_parameters_fileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/imports/blobs/",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('TRG_Imports_EUWToUKS_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/TransferEUWtoUKS')]"
+				"[concat(variables('factoryId'), '/pipelines/SynchroniseExternalToDlist')]"
 			]
 		}
 	]

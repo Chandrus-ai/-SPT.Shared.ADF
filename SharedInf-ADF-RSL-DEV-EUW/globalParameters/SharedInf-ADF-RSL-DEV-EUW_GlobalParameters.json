@@ -1,6 +1,22 @@
 {
-	"DB2SchemaName": {
+	"Shared_KeyVault_Url": {
 		"type": "string",
-		"value": "NDRDA"
+		"value": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
+	},
+	"Shared_SFTP_DirectoryPath": {
+		"type": "string",
+		"value": "/DEVT/next/dev/SPT/"
+	},
+	"DataLanding_DlistEUW_StorageAccount": {
+		"type": "string",
+		"value": "dlistrsldeveuw"
+	},
+	"DataLanding_DlistUKS_StorageAccount": {
+		"type": "string",
+		"value": "dlistrsldevuks"
+	},
+	"DataLanding_ExternalUKS_StorageAccount": {
+		"type": "string",
+		"value": "extstrsldevuks"
 	}
 }

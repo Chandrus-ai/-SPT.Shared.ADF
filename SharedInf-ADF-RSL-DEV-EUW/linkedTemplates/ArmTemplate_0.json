@@ -7,38 +7,17 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "SharedInf-ADF-RSL-DEV-EUW"
 		},
-		"FileServer1_password": {
+		"SharedSftp_passPhrase": {
 			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'FileServer1'"
-		},
-		"Pricing_Extract_Audit_Architect_POC_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'Pricing_Extract_Audit_Architect_POC'"
-		},
-		"SharedDb2Service_connectionString": {
-			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'SharedDb2Service'",
-			"defaultValue": "server=ibm-emerald.next-uk.next.loc:446;database=DND0;username=SVRC015;packageCollection=ADFRETL;authenticationType=Basic"
-		},
-		"StockTakeBISFileServer_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'StockTakeBISFileServer'"
+			"metadata": "Secure string for 'passPhrase' of 'SharedSftp'"
 		},
 		"ELSKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://ELSKV-RSL-DEV-EUW.vault.azure.net/"
 		},
-		"LS_AzureDataLakeStorage_EUW_Source_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://dlistrsldeveuw.dfs.core.windows.net/"
-		},
 		"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
-		},
-		"StockPlanningKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://SP-KV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
@@ -56,51 +35,121 @@
 			"type": "string",
 			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
 		},
-		"FileServer1_properties_typeProperties_host": {
+		"SharedBlobStorage_properties_typeProperties_serviceEndpoint": {
 			"type": "string",
-			"defaultValue": "\\\\end-ipdf01.next-uk.next.loc\\deptdrv\\rsy"
+			"defaultValue": "https://spstrsldeveuw.blob.core.windows.net/"
 		},
-		"FileServer1_properties_typeProperties_userId": {
+		"SharedSftp_properties_typeProperties_host": {
 			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-ADF-ELS-QA"
+			"defaultValue": "ibm-idtcp1"
 		},
-		"LS_AzureDataLakeStorage_EUW_BinarySource_properties_typeProperties_url": {
+		"SharedSftp_properties_typeProperties_hostKeyFingerprint": {
 			"type": "string",
-			"defaultValue": "https://dlistrsldeveuw.dfs.core.windows.net/"
+			"defaultValue": "@{linkedService().FingerPrint}"
 		},
-		"LS_AzureDataLakeStorage_UKS_BinaryDestination_properties_typeProperties_url": {
+		"SharedSftp_properties_typeProperties_userName": {
 			"type": "string",
-			"defaultValue": "https://dlistrsldevuks.dfs.core.windows.net/"
+			"defaultValue": "svrc015"
 		},
-		"LS_AzureDataLakeStorage_UKS_Destination_properties_typeProperties_url": {
+		"CommonDataLakeStorage_properties_typeProperties_url": {
 			"type": "string",
-			"defaultValue": "https://dlistrsldevuks.dfs.core.windows.net/"
-		},
-		"Pricing_Extract_Audit_Architect_POC_properties_typeProperties_host": {
-			"type": "string",
-			"defaultValue": "\\\\end-ipdf01\\sitedrv\\MFT\\mft\\Usr\\NEXT-PLC.SPTFinOps\\Stocktake\\QS\\ToBeProcessed\\Archive"
-		},
-		"Pricing_Extract_Audit_Architect_POC_properties_typeProperties_userId": {
-			"type": "string",
-			"defaultValue": "next-plc\\MASHAIk"
-		},
-		"StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName": {
-			"type": "string",
-			"defaultValue": "sp-storageacc-connectionstring"
-		},
-		"StockTakeBISFileServer_properties_typeProperties_host": {
-			"type": "string",
-			"defaultValue": "\\\\end-ipdf01\\sitedrv\\GS\\MFT-B\\Usr\\NEXT-PLC.BIS_Azure\\Prod\\Retail\\StockAndPricingTechnology\\Stocktake"
-		},
-		"StockTakeBISFileServer_properties_typeProperties_userId": {
-			"type": "string",
-			"defaultValue": "next-plc\\SVC-SPT-STCKPLAN-ADF"
+			"defaultValue": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
 		}
 	},
 	"variables": {
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/GetSharedKeyVaultSecret')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Get Secret",
+						"type": "WebActivity",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "GET",
+							"headers": {},
+							"url": {
+								"value": "@concat(pipeline().globalParameters.Shared_KeyVault_Url, variables('Secrets_UrlConstant'), pipeline().parameters.SecretName,'/', pipeline().parameters.SecretVersion, variables('ApiVersion_UrlConstant'))",
+								"type": "Expression"
+							},
+							"authentication": {
+								"type": "MSI",
+								"resource": "https://vault.azure.net/"
+							}
+						}
+					},
+					{
+						"name": "Set Output Secret",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "Get Secret",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "pipelineReturnValue",
+							"value": [
+								{
+									"key": "Secret",
+									"value": {
+										"type": "Expression",
+										"content": "@activity('Get Secret').output.value"
+									}
+								}
+							],
+							"setSystemVariable": true
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"SecretName": {
+						"type": "string"
+					},
+					"SecretVersion": {
+						"type": "string"
+					}
+				},
+				"variables": {
+					"Secrets_UrlConstant": {
+						"type": "String",
+						"defaultValue": "secrets/"
+					},
+					"ApiVersion_UrlConstant": {
+						"type": "String",
+						"defaultValue": "?api-version=7.4"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": []
+			},
+			"dependsOn": []
+		},
 		{
 			"name": "[concat(parameters('factoryName'), '/ELSKeyVault')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
@@ -115,19 +164,6 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/LS_AzureDataLakeStorage_EUW_Source')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureBlobFS",
-				"typeProperties": {
-					"url": "[parameters('LS_AzureDataLakeStorage_EUW_Source_properties_typeProperties_url')]"
-				}
-			},
-			"dependsOn": []
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/SharedAzureKeyVault')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -136,19 +172,6 @@
 				"type": "AzureKeyVault",
 				"typeProperties": {
 					"baseUrl": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
-				}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/StockPlanningKeyVault')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureKeyVault",
-				"typeProperties": {
-					"baseUrl": "[parameters('StockPlanningKeyVault_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []
@@ -223,58 +246,6 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/DS_AzureDataLake_EuwSource')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "LS_AzureDataLakeStorage_EUW_Source",
-					"type": "LinkedServiceReference"
-				},
-				"parameters": {
-					"containerName": {
-						"type": "string"
-					},
-					"folderPath": {
-						"type": "string"
-					},
-					"fileName": {
-						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "ZEOS_COPY_EUW_to_UKS"
-				},
-				"annotations": [],
-				"type": "DelimitedText",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobFSLocation",
-						"fileName": {
-							"value": "@dataset().fileName",
-							"type": "Expression"
-						},
-						"folderPath": {
-							"value": "@dataset().folderPath",
-							"type": "Expression"
-						},
-						"fileSystem": {
-							"value": "@dataset().containerName",
-							"type": "Expression"
-						}
-					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
-				},
-				"schema": []
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/LS_AzureDataLakeStorage_EUW_Source')]"
-			]
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobStorageService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -331,126 +302,55 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/FileServer1')]",
+			"name": "[concat(parameters('factoryName'), '/SharedBlobStorage')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"type": "FileServer",
+				"type": "AzureBlobStorage",
 				"typeProperties": {
-					"host": "[parameters('FileServer1_properties_typeProperties_host')]",
-					"userId": "[parameters('FileServer1_properties_typeProperties_userId')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('FileServer1_password')]"
+					"serviceEndpoint": "[parameters('SharedBlobStorage_properties_typeProperties_serviceEndpoint')]",
+					"accountKind": "StorageV2"
+				},
+				"connectVia": {
+					"referenceName": "SharedInf-ADFIR-RSL-EUW",
+					"type": "IntegrationRuntimeReference"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SharedSftp')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"parameters": {
+					"FingerPrint": {
+						"type": "string"
 					}
 				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/LS_AzureDataLakeStorage_EUW_BinarySource')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
 				"annotations": [],
-				"type": "AzureBlobFS",
+				"type": "Sftp",
 				"typeProperties": {
-					"url": "[parameters('LS_AzureDataLakeStorage_EUW_BinarySource_properties_typeProperties_url')]"
-				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/LS_AzureDataLakeStorage_UKS_BinaryDestination')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureBlobFS",
-				"typeProperties": {
-					"url": "[parameters('LS_AzureDataLakeStorage_UKS_BinaryDestination_properties_typeProperties_url')]"
-				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/LS_AzureDataLakeStorage_UKS_Destination')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureBlobFS",
-				"typeProperties": {
-					"url": "[parameters('LS_AzureDataLakeStorage_UKS_Destination_properties_typeProperties_url')]"
-				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/Pricing_Extract_Audit_Architect_POC')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "FileServer",
-				"typeProperties": {
-					"host": "[parameters('Pricing_Extract_Audit_Architect_POC_properties_typeProperties_host')]",
-					"userId": "[parameters('Pricing_Extract_Audit_Architect_POC_properties_typeProperties_userId')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('Pricing_Extract_Audit_Architect_POC_password')]"
-					}
-				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SharedDb2Service')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "Db2",
-				"typeProperties": {
-					"connectionString": "[parameters('SharedDb2Service_connectionString')]",
-					"password": {
+					"host": "[parameters('SharedSftp_properties_typeProperties_host')]",
+					"port": 22,
+					"skipHostKeyValidation": false,
+					"hostKeyFingerprint": "[parameters('SharedSftp_properties_typeProperties_hostKeyFingerprint')]",
+					"authenticationType": "SshPublicKey",
+					"userName": "[parameters('SharedSftp_properties_typeProperties_userName')]",
+					"privateKeyContent": {
 						"type": "AzureKeyVaultSecret",
 						"store": {
 							"referenceName": "SharedAzureKeyVault",
 							"type": "LinkedServiceReference"
 						},
-						"secretName": "DB2ADFKEY"
+						"secretName": "shared-sftp-privatekey"
+					},
+					"passPhrase": {
+						"type": "SecureString",
+						"value": "[parameters('SharedSftp_passPhrase')]"
 					}
 				},
 				"connectVia": {
@@ -464,46 +364,19 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/StockTakeAzureBlobStorage')]",
+			"name": "[concat(parameters('factoryName'), '/CommonDataLakeStorage')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
-				"annotations": [],
-				"type": "AzureBlobStorage",
-				"typeProperties": {
-					"connectionString": {
-						"type": "AzureKeyVaultSecret",
-						"store": {
-							"referenceName": "StockPlanningKeyVault",
-							"type": "LinkedServiceReference"
-						},
-						"secretName": "[parameters('StockTakeAzureBlobStorage_properties_typeProperties_connectionString_secretName')]"
+				"parameters": {
+					"AccountName": {
+						"type": "string"
 					}
 				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
-				"[concat(variables('factoryId'), '/linkedServices/StockPlanningKeyVault')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/StockTakeBISFileServer')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
 				"annotations": [],
-				"type": "FileServer",
+				"type": "AzureBlobFS",
 				"typeProperties": {
-					"host": "[parameters('StockTakeBISFileServer_properties_typeProperties_host')]",
-					"userId": "[parameters('StockTakeBISFileServer_properties_typeProperties_userId')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('StockTakeBISFileServer_password')]"
-					}
+					"url": "[parameters('CommonDataLakeStorage_properties_typeProperties_url')]"
 				},
 				"connectVia": {
 					"referenceName": "SharedInf-ADFIR-RSL-EUW",
@@ -515,27 +388,379 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/DS_AzureDataLake_Euw_BinarySource')]",
+			"name": "[concat(parameters('factoryName'), '/CommonSftpBinary')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "LS_AzureDataLakeStorage_EUW_BinarySource",
-					"type": "LinkedServiceReference"
+					"referenceName": "SharedSftp",
+					"type": "LinkedServiceReference",
+					"parameters": {
+						"FingerPrint": {
+							"value": "@dataset().HostKey_FingerPrint",
+							"type": "Expression"
+						}
+					}
 				},
 				"parameters": {
-					"containerName": {
+					"FileName": {
 						"type": "string"
 					},
-					"folderPath": {
+					"DirectoryPath": {
 						"type": "string"
 					},
-					"fileName": {
+					"HostKey_FingerPrint": {
 						"type": "string"
 					}
 				},
 				"folder": {
-					"name": "ZEOS_COPY_EUW_to_UKS"
+					"name": "Common"
+				},
+				"annotations": [],
+				"type": "Binary",
+				"typeProperties": {
+					"location": {
+						"type": "SftpLocation",
+						"fileName": {
+							"value": "@dataset().FileName",
+							"type": "Expression"
+						},
+						"folderPath": {
+							"value": "@dataset().DirectoryPath",
+							"type": "Expression"
+						}
+					},
+					"compression": {
+						"type": "ZipDeflate",
+						"level": "Optimal"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/SharedSftp')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ProcessedTraxData')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSBlobStorageService",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"fileName": {
+							"value": "@concat('trax_', formatDateTime(utcnow(), 'yyyyMMdd_HHmmss'), '.csv')",
+							"type": "Expression"
+						},
+						"folderPath": "Processed",
+						"container": "data"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "branchCode",
+						"type": "String"
+					},
+					{
+						"name": "branchName",
+						"type": "String"
+					},
+					{
+						"name": "clientName",
+						"type": "String"
+					},
+					{
+						"name": "lotNo",
+						"type": "String"
+					},
+					{
+						"name": "dispatched",
+						"type": "String"
+					},
+					{
+						"name": "createdUpdated",
+						"type": "String"
+					},
+					{
+						"name": "boxSets",
+						"type": "String"
+					},
+					{
+						"name": "cartons",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP4",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP1",
+						"type": "String"
+					},
+					{
+						"name": "cartonsIcon",
+						"type": "String"
+					},
+					{
+						"name": "pallets",
+						"type": "String"
+					},
+					{
+						"name": "dimensions",
+						"type": "String"
+					},
+					{
+						"name": "weight",
+						"type": "String"
+					},
+					{
+						"name": "comments",
+						"type": "String"
+					},
+					{
+						"name": "lotNoBoxSet",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSBlobStorageService')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SharedBlobBinary')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SharedBlobStorage",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"FileName": {
+						"type": "string"
+					},
+					"Directory": {
+						"type": "string"
+					},
+					"Container": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": [],
+				"type": "Binary",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"fileName": {
+							"value": "@dataset().FileName",
+							"type": "Expression"
+						},
+						"folderPath": {
+							"value": "@dataset().Directory",
+							"type": "Expression"
+						},
+						"container": {
+							"value": "@dataset().Container",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/SharedBlobStorage')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TransferToMainframe')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSFileServerConnection",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "FileServerLocation"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TraxData')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSBlobStorageService",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"folderPath": "TraxData",
+						"container": "data"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "branchCode",
+						"type": "String"
+					},
+					{
+						"name": "branchName",
+						"type": "String"
+					},
+					{
+						"name": "clientName",
+						"type": "String"
+					},
+					{
+						"name": "lotNo",
+						"type": "String"
+					},
+					{
+						"name": "dispatched",
+						"type": "String"
+					},
+					{
+						"name": "createdUpdated",
+						"type": "String"
+					},
+					{
+						"name": "boxSets",
+						"type": "String"
+					},
+					{
+						"name": "cartons",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP4",
+						"type": "String"
+					},
+					{
+						"name": "cartonsP1",
+						"type": "String"
+					},
+					{
+						"name": "cartonsIcon",
+						"type": "String"
+					},
+					{
+						"name": "pallets",
+						"type": "String"
+					},
+					{
+						"name": "dimensions",
+						"type": "String"
+					},
+					{
+						"name": "weight",
+						"type": "String"
+					},
+					{
+						"name": "comments",
+						"type": "String"
+					},
+					{
+						"name": "lotNoBoxSet",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSBlobStorageService')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TraxDataToMainframe')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ELSFileServerConnection",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "FileServerLocation",
+						"folderPath": "QSMQFTP"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/DataLakeBinary')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "CommonDataLakeStorage",
+					"type": "LinkedServiceReference",
+					"parameters": {
+						"AccountName": {
+							"value": "@dataset().AccountName",
+							"type": "Expression"
+						}
+					}
+				},
+				"parameters": {
+					"ContainerName": {
+						"type": "string"
+					},
+					"FolderPath": {
+						"type": "string"
+					},
+					"FileName": {
+						"type": "string"
+					},
+					"AccountName": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "DataLanding"
 				},
 				"annotations": [],
 				"type": "Binary",
@@ -558,7 +783,193 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/LS_AzureDataLakeStorage_EUW_BinarySource')]"
+				"[concat(variables('factoryId'), '/linkedServices/CommonDataLakeStorage')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ELS_Filetransfer_Pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "Pipeline created to transfer Trax data to on prem",
+				"activities": [
+					{
+						"name": "ELS File Transfer",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "DelimitedTextSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"wildcardFolderPath": "TraxData",
+									"wildcardFileName": "*.csv",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "FileServerWriteSettings"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".csv"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "TransferToMainframe",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					},
+					{
+						"name": "Move File",
+						"description": "Move File to processed folder",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "ELS File Transfer",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "DelimitedTextSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"wildcardFolderPath": "TraxData",
+									"wildcardFileName": "*.csv",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							},
+							"sink": {
+								"type": "DelimitedTextSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"copyBehavior": "MergeFiles"
+								},
+								"formatSettings": {
+									"type": "DelimitedTextWriteSettings",
+									"quoteAllText": true,
+									"fileExtension": ".txt"
+								}
+							},
+							"enableStaging": false,
+							"translator": {
+								"type": "TabularTranslator",
+								"typeConversion": true,
+								"typeConversionSettings": {
+									"allowDataTruncation": true,
+									"treatBooleanAsNumber": false
+								}
+							}
+						},
+						"inputs": [
+							{
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "ProcessedTraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						]
+					},
+					{
+						"name": "Delete Processed File",
+						"type": "Delete",
+						"dependsOn": [
+							{
+								"activity": "Move File",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "TraxData",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"enableLogging": false,
+							"storeSettings": {
+								"type": "AzureBlobStorageReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": [],
+				"lastPublishTime": "2025-09-30T14:06:02Z"
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/TraxData')]",
+				"[concat(variables('factoryId'), '/datasets/TransferToMainframe')]",
+				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]"
 			]
 		}
 	]

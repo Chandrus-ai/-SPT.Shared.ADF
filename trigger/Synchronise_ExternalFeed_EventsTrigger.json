@@ -1,12 +1,12 @@
 {
-	"name": "ExternalFeedArrival",
+	"name": "Synchronise_ExternalFeed_EventsTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "ExternalToUKDlist",
+					"referenceName": "SynchroniseExternalToDlist",
 					"type": "PipelineReference"
 				},
 				"parameters": {

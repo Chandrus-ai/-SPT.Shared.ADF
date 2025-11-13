@@ -35,35 +35,31 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "ExternalUKSBinary",
+						"referenceName": "DataLakeBinary",
 						"type": "DatasetReference",
 						"parameters": {
-							"ContainerName": {
-								"value": "@split(pipeline().parameters.Subject, '/')[4]",
+							"ContainerName": "@split(pipeline().parameters.Subject, '/')[4]",
+							"FolderPath": "@join(skip(array(split(pipeline().parameters.Subject, '/')), 6), '/')",
+							"FileName": " ",
+							"AccountName": {
+								"value": "@pipeline().globalParameters.DataLanding_ExternalUKS_StorageAccount",
 								"type": "Expression"
-							},
-							"FolderPath": {
-								"value": "@join(skip(array(split(pipeline().parameters.Subject, '/')), 6), '/')",
-								"type": "Expression"
-							},
-							"FileName": " "
+							}
 						}
 					}
 				],
 				"outputs": [
 					{
-						"referenceName": "DlistUKSBinary",
+						"referenceName": "DataLakeBinary",
 						"type": "DatasetReference",
 						"parameters": {
-							"ContainerName": {
-								"value": "@split(pipeline().parameters.Subject, '/')[4]",
+							"ContainerName": "@split(pipeline().parameters.Subject, '/')[4]",
+							"FolderPath": "@join(skip(array(split(pipeline().parameters.Subject, '/')), 6), '/')",
+							"FileName": " ",
+							"AccountName": {
+								"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
 								"type": "Expression"
-							},
-							"FolderPath": {
-								"value": "@join(skip(array(split(pipeline().parameters.Subject, '/')), 6), '/')",
-								"type": "Expression"
-							},
-							"FileName": " "
+							}
 						}
 					}
 				]

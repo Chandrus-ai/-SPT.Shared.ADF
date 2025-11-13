@@ -1,5 +1,5 @@
 {
-	"name": "SynchroniseExternal_diggecard-inbound_StorageTrigger",
+	"name": "SynchroniseExternal_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",
@@ -17,7 +17,6 @@
 		],
 		"type": "BlobEventsTrigger",
 		"typeProperties": {
-			"blobPathBeginsWith": "/diggecard-inbound/blobs/",
 			"ignoreEmptyBlobs": false,
 			"scope": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks",
 			"events": [

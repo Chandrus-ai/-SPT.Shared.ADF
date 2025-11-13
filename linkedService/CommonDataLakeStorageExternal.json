@@ -1,0 +1,14 @@
+{
+	"name": "CommonDataLakeStorageExternal",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://extstrsldevuks.dfs.core.windows.net/"
+		},
+		"connectVia": {
+			"referenceName": "SharedInf-ADFIR-RSL-EUW",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

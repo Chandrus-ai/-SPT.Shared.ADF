@@ -17,6 +17,10 @@
 			"DataLanding_DlistUKS_StorageAccount": {
 				"type": "string",
 				"value": "dlistrsldevuks"
+			},
+			"DataLanding_ExternalUKS_StorageAccount": {
+				"type": "string",
+				"value": "extstrsldevuks"
 			}
 		}
 	},

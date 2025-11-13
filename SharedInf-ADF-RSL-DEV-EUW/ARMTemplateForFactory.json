@@ -2019,7 +2019,7 @@
 				],
 				"type": "BlobEventsTrigger",
 				"typeProperties": {
-					"blobPathEndsWith": ".*",
+					"blobPathEndsWith": " ",
 					"ignoreEmptyBlobs": false,
 					"scope": "[parameters('SynchroniseExternal_StorageTrigger_properties_typeProperties_scope')]",
 					"events": [

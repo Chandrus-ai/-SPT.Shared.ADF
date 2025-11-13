@@ -8,6 +8,9 @@
 		"SharedSftp_passPhrase": {
 			"value": ""
 		},
+		"CommonDataLakeStorage_properties_typeProperties_url": {
+			"value": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
+		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"value": "els-storageacc-connectionstring"
 		},
@@ -98,17 +101,14 @@
 		"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
-		},
 		"Synchronise_ExternalFeed_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
 			"value": "subject"
 		},
 		"Synchronise_ExternalFeed_EventsTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
 		},
-		"CommonDataLakeStorage_properties_typeProperties_url": {
-			"value": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
+		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
 		"containerUri": {
 			"value": ""

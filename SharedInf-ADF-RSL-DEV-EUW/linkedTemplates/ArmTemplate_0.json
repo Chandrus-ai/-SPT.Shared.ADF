@@ -23,6 +23,10 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
 		},
+		"CommonDataLakeStorage_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
+		},
 		"ELSBlobStorageService_properties_typeProperties_connectionString_secretName": {
 			"type": "string",
 			"defaultValue": "els-storageacc-connectionstring"
@@ -50,10 +54,6 @@
 		"SharedSftp_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "svrc015"
-		},
-		"CommonDataLakeStorage_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
 		}
 	},
 	"variables": {
@@ -246,6 +246,30 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/CommonDataLakeStorage')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"parameters": {
+					"AccountName": {
+						"type": "string"
+					}
+				},
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('CommonDataLakeStorage_properties_typeProperties_url')]"
+				},
+				"connectVia": {
+					"referenceName": "SharedInf-ADFIR-RSL-EUW",
+					"type": "IntegrationRuntimeReference"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/ELSBlobStorageService')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -364,30 +388,6 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/CommonDataLakeStorage')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"parameters": {
-					"AccountName": {
-						"type": "string"
-					}
-				},
-				"annotations": [],
-				"type": "AzureBlobFS",
-				"typeProperties": {
-					"url": "[parameters('CommonDataLakeStorage_properties_typeProperties_url')]"
-				},
-				"connectVia": {
-					"referenceName": "SharedInf-ADFIR-RSL-EUW",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]"
-			]
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/CommonSftpBinary')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -438,6 +438,62 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/SharedSftp')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/DataLakeBinary')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "CommonDataLakeStorage",
+					"type": "LinkedServiceReference",
+					"parameters": {
+						"AccountName": {
+							"value": "@dataset().AccountName",
+							"type": "Expression"
+						}
+					}
+				},
+				"parameters": {
+					"ContainerName": {
+						"type": "string"
+					},
+					"FolderPath": {
+						"type": "string"
+					},
+					"FileName": {
+						"type": "string"
+					},
+					"AccountName": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "DataLanding"
+				},
+				"annotations": [],
+				"type": "Binary",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileName": {
+							"value": "@dataset().fileName",
+							"type": "Expression"
+						},
+						"folderPath": {
+							"value": "@dataset().folderPath",
+							"type": "Expression"
+						},
+						"fileSystem": {
+							"value": "@dataset().containerName",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/CommonDataLakeStorage')]"
 			]
 		},
 		{
@@ -728,62 +784,6 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/ELSFileServerConnection')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/DataLakeBinary')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "CommonDataLakeStorage",
-					"type": "LinkedServiceReference",
-					"parameters": {
-						"AccountName": {
-							"value": "@dataset().AccountName",
-							"type": "Expression"
-						}
-					}
-				},
-				"parameters": {
-					"ContainerName": {
-						"type": "string"
-					},
-					"FolderPath": {
-						"type": "string"
-					},
-					"FileName": {
-						"type": "string"
-					},
-					"AccountName": {
-						"type": "string"
-					}
-				},
-				"folder": {
-					"name": "DataLanding"
-				},
-				"annotations": [],
-				"type": "Binary",
-				"typeProperties": {
-					"location": {
-						"type": "AzureBlobFSLocation",
-						"fileName": {
-							"value": "@dataset().fileName",
-							"type": "Expression"
-						},
-						"folderPath": {
-							"value": "@dataset().folderPath",
-							"type": "Expression"
-						},
-						"fileSystem": {
-							"value": "@dataset().containerName",
-							"type": "Expression"
-						}
-					}
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/CommonDataLakeStorage')]"
 			]
 		},
 		{

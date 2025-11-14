@@ -28,7 +28,7 @@ stages:
     dependsOn: Publish
     condition: succeeded('Publish')    
     variables:
-      - group: 'EnvironmentsPlatform-ADF-PREPROD'
+      - group: 'Shared-ADF-PREPROD'
     jobs:
       - template: 'Templates/azure-adf-deploy-arm-template.yml'
         parameters:
@@ -40,7 +40,7 @@ stages:
     dependsOn: DeployPreProd
     condition: succeeded('DeployPreProd')    
     variables:
-      - group: 'EnvironmentsPlatform-ADF-PROD'
+      - group: 'Shared-ADF-PROD'
     jobs:
       - template: 'Templates/azure-adf-deploy-arm-template.yml'
         parameters:

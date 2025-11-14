@@ -1,5 +1,5 @@
 {
-	"name": "SyncExternalToDlist",
+	"name": "SyncExternalToDlistUKS_EventTriggered",
 	"properties": {
 		"activities": [
 			{
@@ -71,7 +71,7 @@
 			}
 		},
 		"folder": {
-			"name": "DataLanding"
+			"name": "ZObsolete"
 		},
 		"annotations": []
 	}

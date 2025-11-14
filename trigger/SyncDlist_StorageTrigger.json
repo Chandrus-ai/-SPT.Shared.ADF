@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "SyncEUWDlistToUKSDlist",
+					"referenceName": "SyncEUWToDlist",
 					"type": "PipelineReference"
 				},
 				"parameters": {

@@ -1,5 +1,5 @@
 {
-	"name": "SynchroniseExternal_StorageTrigger",
+	"name": "SyncExternal_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "SynchroniseExternalToDlist2",
+					"referenceName": "SyncExternalToDlist2",
 					"type": "PipelineReference"
 				},
 				"parameters": {

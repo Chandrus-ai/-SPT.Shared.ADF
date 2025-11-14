@@ -1,5 +1,5 @@
 {
-	"name": "SynchroniseExternalToDlist",
+	"name": "SyncExternalToDlist",
 	"properties": {
 		"activities": [
 			{

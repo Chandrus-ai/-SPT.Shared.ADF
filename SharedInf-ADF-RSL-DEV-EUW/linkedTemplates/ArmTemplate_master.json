@@ -95,10 +95,6 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
-		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
-		},
 		"default_properties_Shared_KeyVault_Url_value": {
 			"type": "string",
 			"defaultValue": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
@@ -169,9 +165,6 @@
 					},
 					"SharedAzureKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('SharedAzureKeyVault_properties_typeProperties_baseUrl')]"
-					},
-					"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
-						"value": "[parameters('Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId')]"
 					},
 					"CommonDataLakeStorage_properties_typeProperties_url": {
 						"value": "[parameters('CommonDataLakeStorage_properties_typeProperties_url')]"

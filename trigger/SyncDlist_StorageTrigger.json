@@ -1,5 +1,5 @@
 {
-	"name": "SynchroniseDlist_StorageTrigger",
+	"name": "SyncDlist_StorageTrigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",

@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "SyncExternalToDlist",
+					"referenceName": "SyncExternalToDlistUKS_EventTriggered",
 					"type": "PipelineReference"
 				},
 				"parameters": {

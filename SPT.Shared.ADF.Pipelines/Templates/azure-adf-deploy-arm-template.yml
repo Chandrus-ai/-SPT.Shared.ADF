@@ -72,7 +72,7 @@ jobs:
                   azureResourceManagerConnection: ${{ parameters.serviceConnection }}
                   subscriptionId: $(SubscriptionId)
                   action: 'Create Or Update Resource Group'
-                  resourceGroupName: $(StockPlanning_ResourceGroup)
+                  resourceGroupName: $(Shared_ResourceGroup)
                   location: 'West Europe'
                   templateLocation: 'Linked artifact'
                   csmFile: '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateForFactory.json'

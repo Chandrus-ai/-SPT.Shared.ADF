@@ -75,14 +75,6 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject": {
-			"type": "string",
-			"defaultValue": "subject"
-		},
-		"SyncExternal_EventsTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
-		},
 		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
@@ -225,12 +217,6 @@
 					},
 					"SyncDlist_StorageTrigger_properties_typeProperties_scope": {
 						"value": "[parameters('SyncDlist_StorageTrigger_properties_typeProperties_scope')]"
-					},
-					"SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject": {
-						"value": "[parameters('SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject')]"
-					},
-					"SyncExternal_EventsTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SyncExternal_EventsTrigger_properties_typeProperties_scope')]"
 					},
 					"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
 						"value": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory')]"

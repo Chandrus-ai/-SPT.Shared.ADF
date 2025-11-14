@@ -31,14 +31,6 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject": {
-			"type": "string",
-			"defaultValue": "subject"
-		},
-		"SyncExternal_EventsTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
-		},
 		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
@@ -759,38 +751,6 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/SyncEUWToDlist')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SyncExternal_EventsTrigger')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Stopped",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "SyncExternalToDlistUKS_EventTriggered",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"Subject": "[parameters('SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject')]"
-						}
-					}
-				],
-				"type": "CustomEventsTrigger",
-				"typeProperties": {
-					"subjectEndsWith": "",
-					"subjectBeginsWith": "",
-					"scope": "[parameters('SyncExternal_EventsTrigger_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/SyncExternalToDlistUKS_EventTriggered')]"
 			]
 		},
 		{

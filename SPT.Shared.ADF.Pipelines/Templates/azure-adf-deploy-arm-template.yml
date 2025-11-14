@@ -1,4 +1,6 @@
 parameters:
+- name: serviceConnection
+  type: string
 - name: environment
   type: string
 - name: manageLock
@@ -37,7 +39,7 @@ jobs:
                 - task: AzurePowerShell@5
                   displayName: 'Delete resource group locks'
                   inputs:
-                    azureSubscription: $(Shared_ServiceConnection)
+                    azureSubscription: ${{ parameters.serviceConnection }}
                     ScriptType: 'FilePath'
                     ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
                     ScriptArguments: >        
@@ -51,7 +53,7 @@ jobs:
               - task: AzurePowerShell@5
                 displayName: 'Stop Triggers'
                 inputs:
-                  azureSubscription: $(Shared_ServiceConnection)
+                  azureSubscription: ${{ parameters.serviceConnection }}
                   ScriptType: 'FilePath'
                   ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/PrePostDeploymentScript.ps1'
                   ScriptArguments: >        
@@ -67,7 +69,7 @@ jobs:
                 displayName: 'ARM Template deployment'
                 inputs:
                   deploymentScope: 'Resource Group'
-                  azureResourceManagerConnection: $(Shared_ServiceConnection)
+                  azureResourceManagerConnection: ${{ parameters.serviceConnection }}
                   subscriptionId: $(SubscriptionId)
                   action: 'Create Or Update Resource Group'
                   resourceGroupName: $(StockPlanning_ResourceGroup)
@@ -94,7 +96,7 @@ jobs:
               - task: AzurePowerShell@5
                 displayName: 'Start Triggers'
                 inputs:
-                  azureSubscription: $(Shared_ServiceConnection)
+                  azureSubscription: ${{ parameters.serviceConnection }}
                   ScriptType: 'FilePath'
                   ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/PrePostDeploymentScript.ps1'
                   ScriptArguments: >        
@@ -110,7 +112,7 @@ jobs:
                 - task: AzurePowerShell@5
                   displayName: 'Enable resource group locks'
                   inputs:
-                    azureSubscription: $(Shared_ServiceConnection)
+                    azureSubscription: ${{ parameters.serviceConnection }}
                     ScriptType: 'FilePath'
                     ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
                     ScriptArguments: >        

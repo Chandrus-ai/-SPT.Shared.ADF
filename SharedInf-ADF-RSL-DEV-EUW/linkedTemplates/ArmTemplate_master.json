@@ -63,113 +63,61 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
-		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
+		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
+		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_typeProperties_scope": {
+		"SyncDlist_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_Exports_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_Imports_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_Pricing_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
+		"SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject": {
 			"type": "string",
 			"defaultValue": "subject"
 		},
-		"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
+		"SyncExternal_EventsTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
 		},
-		"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
+		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
 		},
-		"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName": {
+		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName": {
 			"type": "string",
 			"defaultValue": "@triggerBody().fileName"
 		},
-		"SynchroniseExternal_StorageTrigger_properties_typeProperties_scope": {
+		"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"default_properties_Shared_KeyVault_Url_value": {
+			"type": "string",
+			"defaultValue": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
+		},
+		"default_properties_Shared_SFTP_DirectoryPath_value": {
+			"type": "string",
+			"defaultValue": "/DEVT/next/dev/SPT/"
+		},
+		"default_properties_DataLanding_DlistEUW_StorageAccount_value": {
+			"type": "string",
+			"defaultValue": "dlistrsldeveuw"
+		},
+		"default_properties_DataLanding_DlistUKS_StorageAccount_value": {
+			"type": "string",
+			"defaultValue": "dlistrsldevuks"
+		},
+		"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
+			"type": "string",
+			"defaultValue": "extstrsldevuks"
 		},
 		"containerUri": {
 			"type": "string",
@@ -200,6 +148,21 @@
 					},
 					"SharedSftp_passPhrase": {
 						"value": "[parameters('SharedSftp_passPhrase')]"
+					},
+					"default_properties_Shared_KeyVault_Url_value": {
+						"value": "[parameters('default_properties_Shared_KeyVault_Url_value')]"
+					},
+					"default_properties_Shared_SFTP_DirectoryPath_value": {
+						"value": "[parameters('default_properties_Shared_SFTP_DirectoryPath_value')]"
+					},
+					"default_properties_DataLanding_DlistEUW_StorageAccount_value": {
+						"value": "[parameters('default_properties_DataLanding_DlistEUW_StorageAccount_value')]"
+					},
+					"default_properties_DataLanding_DlistUKS_StorageAccount_value": {
+						"value": "[parameters('default_properties_DataLanding_DlistUKS_StorageAccount_value')]"
+					},
+					"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
+						"value": "[parameters('default_properties_DataLanding_ExternalUKS_StorageAccount_value')]"
 					},
 					"ELSKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ELSKeyVault_properties_typeProperties_baseUrl')]"
@@ -261,83 +224,29 @@
 					"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
 						"value": "[parameters('ELSTRAXBlobTrigger_properties_typeProperties_scope')]"
 					},
-					"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
+					"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
+						"value": "[parameters('SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory')]"
 					},
-					"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
+					"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_FileName": {
+						"value": "[parameters('SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_FileName')]"
 					},
-					"SynchroniseDlist_CustomsTax_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_CustomsTax_StorageTrigger_properties_typeProperties_scope')]"
+					"SyncDlist_StorageTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('SyncDlist_StorageTrigger_properties_typeProperties_scope')]"
 					},
-					"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
+					"SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject": {
+						"value": "[parameters('SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject')]"
 					},
-					"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
+					"SyncExternal_EventsTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('SyncExternal_EventsTrigger_properties_typeProperties_scope')]"
 					},
-					"SynchroniseDlist_Exports_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_Exports_StorageTrigger_properties_typeProperties_scope')]"
+					"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
+						"value": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory')]"
 					},
-					"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
+					"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName": {
+						"value": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName')]"
 					},
-					"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
-					},
-					"SynchroniseDlist_Imports_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_Imports_StorageTrigger_properties_typeProperties_scope')]"
-					},
-					"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
-					},
-					"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
-					},
-					"SynchroniseDlist_ItemManagement_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_ItemManagement_StorageTrigger_properties_typeProperties_scope')]"
-					},
-					"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
-					},
-					"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
-					},
-					"SynchroniseDlist_Pricing_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_Pricing_StorageTrigger_properties_typeProperties_scope')]"
-					},
-					"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
-					},
-					"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
-					},
-					"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope')]"
-					},
-					"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-						"value": "[parameters('SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory')]"
-					},
-					"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-						"value": "[parameters('SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName')]"
-					},
-					"SynchroniseDlist_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseDlist_StorageTrigger_properties_typeProperties_scope')]"
-					},
-					"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
-						"value": "[parameters('SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject')]"
-					},
-					"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseExternal_EventsTrigger_properties_typeProperties_scope')]"
-					},
-					"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
-						"value": "[parameters('SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory')]"
-					},
-					"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName": {
-						"value": "[parameters('SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName')]"
-					},
-					"SynchroniseExternal_StorageTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('SynchroniseExternal_StorageTrigger_properties_typeProperties_scope')]"
+					"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]"
 					}
 				}
 			},

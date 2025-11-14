@@ -47,86 +47,47 @@
 		"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
 		},
-		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
+		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 			"value": "@triggerBody().folderPath"
 		},
-		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
+		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_FileName": {
 			"value": "@triggerBody().fileName"
 		},
-		"SynchroniseDlist_CustomsTax_StorageTrigger_properties_typeProperties_scope": {
+		"SyncDlist_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
-		"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"value": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_Exports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"value": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_Exports_StorageTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"value": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_Imports_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"value": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_Imports_StorageTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"value": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"value": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_ItemManagement_StorageTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"value": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_Pricing_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"value": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_Pricing_StorageTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"value": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_StockControl_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"value": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_StockControl_StorageTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_Directory": {
-			"value": "@triggerBody().folderPath"
-		},
-		"SynchroniseDlist_StorageTrigger_properties_SynchroniseEUWDlistToUKSDlist_parameters_FileName": {
-			"value": "@triggerBody().fileName"
-		},
-		"SynchroniseDlist_StorageTrigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SynchroniseExternal_EventsTrigger_properties_SynchroniseExternalToDlist_parameters_Subject": {
+		"SyncExternal_EventsTrigger_properties_SyncExternalToDlistUKS_EventTriggered_parameters_Subject": {
 			"value": "subject"
 		},
-		"SynchroniseExternal_EventsTrigger_properties_typeProperties_scope": {
+		"SyncExternal_EventsTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.EventGrid/topics/NotificationsExternal-EVGT-RSL-DEV-UKS"
 		},
-		"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_Directory": {
+		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
 			"value": "@triggerBody().folderPath"
 		},
-		"SynchroniseExternal_StorageTrigger_properties_SynchroniseExternalToDlist2_parameters_FileName": {
+		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName": {
 			"value": "@triggerBody().fileName"
 		},
-		"SynchroniseExternal_StorageTrigger_properties_typeProperties_scope": {
+		"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
 		"Pricing-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/PricingService-RG-RSL-DEV-EUW/providers/Microsoft.DataFactory/factories/PricingService-ADF-RSL-DEV-EUW/integrationruntimes/PricingService-ADFIR-RSL-EUW"
+		},
+		"default_properties_Shared_KeyVault_Url_value": {
+			"value": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
+		},
+		"default_properties_Shared_SFTP_DirectoryPath_value": {
+			"value": "/DEVT/next/dev/SPT/"
+		},
+		"default_properties_DataLanding_DlistEUW_StorageAccount_value": {
+			"value": "dlistrsldeveuw"
+		},
+		"default_properties_DataLanding_DlistUKS_StorageAccount_value": {
+			"value": "dlistrsldevuks"
+		},
+		"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
+			"value": "extstrsldevuks"
 		},
 		"containerUri": {
 			"value": ""

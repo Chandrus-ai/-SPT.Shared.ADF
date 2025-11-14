@@ -32,9 +32,7 @@ stages:
     jobs:
       - template: 'Templates/azure-adf-deploy-arm-template.yml'
         parameters:
-          serviceConnection: 'SharedInf-SPN-RSL-PREPROD'
           environment: 'EnvironmentsPlatform-PreProd'
-          subscriptionId: 'd4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068'
           manageLock: false
 
   - stage: DeployToProd
@@ -46,9 +44,7 @@ stages:
     jobs:
       - template: 'Templates/azure-adf-deploy-arm-template.yml'
         parameters:
-          serviceConnection: 'SharedInf-SPN-RSL-PROD'
           environment: 'EnvironmentsPlatform-Prod'
-          subscriptionId: 'adc5475a-e3ab-44fe-b8bf-0819168f57c8'
           manageLock: true
     
               

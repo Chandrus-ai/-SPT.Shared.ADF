@@ -84,7 +84,6 @@ jobs:
                       -SharedSftp_properties_typeProperties_host $(Shared_Sftp_Host)
                       -SharedSftp_properties_typeProperties_userName $(Shared_Sftp_UserName)
                       -SyncDlist_StorageTrigger_properties_typeProperties_scope $(DataLanding_DlistEUW_Scope)
-                      -SyncExternal_EventsTrigger_properties_typeProperties_scope $()
                       -SyncExternal_StorageTrigger_properties_typeProperties_scope $(DataLanding_ExternalUKS_Scope)
                       -default_properties_Shared_KeyVault_Url_value $(Shared_KeyVault)
                       -default_properties_Shared_SFTP_DirectoryPath_value $(Shared_SFTP_DirectoryPath)

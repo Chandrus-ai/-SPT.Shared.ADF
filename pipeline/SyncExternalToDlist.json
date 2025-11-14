@@ -35,7 +35,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DataLakeBinary",
+						"referenceName": "DataLandingBlobBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {
@@ -59,7 +59,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DataLakeBinary",
+						"referenceName": "DataLandingBlobBinary",
 						"type": "DatasetReference",
 						"parameters": {
 							"ContainerName": {

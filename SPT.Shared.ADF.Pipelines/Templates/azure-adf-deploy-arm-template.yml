@@ -81,14 +81,18 @@ jobs:
                   csmParametersFile: '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateParametersForFactory.json'
                   overrideParameters: >
                       -factoryName $(Shared_DataFactory)
-                      -SharedDb2Service_connectionString $(Shared_DB2_ConnectionString)
-                      -SharedKeyVault_properties_typeProperties_baseUrl $(Shared_KeyVault)
+                      -SharedAzureKeyVault_properties_typeProperties_baseUrl $(Shared_KeyVault)
+                      -SharedBlobStorage_properties_typeProperties_serviceEndpoint $(Shared_BlobStorage_Url)
                       -SharedSftp_properties_typeProperties_host $(Shared_Sftp_Host)
                       -SharedSftp_properties_typeProperties_userName $(Shared_Sftp_UserName)
-                      -SharedInf-ADFIR-RSL-EUW_properties_typeProperties_linkedInfo_resourceId $(Shared_IntegrationRuntime)                      
-                      -CommonDataLakeStorage_properties_typeProperties_url $(Common_DataLakeStorage_Url)
-                      -CommonMainframeZipEventsTriggerExternal_properties_typeProperties_scope $(Shared_EventGrid_Scope)
-                      -CommonMainframeZipEventsTriggerInternal_properties_typeProperties_scope $(Shared_EventGrid_Scope) 
+                      -SyncDlist_StorageTrigger_properties_typeProperties_scope $(DataLanding_DlistEUW_Scope)
+                      -SyncExternal_EventsTrigger_properties_typeProperties_scope $()
+                      -SyncExternal_StorageTrigger_properties_typeProperties_scope $(DataLanding_ExternalUKS_Scope)
+                      -default_properties_Shared_KeyVault_Url_value $(Shared_KeyVault)
+                      -default_properties_Shared_SFTP_DirectoryPath_value $(Shared_SFTP_DirectoryPath)
+                      -default_properties_DataLanding_DlistEUW_StorageAccount_value $(DataLanding_DlistEUW_StorageAccount)
+                      -default_properties_DataLanding_DlistUKS_StorageAccount_value $(DataLanding_DlistUKS_StorageAccount)
+                      -default_properties_DataLanding_ExternalUKS_StorageAccount_value $(DataLanding_ExternalUKS_StorageAccount)
                   deploymentMode: 'Incremental'
               
               - task: AzurePowerShell@5

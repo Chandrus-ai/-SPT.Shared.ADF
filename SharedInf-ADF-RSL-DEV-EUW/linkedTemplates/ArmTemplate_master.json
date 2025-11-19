@@ -51,18 +51,6 @@
 			"type": "string",
 			"defaultValue": "svrc015"
 		},
-		"ELSBlobTriggerEG_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
-		},
-		"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/ExportLogisticsSystem-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/elsstrsldeveuw"
-		},
-		"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/d4b1a1ca-4ab4-4a61-8bc9-81b35f8ce068/resourceGroups/ExportLogisticsSystem-RG-RSL-PREPROD-EUW/providers/Microsoft.Storage/storageAccounts/elsstrslppeuw"
-		},
 		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 			"type": "string",
 			"defaultValue": "@triggerBody().folderPath"
@@ -199,15 +187,6 @@
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
-					},
-					"ELSBlobTriggerEG_properties_typeProperties_scope": {
-						"value": "[parameters('ELSBlobTriggerEG_properties_typeProperties_scope')]"
-					},
-					"ELSBlobTriggerTRAX_properties_typeProperties_scope": {
-						"value": "[parameters('ELSBlobTriggerTRAX_properties_typeProperties_scope')]"
-					},
-					"ELSTRAXBlobTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('ELSTRAXBlobTrigger_properties_typeProperties_scope')]"
 					},
 					"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 						"value": "[parameters('SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory')]"

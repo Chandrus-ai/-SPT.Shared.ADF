@@ -815,81 +815,36 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ELS_Filetransfer_Pipeline')]",
+			"name": "[concat(parameters('factoryName'), '/PullMainframeFeed')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
-				"description": "Pipeline created to transfer Trax data to on prem",
 				"activities": [
 					{
-						"name": "ELS File Transfer",
-						"type": "Copy",
+						"name": "Get Shared Host Key FingerPrint",
+						"type": "ExecutePipeline",
 						"dependsOn": [],
 						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
 							"secureInput": false
 						},
 						"userProperties": [],
 						"typeProperties": {
-							"source": {
-								"type": "DelimitedTextSource",
-								"storeSettings": {
-									"type": "AzureBlobStorageReadSettings",
-									"recursive": true,
-									"wildcardFolderPath": "TraxData",
-									"wildcardFileName": "*.csv",
-									"enablePartitionDiscovery": false
-								},
-								"formatSettings": {
-									"type": "DelimitedTextReadSettings"
-								}
+							"pipeline": {
+								"referenceName": "GetSharedKeyVaultSecret",
+								"type": "PipelineReference"
 							},
-							"sink": {
-								"type": "DelimitedTextSink",
-								"storeSettings": {
-									"type": "FileServerWriteSettings"
-								},
-								"formatSettings": {
-									"type": "DelimitedTextWriteSettings",
-									"quoteAllText": true,
-									"fileExtension": ".csv"
-								}
-							},
-							"enableStaging": false,
-							"translator": {
-								"type": "TabularTranslator",
-								"typeConversion": true,
-								"typeConversionSettings": {
-									"allowDataTruncation": true,
-									"treatBooleanAsNumber": false
-								}
+							"waitOnCompletion": true,
+							"parameters": {
+								"SecretName": "shared-sftp-hostkey-fingerprint"
 							}
-						},
-						"inputs": [
-							{
-								"referenceName": "TraxData",
-								"type": "DatasetReference",
-								"parameters": {}
-							}
-						],
-						"outputs": [
-							{
-								"referenceName": "TransferToMainframe",
-								"type": "DatasetReference",
-								"parameters": {}
-							}
-						]
+						}
 					},
 					{
-						"name": "Move File",
-						"description": "Move File to processed folder",
+						"name": "Copy Feed",
 						"type": "Copy",
 						"dependsOn": [
 							{
-								"activity": "ELS File Transfer",
+								"activity": "Get Shared Host Key FingerPrint",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -897,69 +852,79 @@
 						],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
+							"retry": 3,
+							"retryIntervalInSeconds": 60,
 							"secureOutput": false,
 							"secureInput": false
 						},
 						"userProperties": [],
 						"typeProperties": {
 							"source": {
-								"type": "DelimitedTextSource",
+								"type": "BinarySource",
 								"storeSettings": {
-									"type": "AzureBlobStorageReadSettings",
+									"type": "SftpReadSettings",
 									"recursive": true,
-									"wildcardFolderPath": "TraxData",
-									"wildcardFileName": "*.csv",
-									"enablePartitionDiscovery": false
+									"disableChunking": false
 								},
 								"formatSettings": {
-									"type": "DelimitedTextReadSettings"
+									"type": "BinaryReadSettings",
+									"compressionProperties": {
+										"type": "ZipDeflateReadSettings"
+									}
 								}
 							},
 							"sink": {
-								"type": "DelimitedTextSink",
+								"type": "BinarySink",
 								"storeSettings": {
-									"type": "AzureBlobStorageWriteSettings",
-									"copyBehavior": "MergeFiles"
-								},
-								"formatSettings": {
-									"type": "DelimitedTextWriteSettings",
-									"quoteAllText": true,
-									"fileExtension": ".txt"
+									"type": "AzureBlobStorageWriteSettings"
 								}
 							},
-							"enableStaging": false,
-							"translator": {
-								"type": "TabularTranslator",
-								"typeConversion": true,
-								"typeConversionSettings": {
-									"allowDataTruncation": true,
-									"treatBooleanAsNumber": false
-								}
-							}
+							"enableStaging": false
 						},
 						"inputs": [
 							{
-								"referenceName": "TraxData",
+								"referenceName": "CommonSftpBinary",
 								"type": "DatasetReference",
-								"parameters": {}
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.SourceFileName",
+										"type": "Expression"
+									},
+									"DirectoryPath": {
+										"value": "@concat(pipeline().globalParameters.Shared_SFTP_DirectoryPath, pipeline().parameters.SourceFolderPath)",
+										"type": "Expression"
+									},
+									"HostKey_FingerPrint": {
+										"value": "@activity('Get Shared Host Key FingerPrint').output.pipelineReturnValue.Secret",
+										"type": "Expression"
+									}
+								}
 							}
 						],
 						"outputs": [
 							{
-								"referenceName": "ProcessedTraxData",
+								"referenceName": "SharedBlobBinary",
 								"type": "DatasetReference",
-								"parameters": {}
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.DestinationFileName",
+										"type": "Expression"
+									},
+									"Directory": {
+										"value": "@pipeline().parameters.DestinationFolderPath",
+										"type": "Expression"
+									},
+									"Container": "stock-and-planning"
+								}
 							}
 						]
 					},
 					{
-						"name": "Delete Processed File",
+						"name": "Delete Feed at source",
 						"type": "Delete",
 						"dependsOn": [
 							{
-								"activity": "Move File",
+								"activity": "Copy Feed",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -975,15 +940,29 @@
 						"userProperties": [],
 						"typeProperties": {
 							"dataset": {
-								"referenceName": "TraxData",
+								"referenceName": "CommonSftpBinary",
 								"type": "DatasetReference",
-								"parameters": {}
+								"parameters": {
+									"FileName": {
+										"value": "@pipeline().parameters.SourceFileName",
+										"type": "Expression"
+									},
+									"DirectoryPath": {
+										"value": "@concat(pipeline().globalParameters.Shared_SFTP_DirectoryPath, pipeline().parameters.SourceFolderPath)",
+										"type": "Expression"
+									},
+									"HostKey_FingerPrint": {
+										"value": "@activity('Get Shared Host Key FingerPrint').output.pipelineReturnValue.Secret",
+										"type": "Expression"
+									}
+								}
 							},
 							"enableLogging": false,
 							"storeSettings": {
-								"type": "AzureBlobStorageReadSettings",
+								"type": "SftpReadSettings",
 								"recursive": true,
-								"enablePartitionDiscovery": false
+								"enablePartitionDiscovery": false,
+								"disableChunking": false
 							}
 						}
 					}
@@ -991,13 +970,29 @@
 				"policy": {
 					"elapsedTimeMetric": {}
 				},
-				"annotations": [],
-				"lastPublishTime": "2025-09-30T14:06:02Z"
+				"parameters": {
+					"SourceFileName": {
+						"type": "string"
+					},
+					"DestinationFileName": {
+						"type": "string"
+					},
+					"DestinationFolderPath": {
+						"type": "string"
+					},
+					"SourceFolderPath": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": []
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/datasets/TraxData')]",
-				"[concat(variables('factoryId'), '/datasets/TransferToMainframe')]",
-				"[concat(variables('factoryId'), '/datasets/ProcessedTraxData')]"
+				"[concat(variables('factoryId'), '/pipelines/GetSharedKeyVaultSecret')]",
+				"[concat(variables('factoryId'), '/datasets/CommonSftpBinary')]",
+				"[concat(variables('factoryId'), '/datasets/SharedBlobBinary')]"
 			]
 		}
 	]

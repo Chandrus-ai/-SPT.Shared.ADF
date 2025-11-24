@@ -1,0 +1,29 @@
+trigger:
+- none
+
+pool:
+  vmImage: ubuntu-latest
+
+parameters:
+  - name: triggers
+    displayName: Comma-separated list of triggers to manage (e.g., TriggerA,TriggerB)
+    type: string
+    default: ""
+  - name: triggerAction
+    displayName: Action to perform on triggers (Start or Stop)
+    type: string 
+    default: 'Start' 
+    values: 
+    - 'Start'
+    - 'Stop'
+  
+variables:
+- group: 'StockPlanning-ADF-PROD'
+
+jobs:
+- template: 'Templates/azure-adf-start-stop-triggers-template.yml'
+  parameters:
+    serviceConnection: 'StockPlanning-SPN-RSL-PROD'
+    manageLock: true
+    triggers: ${{ parameters.triggers }}
+    triggerAction: ${{ parameters.triggerAction }}

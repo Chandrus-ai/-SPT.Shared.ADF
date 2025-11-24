@@ -25,7 +25,7 @@ stages:
     jobs:
       - template: 'Templates/azure-adf-start-stop-triggers-template.yml'
         parameters:
-          serviceConnection: 'SharedInf-SPN-RSL-PREPROD'
+          serviceConnection: 'SharedInf-SPN-RSL-PROD'
           manageLock: false
           triggers: ${{ parameters.triggers }}
           triggerAction: ${{ parameters.triggerAction }}

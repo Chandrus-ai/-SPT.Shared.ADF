@@ -26,7 +26,6 @@ stages:
       - template: 'Templates/azure-adf-start-stop-triggers-template.yml'
         parameters:
           serviceConnection: 'SharedInf-SPN-RSL-PREPROD'
-          environment: 'EnvironmentsPlatform-PreProd'
           manageLock: false
           triggers: ${{ parameters.triggers }}
           triggerAction: ${{ parameters.triggerAction }}
@@ -40,7 +39,6 @@ stages:
       - template: 'Templates/azure-adf-start-stop-triggers-template.yml'
         parameters:
           serviceConnection: 'SharedInf-SPN-RSL-PROD'
-          environment: 'EnvironmentsPlatform-Prod'
           manageLock: true
           triggers: ${{ parameters.triggers }}
           triggerAction: ${{ parameters.triggerAction }}

@@ -18,12 +18,12 @@ parameters:
     - 'Stop'
   
 variables:
-- group: 'StockPlanning-ADF-PROD'
+- group: 'Shared-ADF-PROD'
 
 jobs:
 - template: 'Templates/azure-adf-start-stop-triggers-template.yml'
   parameters:
-    serviceConnection: 'StockPlanning-SPN-RSL-PROD'
+    serviceConnection: 'SharedInf-SPN-RSL-PROD'
     manageLock: true
     triggers: ${{ parameters.triggers }}
     triggerAction: ${{ parameters.triggerAction }}

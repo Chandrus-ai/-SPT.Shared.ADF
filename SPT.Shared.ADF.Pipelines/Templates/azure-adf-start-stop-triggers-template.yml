@@ -15,7 +15,7 @@ jobs:
 
   variables:
   - name: CICDFolder
-    value: 'StockPlanning-ADF-CI-CD'
+    value: 'SPT.Shared.ADF.Pipelines'
   - name: LockName
     value: 'rg-delete-lock'
 
@@ -29,7 +29,7 @@ jobs:
         ScriptPath: '$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
         ScriptArguments: >        
             -Operation Delete     
-            -ResourceGroupNamesForDelete $(StockPlanning_ResourceGroup), $(Shared_ResourceGroup)
+            -ResourceGroupNamesForDelete $(Shared_ResourceGroup)
             -LockNameToDelete 'rg-delete-lock' 
             -WaitSeconds 20 
         azurePowerShellVersion: 'LatestVersion'
@@ -42,8 +42,8 @@ jobs:
       ScriptType: 'FilePath'
       ScriptPath: '$(CICDFolder)/Scripts/Manage-AdfTriggers.ps1'
       ScriptArguments: >
-          -ResourceGroupName $(StockPlanning_ResourceGroup)       
-          -DataFactoryName $(StockPlanning_DataFactory)       
+          -ResourceGroupName $(Shared_ResourceGroup)       
+          -DataFactoryName $(Shared_DataFactory)       
           -TriggerNames ${{ parameters.triggers }}       
           -Action ${{ parameters.triggerAction }}
       azurePowerShellVersion: 'LatestVersion'
@@ -58,10 +58,10 @@ jobs:
         ScriptPath: '$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
         ScriptArguments: >        
             -Operation Create
-            -ResourceGroupNamesForCreate $(StockPlanning_ResourceGroup), $(Shared_ResourceGroup)
+            -ResourceGroupNamesForCreate $(Shared_ResourceGroup)
             -LockNameToCreate 'rg-delete-lock'
             -LockLevel 'CanNotDelete'
-            -LockNotes 'Created by SPT.StockPlanning.ADF deployment pipeline'
+            -LockNotes 'Created by SPT.Shared.ADF.Triggers deployment pipeline'
         azurePowerShellVersion: 'LatestVersion'
         pwsh: true
 

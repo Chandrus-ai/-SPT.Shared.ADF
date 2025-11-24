@@ -1,0 +1,68 @@
+parameters:
+- name: serviceConnection
+  type: string
+- name: manageLock
+  type: boolean
+  default: false
+- name: triggers
+  type: string
+- name: triggerAction
+  type: string 
+  
+jobs:
+- job: ManageTriggers
+  displayName: 'Mange Triggers'
+
+  variables:
+  - name: CICDFolder
+    value: 'StockPlanning-ADF-CI-CD'
+  - name: LockName
+    value: 'rg-delete-lock'
+
+  steps:
+  - ${{ if eq(parameters.manageLock, true) }}:
+    - task: AzurePowerShell@5
+      displayName: 'Delete resource group locks'
+      inputs:
+        azureSubscription: ${{ parameters.serviceConnection }}
+        ScriptType: 'FilePath'
+        ScriptPath: '$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
+        ScriptArguments: >        
+            -Operation Delete     
+            -ResourceGroupNamesForDelete $(StockPlanning_ResourceGroup), $(Shared_ResourceGroup)
+            -LockNameToDelete 'rg-delete-lock' 
+            -WaitSeconds 20 
+        azurePowerShellVersion: 'LatestVersion'
+        pwsh: true   
+  
+  - task: AzurePowerShell@5
+    displayName: 'Manage Triggers'
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      ScriptType: 'FilePath'
+      ScriptPath: '$(CICDFolder)/Scripts/Manage-AdfTriggers.ps1'
+      ScriptArguments: >
+          -ResourceGroupName $(StockPlanning_ResourceGroup)       
+          -DataFactoryName $(StockPlanning_DataFactory)       
+          -TriggerNames ${{ parameters.triggers }}       
+          -Action ${{ parameters.triggerAction }}
+      azurePowerShellVersion: 'LatestVersion'
+      pwsh: true
+
+  - ${{ if eq(parameters.manageLock, true) }}:
+    - task: AzurePowerShell@5
+      displayName: 'Enable resource group locks'
+      inputs:
+        azureSubscription: ${{ parameters.serviceConnection }}
+        ScriptType: 'FilePath'
+        ScriptPath: '$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
+        ScriptArguments: >        
+            -Operation Create
+            -ResourceGroupNamesForCreate $(StockPlanning_ResourceGroup), $(Shared_ResourceGroup)
+            -LockNameToCreate 'rg-delete-lock'
+            -LockLevel 'CanNotDelete'
+            -LockNotes 'Created by SPT.StockPlanning.ADF deployment pipeline'
+        azurePowerShellVersion: 'LatestVersion'
+        pwsh: true
+
+

@@ -11,7 +11,7 @@ parameters:
   
 jobs:
 - job: ManageTriggers
-  displayName: 'Mange Triggers'
+  displayName: '${{ parameters.triggerAction }} Triggers'
 
   variables:
   - name: CICDFolder

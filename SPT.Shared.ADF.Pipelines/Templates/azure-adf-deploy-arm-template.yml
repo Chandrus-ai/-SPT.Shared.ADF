@@ -79,7 +79,7 @@ jobs:
                   csmParametersFile: '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateParametersForFactory.json'
                   overrideParameters: >
                       -factoryName $(Shared_DataFactory)
-                      -SharedAzureKeyVault_properties_typeProperties_baseUrl $(Shared_KeyVault)
+                      -SharedKeyVault_properties_typeProperties_baseUrl $(Shared_KeyVault)
                       -SharedBlobStorage_properties_typeProperties_serviceEndpoint $(Shared_BlobStorage_Url)
                       -SharedSftp_properties_typeProperties_host $(Shared_Sftp_Host)
                       -SharedSftp_properties_typeProperties_userName $(Shared_Sftp_UserName)

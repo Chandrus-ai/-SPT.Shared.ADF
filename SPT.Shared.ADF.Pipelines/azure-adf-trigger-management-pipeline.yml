@@ -16,14 +16,31 @@ parameters:
     values: 
     - 'Start'
     - 'Stop'
-  
-variables:
-- group: 'Shared-ADF-PROD'
 
-jobs:
-- template: 'Templates/azure-adf-start-stop-triggers-template.yml'
-  parameters:
-    serviceConnection: 'SharedInf-SPN-RSL-PROD'
-    manageLock: true
-    triggers: ${{ parameters.triggers }}
-    triggerAction: ${{ parameters.triggerAction }}
+stages:              
+  - stage: ManageTriggersInPreProd
+    displayName: 'Manage Triggers In PreProd'
+    variables:
+      - group: 'Shared-ADF-PREPROD'
+    jobs:
+      - template: 'Templates/azure-adf-start-stop-triggers-template.yml'
+        parameters:
+          serviceConnection: 'SharedInf-SPN-RSL-PREPROD'
+          environment: 'EnvironmentsPlatform-PreProd'
+          manageLock: false
+          triggers: ${{ parameters.triggers }}
+          triggerAction: ${{ parameters.triggerAction }}
+
+  - stage: ManageTriggersInProd
+    displayName: 'Manage triggers In Prod'
+    dependsOn: ManageTriggersInPreProd    
+    variables:
+      - group: 'Shared-ADF-PROD'
+    jobs:
+      - template: 'Templates/azure-adf-start-stop-triggers-template.yml'
+        parameters:
+          serviceConnection: 'SharedInf-SPN-RSL-PROD'
+          environment: 'EnvironmentsPlatform-Prod'
+          manageLock: true
+          triggers: ${{ parameters.triggers }}
+          triggerAction: ${{ parameters.triggerAction }}

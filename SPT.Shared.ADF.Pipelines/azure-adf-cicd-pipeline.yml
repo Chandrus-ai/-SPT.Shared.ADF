@@ -12,6 +12,7 @@ pool:
 stages:
   - stage: Publish
     displayName: 'Publish Artifacts'
+    isSkippable: false
     jobs:
       - job: Publish
         displayName: 'Publish ARM Templates'
@@ -26,7 +27,6 @@ stages:
   - stage: DeployPreProd
     displayName: 'Deploy To PreProd'
     dependsOn: Publish
-    condition: succeeded('Publish')    
     variables:
       - group: 'Shared-ADF-PREPROD'
     jobs:
@@ -38,8 +38,7 @@ stages:
 
   - stage: DeployToProd
     displayName: 'Deploy To Prod'
-    dependsOn: DeployPreProd
-    condition: succeeded('DeployPreProd')    
+    dependsOn: DeployPreProd   
     variables:
       - group: 'Shared-ADF-PROD'
     jobs:

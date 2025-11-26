@@ -12,6 +12,7 @@ pool:
 stages:
   - stage: Publish
     displayName: 'Publish Artifacts'
+    dependsOn: []
     isSkippable: false
     jobs:
       - job: Publish
@@ -38,7 +39,9 @@ stages:
 
   - stage: DeployToProd
     displayName: 'Deploy To Prod'
-    dependsOn: DeployPreProd   
+    dependsOn: 
+    - Publish
+    - DeployPreProd   
     variables:
       - group: 'Shared-ADF-PROD'
     jobs:

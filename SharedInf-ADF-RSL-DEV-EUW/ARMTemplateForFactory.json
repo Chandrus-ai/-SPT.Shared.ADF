@@ -1177,47 +1177,6 @@
 				}
 			},
 			"dependsOn": []
-		},
-		{
-    		"name": "a1709f16-51cd-d16e-9542-734180e1b267",
-    		"type": "Microsoft.EventGrid/eventSubscriptions",
-    		"apiVersion": "2020-06-01",
-    		"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
-    		"properties": {
-        		"destination": {
-            		"endpointType": "AzureDataFactory",
-            		"properties": {                
-                		"factoryId": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]",               
-                		"receiverTriggerName": "SyncExternal_StorageTrigger"
-            		}
-        		},
-        		"eventDeliverySchema": "EventGridSchema",
-        		"filter": {
-            		"includedEventTypes": [
-                		"Microsoft.Storage.BlobCreated"
-            		],
-            		"advancedFilters": [
-                		{
-                    		"key": "data.api",
-                    		"operator": "StringIn",
-                    		"values": [
-                        		"PutBlob",
-                        		"CopyBlob",
-                        		"FlushWithClose",
-                        		"SftpCommit", 
-                        		"SftpCreate", 
-                        		"PutBlockList",
-                        		"DeleteBlob",
-                        		"CreateFile",
-                        		"DeleteFile"
-                    		]
-                		}
-            		]
-        		}
-    		},
-    		"dependsOn": [
-        		"[concat(variables('factoryId'), '/triggers/SyncExternal_StorageTrigger')]"
-    		]
 		}
 	]
 }

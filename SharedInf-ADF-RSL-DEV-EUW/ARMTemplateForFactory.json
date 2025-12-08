@@ -1077,7 +1077,27 @@
 					"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
-					]
+					],
+					"advancedFilter": {
+                		"scope": "All",
+                		"filters": [
+                    		{
+                        		"key": "data.api",
+                        		"operator": "StringIn",
+                        		"values": [
+                            		"PutBlob",  
+									"PutBlockList",      
+                            		"CopyBlob",       
+                            		"FlushWithClose", 
+									"DeleteBlob",
+									"CreateFile",
+									"DeleteFile",
+                            		"SftpCommit",     
+                            		"SftpCreate"      
+                        		]
+                    		}
+                		]
+            		}
 				}
 			},
 			"dependsOn": [

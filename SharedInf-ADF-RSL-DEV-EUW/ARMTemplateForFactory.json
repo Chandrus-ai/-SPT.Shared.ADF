@@ -1143,27 +1143,7 @@
 					"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
-					],
-					"advancedFilter": {
-                		"scope": "All",
-                		"filters": [
-                    		{
-                        		"key": "data.api",
-                        		"operator": "StringIn",
-                        		"values": [
-                            		"PutBlob",  
-									"PutBlockList",      
-                            		"CopyBlob",       
-                            		"FlushWithClose", 
-									"DeleteBlob",
-									"CreateFile",
-									"DeleteFile",
-                            		"SftpCommit",     
-                            		"SftpCreate"      
-                        		]
-                    		}
-                		]
-            		}
+					]
 				}
 			},
 			"dependsOn": [
@@ -1197,6 +1177,46 @@
 				}
 			},
 			"dependsOn": []
+		},
+		{
+    		"name": "egs-SyncExternal-SFTP-Trigger",
+    		"type": "Microsoft.EventGrid/eventSubscriptions",
+    		"apiVersion": "2020-06-01",
+    		"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
+    		"properties": {
+        		"destination": {
+            		"endpointType": "Webhook",
+            		"properties": {
+                		"endpointUrl": "[reference(concat(parameters('factoryName'), '/SyncExternal_StorageTrigger'), '2018-06-01', 'full').properties.typeProperties.scope]"
+            		}
+        		},
+        		"eventDeliverySchema": "EventGridSchema",
+        		"filter": {
+            		"includedEventTypes": [
+                		"Microsoft.Storage.BlobCreated"
+            		],
+            		"advancedFilters": [
+                		{
+                    		"key": "data.api",
+                    		"operator": "StringIn",
+                    		"values": [
+                        		"PutBlob",
+                        		"CopyBlob",
+                        		"FlushWithClose",
+                        		"SftpCommit", 
+                        		"SftpCreate", 
+                        		"PutBlockList",
+                        		"DeleteBlob",
+                        		"CreateFile",
+                        		"DeleteFile"
+                    		]
+                		}
+            		]
+        		}
+    		},
+    		"dependsOn": [
+        		"[concat(variables('factoryId'), '/triggers/SyncExternal_StorageTrigger')]"
+    		]
 		}
 	]
 }

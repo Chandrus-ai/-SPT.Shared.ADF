@@ -1179,7 +1179,7 @@
 			"dependsOn": []
 		},
 		{
-    		"name": "egs-SyncExternal-SFTP-Trigger",
+    		"name": "a1709f16-51cd-d16e-9542-734180e1b267",
     		"type": "Microsoft.EventGrid/eventSubscriptions",
     		"apiVersion": "2020-06-01",
     		"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",

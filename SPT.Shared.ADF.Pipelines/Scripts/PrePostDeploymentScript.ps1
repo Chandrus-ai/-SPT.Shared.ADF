@@ -207,7 +207,6 @@ if ($predeployment -eq $true) {
             try {
                 # Delete the subscription resource completely
                 Remove-AzEventGridSubscription `
-                    -ResourceGroupName $StorageAccountRG `
                     -Scope $Scope `
                     -Name $SubscriptionName -Force -ErrorAction Stop
                 

@@ -19,6 +19,10 @@
 			"type": "string",
 			"defaultValue": "https://spstrsldeveuw.blob.core.windows.net/"
 		},
+		"SharedKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
+		},
 		"SharedSftp_properties_typeProperties_host": {
 			"type": "string",
 			"defaultValue": "ibm-idtcp1"
@@ -42,22 +46,6 @@
 		"SyncDlist_StorageTrigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
-		},
-		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
-			"type": "string",
-			"defaultValue": "@triggerBody().folderPath"
-		},
-		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName": {
-			"type": "string",
-			"defaultValue": "@triggerBody().fileName"
-		},
-		"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
-		},
-		"SharedKeyVault_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://shinfKV-RSL-DEV-EUW.vault.azure.net/"
 		},
 		"default_properties_Shared_KeyVault_Url_value": {
 			"type": "string",
@@ -977,6 +965,19 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/SharedKeyVault')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('SharedKeyVault_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/SharedSftp')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -1052,59 +1053,6 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SyncExternal_StorageTrigger')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "SyncExternalToDlist",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"Directory": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory')]",
-							"FileName": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathEndsWith": " ",
-					"ignoreEmptyBlobs": false,
-					"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					],
-					"advancedFilter": {
-                		"scope": "All",
-                		"filters": [
-                    		{
-                        		"key": "data.api",
-                        		"operator": "StringIn",
-                        		"values": [
-                            		"PutBlob",  
-									"PutBlockList",      
-                            		"CopyBlob",       
-                            		"FlushWithClose", 
-									"DeleteBlob",
-									"CreateFile",
-									"DeleteFile",
-                            		"SftpCommit",     
-                            		"SftpCreate"      
-                        		]
-                    		}
-                		]
-            		}
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/SyncExternalToDlist')]"
-			]
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/AzureIRBlobStorage')]",
 			"type": "Microsoft.DataFactory/factories/integrationRuntimes",
 			"apiVersion": "2018-06-01",
@@ -1154,19 +1102,6 @@
 				"type": "SelfHosted",
 				"description": "Self hosted integration runtime for Current Environment",
 				"typeProperties": {}
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SharedKeyVault')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureKeyVault",
-				"typeProperties": {
-					"baseUrl": "[parameters('SharedKeyVault_properties_typeProperties_baseUrl')]"
-				}
 			},
 			"dependsOn": []
 		},

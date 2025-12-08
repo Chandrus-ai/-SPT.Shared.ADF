@@ -35,6 +35,15 @@
 		"SyncDlist_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/dlistrsldeveuw"
 		},
+		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory": {
+			"value": "@triggerBody().folderPath"
+		},
+		"SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName": {
+			"value": "@triggerBody().fileName"
+		},
+		"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
+		},
 		"default_properties_Shared_KeyVault_Url_value": {
 			"value": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
 		},

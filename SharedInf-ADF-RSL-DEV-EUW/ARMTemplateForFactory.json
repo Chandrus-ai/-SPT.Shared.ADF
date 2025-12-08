@@ -1185,9 +1185,10 @@
     		"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
     		"properties": {
         		"destination": {
-            		"endpointType": "Webhook",
-            		"properties": {
-                		"endpointUrl": "[reference(concat(parameters('factoryName'), '/SyncExternal_StorageTrigger'), '2018-06-01', 'full').properties.typeProperties.scope]"
+            		"endpointType": "AzureDataFactory",
+            		"properties": {                
+                		"factoryId": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]",               
+                		"receiverTriggerName": "SyncExternal_StorageTrigger"
             		}
         		},
         		"eventDeliverySchema": "EventGridSchema",

@@ -163,61 +163,20 @@ $triggersToStart = $triggersInTemplate | Where-Object { $_.properties.runtimeSta
     }
 }
 
-#if ($predeployment -eq $true) {
-#    #Stop all triggers
-#    Write-Host "Stopping deployed triggers`n"
-#    $triggersToStop | ForEach-Object {
-#        if ($_.TriggerType -eq "BlobEventsTrigger" -or $_.TriggerType -eq "CustomEventsTrigger") {
-#            Write-Host "Unsubscribing" $_.Name "from events"
-#            $status = Remove-AzDataFactoryV2TriggerSubscription -ResourceGroupName $ResourceGroupName -DataFactoryName $DataFactoryName -Name $_.Name
-#            while ($status.Status -ne "Disabled"){
-#                Start-Sleep -s 15
-#                $status = Get-AzDataFactoryV2TriggerSubscriptionStatus -ResourceGroupName $ResourceGroupName -DataFactoryName $DataFactoryName -Name $_.Name
-#            }
-#        }
-#        Write-Host "Stopping trigger" $_.Name
-#        Stop-AzDataFactoryV2Trigger -ResourceGroupName $ResourceGroupName -DataFactoryName $DataFactoryName -Name $_.Name -Force
-#    }
-#}
 if ($predeployment -eq $true) {
-    # ... (rest of the script)
+    #Stop all triggers
+    Write-Host "Stopping deployed triggers`n"
     $triggersToStop | ForEach-Object {
-        
-        # 1. STOP THE TRIGGER FIRST
+        if ($_.TriggerType -eq "BlobEventsTrigger" -or $_.TriggerType -eq "CustomEventsTrigger") {
+            Write-Host "Unsubscribing" $_.Name "from events"
+            $status = Remove-AzDataFactoryV2TriggerSubscription -ResourceGroupName $ResourceGroupName -DataFactoryName $DataFactoryName -Name $_.Name
+            while ($status.Status -ne "Disabled"){
+                Start-Sleep -s 15
+                $status = Get-AzDataFactoryV2TriggerSubscriptionStatus -ResourceGroupName $ResourceGroupName -DataFactoryName $DataFactoryName -Name $_.Name
+            }
+        }
         Write-Host "Stopping trigger" $_.Name
         Stop-AzDataFactoryV2Trigger -ResourceGroupName $ResourceGroupName -DataFactoryName $DataFactoryName -Name $_.Name -Force
-
-        if ($_.TriggerType -eq "BlobEventsTrigger" -or $_.TriggerType -eq "CustomEventsTrigger") {
-            
-            # --- CRITICAL NEW STEP: DELETE THE EXTERNAL SUBSCRIPTION ---
-            $triggerName = $_.Name
-            $SubscriptionName = "a1709f16-51cd-d16e-9542-734180e1b267" # ADF Event Grid subscriptions use this naming convention.
-            
-            # NOTE: You MUST obtain the Storage Account Resource Group and Name (e.g., from pipeline variables/parameters)
-            # You need the scope of the storage account where the trigger is pointing.
-            # Assuming you have the Resource Group Name and the Storage Account Name:
-            $StorageAccountRG = "DataLanding-RG-RSL-PREPROD-UKS" 
-            $StorageAccountName = "extstrslppuks"
-            
-            # Construct the Scope/Source Resource ID
-            $Scope = "/subscriptions/$((Get-AzContext).Subscription.Id)/resourceGroups/$StorageAccountRG/providers/Microsoft.Storage/storageAccounts/$StorageAccountName"
-
-            Write-Host "Forcing deletion of Event Grid Subscription: $SubscriptionName on scope: $Scope"
-
-            try {
-                # Delete the subscription resource completely
-                Remove-AzEventGridSubscription `
-                    -Scope $Scope `
-                    -Name $SubscriptionName -ErrorAction Stop
-                
-                Write-Host "Successfully deleted subscription $SubscriptionName."
-
-            } catch {
-                # This is okay if the subscription wasn't found or already gone
-                Write-Warning "Could not delete Event Grid Subscription '$SubscriptionName'. Details: $($_.Exception.Message)"
-            }
-            # -------------------------------------------------------------
-        }
     }
 }
 else {

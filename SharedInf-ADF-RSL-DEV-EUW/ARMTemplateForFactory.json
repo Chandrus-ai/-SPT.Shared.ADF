@@ -1037,7 +1037,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Started",
+				"runtimeState": "Stopped",
 				"pipelines": [
 					{
 						"pipelineReference": {
@@ -1062,6 +1062,39 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/SyncEUWToDlist')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SyncExternal_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "SyncExternalToDlist",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory')]",
+							"FileName": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathEndsWith": " ",
+					"ignoreEmptyBlobs": false,
+					"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/SyncExternalToDlist')]"
 			]
 		},
 		{
@@ -1116,39 +1149,6 @@
 				"typeProperties": {}
 			},
 			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/SyncExternal_StorageTrigger')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "SyncExternalToDlist",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"Directory": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_Directory')]",
-							"FileName": "[parameters('SyncExternal_StorageTrigger_properties_SyncExternalToDlist_parameters_FileName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathEndsWith": " ",
-					"ignoreEmptyBlobs": false,
-					"scope": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/SyncExternalToDlist')]"
-			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/default')]",

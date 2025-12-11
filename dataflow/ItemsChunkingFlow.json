@@ -1,0 +1,52 @@
+{
+	"name": "ItemsChunkingFlow",
+	"properties": {
+		"folder": {
+			"name": "Common"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "CommonBADIJson",
+						"type": "DatasetReference"
+					},
+					"name": "SourceLandingFeed"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "CommonBADIJson",
+						"type": "DatasetReference"
+					},
+					"name": "SinkChunkedFeeds"
+				}
+			],
+			"transformations": [
+				{
+					"name": "ChunkItems"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     ChunkSize as integer,",
+				"     DestinationFolderPath as string",
+				"}",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     purgeFiles: true,",
+				"     documentForm: 'arrayOfDocuments') ~> SourceLandingFeed",
+				"SourceLandingFeed window(asc(true(), true),",
+				"     fileName = concat($DestinationFolderPath, \"/blob-\", toString(ceil(rowNumber() / $ChunkSize)), \".json\")) ~> ChunkItems",
+				"ChunkItems sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     rowUrlColumn:'fileName',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SinkChunkedFeeds"
+			]
+		}
+	}
+}

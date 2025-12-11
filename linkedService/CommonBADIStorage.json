@@ -1,0 +1,11 @@
+{
+	"name": "CommonBADIStorage",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"serviceEndpoint": "https://badistrsldeveuw.blob.core.windows.net/",
+			"accountKind": "StorageV2"
+		}
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"name": "CommonBADIJson",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "CommonBADIStorage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Directory": {
+				"type": "string"
+			},
+			"FileName": {
+				"type": "string"
+			},
+			"Container": {
+				"type": "string"
+			},
+			"Encoding": {
+				"type": "string",
+				"defaultValue": "UTF-8"
+			}
+		},
+		"folder": {
+			"name": "Common"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().FileName",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().Directory",
+					"type": "Expression"
+				},
+				"container": {
+					"value": "@dataset().Container",
+					"type": "Expression"
+				}
+			},
+			"encodingName": {
+				"value": "@dataset().Encoding",
+				"type": "Expression"
+			}
+		},
+		"schema": {}
+	}
+}

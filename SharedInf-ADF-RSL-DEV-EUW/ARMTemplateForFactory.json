@@ -11,6 +11,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'passPhrase' of 'SharedSftp'"
 		},
+		"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
+			"type": "string",
+			"defaultValue": "https://badistrsldeveuw.blob.core.windows.net/"
+		},
 		"CommonDataLakeStorage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
@@ -34,6 +38,18 @@
 		"SharedSftp_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "svrc015"
+		},
+		"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_FileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_Directory": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"FeedArrivalBlobTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/BatchAPIDataIntegration-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/badistrsldeveuw"
 		},
 		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 			"type": "string",
@@ -84,6 +100,427 @@
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/ChunkFeed')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Feed chunking flow",
+						"type": "ExecuteDataFlow",
+						"dependsOn": [
+							{
+								"activity": "Copy feed as UTF without BOM",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataflow": {
+								"referenceName": "ItemsChunkingFlow",
+								"type": "DataFlowReference",
+								"parameters": {
+									"ChunkSize": {
+										"value": "10",
+										"type": "Expression"
+									},
+									"DestinationFolderPath": {
+										"value": "'@{concat(variables('SourceFolderPath'), '/temp')}'",
+										"type": "Expression"
+									}
+								},
+								"datasetParameters": {
+									"SourceLandingFeed": {
+										"Directory": {
+											"value": "@concat(variables('SourceFolderPath'), '/temp')",
+											"type": "Expression"
+										},
+										"FileName": {
+											"value": "@pipeline().parameters.FileName",
+											"type": "Expression"
+										},
+										"Container": {
+											"value": "@variables('SourceContainer')",
+											"type": "Expression"
+										},
+										"Encoding": "UTF-8"
+									},
+									"SinkChunkedFeeds": {
+										"Directory": {
+											"value": "@concat(variables('SourceFolderPath'), '/temp')",
+											"type": "Expression"
+										},
+										"FileName": " ",
+										"Container": {
+											"value": "@variables('SourceContainer')",
+											"type": "Expression"
+										},
+										"Encoding": "UTF-8"
+									}
+								}
+							},
+							"staging": {},
+							"compute": {
+								"coreCount": 8,
+								"computeType": "General"
+							},
+							"traceLevel": "Fine"
+						}
+					},
+					{
+						"name": "Set Source Container",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "SourceContainer",
+							"value": {
+								"value": "@split(pipeline().parameters.Directory, '/')[0]",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "Set Source FolderPath",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "SourceFolderPath",
+							"value": {
+								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "Copy chunked blobs to trigger container",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Feed chunking flow",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [
+							{
+								"name": "Source",
+								"value": "@{variables('SourceContainer')}/@{concat(variables('SourceFolderPath'), '/tempchunks')}/@{' '}"
+							},
+							{
+								"name": "Destination",
+								"value": "@{replace(variables('SourceContainer'), 'datastatic', 'datatrigger')}/@{replace(variables('SourceFolderPath'), 'landingfeed', 'request')}/@{' '}"
+							}
+						],
+						"typeProperties": {
+							"source": {
+								"type": "JsonSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"wildcardFileName": "*.json",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "JsonReadSettings"
+								}
+							},
+							"sink": {
+								"type": "JsonSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings",
+									"metadata": [
+										{
+											"name": "CorrelationId",
+											"value": {
+												"value": "@variables('CorrelationId')",
+												"type": "Expression"
+											}
+										}
+									]
+								},
+								"formatSettings": {
+									"type": "JsonWriteSettings",
+									"filePattern": "arrayOfObjects"
+								}
+							},
+							"enableStaging": false
+						},
+						"inputs": [
+							{
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference",
+								"parameters": {
+									"Directory": {
+										"value": "@concat(variables('SourceFolderPath'), '/temp')",
+										"type": "Expression"
+									},
+									"FileName": " ",
+									"Container": "@variables('SourceContainer')",
+									"Encoding": "UTF-8"
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference",
+								"parameters": {
+									"Directory": "@replace(variables('SourceFolderPath'), 'landingfeed', 'request')",
+									"FileName": " ",
+									"Container": "@replace(variables('SourceContainer'), 'datastatic', 'datatrigger')",
+									"Encoding": "UTF-8"
+								}
+							}
+						]
+					},
+					{
+						"name": "Set Correlationid",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "CorrelationId",
+							"value": {
+								"value": "@last(array(split(pipeline().parameters.Directory, '/')))",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "Delete temp files",
+						"type": "Delete",
+						"dependsOn": [
+							{
+								"activity": "Copy chunked blobs to trigger container",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference",
+								"parameters": {
+									"Directory": {
+										"value": "@concat(variables('SourceFolderPath'), '/temp')",
+										"type": "Expression"
+									},
+									"FileName": " ",
+									"Container": {
+										"value": "@variables('SourceContainer')",
+										"type": "Expression"
+									},
+									"Encoding": "UTF-8"
+								}
+							},
+							"enableLogging": false,
+							"storeSettings": {
+								"type": "AzureBlobStorageReadSettings",
+								"recursive": true,
+								"wildcardFileName": "*.*",
+								"enablePartitionDiscovery": false
+							}
+						}
+					},
+					{
+						"name": "Copy feed as UTF without BOM",
+						"type": "Copy",
+						"dependsOn": [
+							{
+								"activity": "Set Source Container",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "Set Source FolderPath",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "Set Correlationid",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "JsonSource",
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "JsonReadSettings"
+								}
+							},
+							"sink": {
+								"type": "JsonSink",
+								"storeSettings": {
+									"type": "AzureBlobStorageWriteSettings"
+								},
+								"formatSettings": {
+									"type": "JsonWriteSettings"
+								}
+							},
+							"enableStaging": false
+						},
+						"inputs": [
+							{
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference",
+								"parameters": {
+									"Directory": "@variables('SourceFolderPath')",
+									"FileName": "@pipeline().parameters.FileName",
+									"Container": "@variables('SourceContainer')",
+									"Encoding": "ISO-8859-1"
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference",
+								"parameters": {
+									"Directory": "@concat(variables('SourceFolderPath'), '/temp')",
+									"FileName": "@pipeline().parameters.FileName",
+									"Container": "@variables('SourceContainer')",
+									"Encoding": "UTF-8 without BOM"
+								}
+							}
+						]
+					},
+					{
+						"name": "Delete temp folder",
+						"type": "Delete",
+						"dependsOn": [
+							{
+								"activity": "Delete temp files",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference",
+								"parameters": {
+									"Directory": {
+										"value": "@concat(variables('SourceFolderPath'))",
+										"type": "Expression"
+									},
+									"FileName": "temp",
+									"Container": {
+										"value": "@variables('SourceContainer')",
+										"type": "Expression"
+									},
+									"Encoding": "UTF-8"
+								}
+							},
+							"enableLogging": false,
+							"storeSettings": {
+								"type": "AzureBlobStorageReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"FileName": {
+						"type": "string",
+						"defaultValue": "Merchant_RTO_20251204124546.JSON"
+					},
+					"Directory": {
+						"type": "string",
+						"defaultValue": "stockplanning-datastatic/returntoorigin/landingfeed/ef1eb461-8c86-46c3-b41c-9bcfd334490e"
+					}
+				},
+				"variables": {
+					"SourceContainer": {
+						"type": "String"
+					},
+					"SourceFolderPath": {
+						"type": "String"
+					},
+					"CorrelationId": {
+						"type": "String"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/dataflows/ItemsChunkingFlow')]",
+				"[concat(variables('factoryId'), '/datasets/CommonBADIJson')]"
+			]
+		},
 		{
 			"name": "[concat(parameters('factoryName'), '/GetSharedKeyVaultSecret')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
@@ -777,6 +1214,62 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/CommonBADIJson')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "CommonBADIStorage",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"Directory": {
+						"type": "string"
+					},
+					"FileName": {
+						"type": "string"
+					},
+					"Container": {
+						"type": "string"
+					},
+					"Encoding": {
+						"type": "string",
+						"defaultValue": "UTF-8"
+					}
+				},
+				"folder": {
+					"name": "Common"
+				},
+				"annotations": [],
+				"type": "Json",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"fileName": {
+							"value": "@dataset().FileName",
+							"type": "Expression"
+						},
+						"folderPath": {
+							"value": "@dataset().Directory",
+							"type": "Expression"
+						},
+						"container": {
+							"value": "@dataset().Container",
+							"type": "Expression"
+						}
+					},
+					"encodingName": {
+						"value": "@dataset().Encoding",
+						"type": "Expression"
+					}
+				},
+				"schema": {}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/CommonBADIStorage')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/CommonSftpBinary')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -933,6 +1426,20 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/CommonBADIStorage')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobStorage",
+				"typeProperties": {
+					"serviceEndpoint": "[parameters('CommonBADIStorage_properties_typeProperties_serviceEndpoint')]",
+					"accountKind": "StorageV2"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/CommonDataLakeStorage')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -1029,6 +1536,40 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/integrationRuntimes/SharedInf-ADFIR-RSL-EUW')]",
 				"[concat(variables('factoryId'), '/linkedServices/SharedKeyVault')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/FeedArrivalBlobTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "ChunkFeed",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"FileName": "[parameters('FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_FileName')]",
+							"Directory": "[parameters('FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_Directory')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/stockplanning-datastatic/blobs/landingfeed",
+					"blobPathEndsWith": ".JSON",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('FeedArrivalBlobTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/ChunkFeed')]"
 			]
 		},
 		{
@@ -1149,6 +1690,63 @@
 				"typeProperties": {}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ItemsChunkingFlow')]",
+			"type": "Microsoft.DataFactory/factories/dataflows",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"folder": {
+					"name": "Common"
+				},
+				"type": "MappingDataFlow",
+				"typeProperties": {
+					"sources": [
+						{
+							"dataset": {
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference"
+							},
+							"name": "SourceLandingFeed"
+						}
+					],
+					"sinks": [
+						{
+							"dataset": {
+								"referenceName": "CommonBADIJson",
+								"type": "DatasetReference"
+							},
+							"name": "SinkChunkedFeeds"
+						}
+					],
+					"transformations": [
+						{
+							"name": "ChunkItems"
+						}
+					],
+					"scriptLines": [
+						"parameters{",
+						"     ChunkSize as integer,",
+						"     DestinationFolderPath as string",
+						"}",
+						"source(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     ignoreNoFilesFound: false,",
+						"     purgeFiles: true,",
+						"     documentForm: 'arrayOfDocuments') ~> SourceLandingFeed",
+						"SourceLandingFeed window(asc(true(), true),",
+						"     fileName = concat($DestinationFolderPath, \"/blob-\", toString(ceil(rowNumber() / $ChunkSize)), \".json\")) ~> ChunkItems",
+						"ChunkItems sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     rowUrlColumn:'fileName',",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true) ~> SinkChunkedFeeds"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/CommonBADIJson')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/default')]",

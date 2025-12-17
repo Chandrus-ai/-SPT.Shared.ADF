@@ -8,6 +8,9 @@
 		"SharedSftp_passPhrase": {
 			"value": ""
 		},
+		"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
+			"value": "https://badistrsldeveuw.blob.core.windows.net/"
+		},
 		"CommonDataLakeStorage_properties_typeProperties_url": {
 			"value": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
 		},
@@ -25,6 +28,15 @@
 		},
 		"SharedSftp_properties_typeProperties_userName": {
 			"value": "svrc015"
+		},
+		"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_FileName": {
+			"value": "@triggerBody().fileName"
+		},
+		"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_Directory": {
+			"value": "@triggerBody().folderPath"
+		},
+		"FeedArrivalBlobTrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/BatchAPIDataIntegration-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/badistrsldeveuw"
 		},
 		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 			"value": "@triggerBody().folderPath"

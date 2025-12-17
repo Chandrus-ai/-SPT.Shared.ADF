@@ -11,6 +11,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'passPhrase' of 'SharedSftp'"
 		},
+		"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
+			"type": "string",
+			"defaultValue": "https://badistrsldeveuw.blob.core.windows.net/"
+		},
 		"CommonDataLakeStorage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "@{concat('https://', linkedService().AccountName, '.dfs.core.windows.net')}"
@@ -34,6 +38,18 @@
 		"SharedSftp_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "svrc015"
+		},
+		"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_FileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_Directory": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"FeedArrivalBlobTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/BatchAPIDataIntegration-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/badistrsldeveuw"
 		},
 		"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 			"type": "string",
@@ -124,6 +140,9 @@
 					"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
 						"value": "[parameters('default_properties_DataLanding_ExternalUKS_StorageAccount_value')]"
 					},
+					"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
+						"value": "[parameters('CommonBADIStorage_properties_typeProperties_serviceEndpoint')]"
+					},
 					"SharedKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('SharedKeyVault_properties_typeProperties_baseUrl')]"
 					},
@@ -141,6 +160,33 @@
 					},
 					"SharedSftp_properties_typeProperties_userName": {
 						"value": "[parameters('SharedSftp_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_FileName": {
+						"value": "[parameters('FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_FileName')]"
+					},
+					"FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_Directory": {
+						"value": "[parameters('FeedArrivalBlobTrigger_properties_ChunkFeed_parameters_Directory')]"
+					},
+					"FeedArrivalBlobTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('FeedArrivalBlobTrigger_properties_typeProperties_scope')]"
 					},
 					"SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory": {
 						"value": "[parameters('SyncDlist_StorageTrigger_properties_SyncEUWToDlist_parameters_Directory')]"
@@ -162,7 +208,9 @@
 					}
 				}
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'SharedInf-ADF-RSL-DEV-EUW_ArmTemplate_0')]"
+			]
 		}
 	]
 }

@@ -79,6 +79,8 @@ jobs:
                   csmParametersFile: '$(ArtifactsDirectory)/$(ArtifactName)/*/ARMTemplateParametersForFactory.json'
                   overrideParameters: >
                       -factoryName $(Shared_DataFactory)
+                      -CommonBADIStorage_properties_typeProperties_serviceEndpoint $(BADI_BlobStorage_Url)
+                      -FeedArrivalBlobTrigger_properties_typeProperties_scope $(BADI_BlobStorage_Scope)
                       -SharedKeyVault_properties_typeProperties_baseUrl $(Shared_KeyVault)
                       -SharedBlobStorage_properties_typeProperties_serviceEndpoint $(Shared_BlobStorage_Url)
                       -SharedSftp_properties_typeProperties_host $(Shared_Sftp_Host)

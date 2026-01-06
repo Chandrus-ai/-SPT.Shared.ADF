@@ -153,7 +153,6 @@
 				],
 				"type": "BlobEventsTrigger",
 				"typeProperties": {
-					"blobPathBeginsWith": "/stockplanning-datastatic/blobs/",
 					"blobPathEndsWith": ".JSON",
 					"ignoreEmptyBlobs": true,
 					"scope": "[parameters('FeedArrivalBlobTrigger_properties_typeProperties_scope')]",

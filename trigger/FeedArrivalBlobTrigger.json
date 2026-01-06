@@ -17,7 +17,6 @@
 		],
 		"type": "BlobEventsTrigger",
 		"typeProperties": {
-			"blobPathBeginsWith": "/stockplanning-datastatic/blobs/",
 			"blobPathEndsWith": ".JSON",
 			"ignoreEmptyBlobs": true,
 			"scope": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/BatchAPIDataIntegration-RG-RSL-DEV-EUW/providers/Microsoft.Storage/storageAccounts/badistrsldeveuw",

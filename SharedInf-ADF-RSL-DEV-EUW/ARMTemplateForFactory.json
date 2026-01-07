@@ -146,7 +146,7 @@
 											"type": "Expression"
 										},
 										"FileName": {
-											"value": "@pipeline().parameters.FileName",
+											"value": "@replace(pipeline().parameters.FileName, 'JSON', 'json')",
 											"type": "Expression"
 										},
 										"Container": {
@@ -167,7 +167,8 @@
 										},
 										"Encoding": "UTF-8"
 									}
-								}
+								},
+								"linkedServiceParameters": {}
 							},
 							"staging": {},
 							"compute": {
@@ -435,7 +436,10 @@
 								"type": "DatasetReference",
 								"parameters": {
 									"Directory": "@concat(variables('SourceFolderPath'), '/temp')",
-									"FileName": "@pipeline().parameters.FileName",
+									"FileName": {
+										"value": "@replace(pipeline().parameters.FileName, 'JSON', 'json')",
+										"type": "Expression"
+									},
 									"Container": "@variables('SourceContainer')",
 									"Encoding": "UTF-8 without BOM"
 								}

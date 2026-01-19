@@ -71,7 +71,7 @@
 		"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
 			"value": "extstrsldevuks"
 		},
-		"default_properties_Feed_ChunkSize_value": {
+		"default_properties_BADI_Feed_ChunkSize_value": {
 			"value": 10
 		}
 	}

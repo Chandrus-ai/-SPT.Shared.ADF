@@ -31,7 +31,7 @@
 			"type": "string",
 			"defaultValue": "extstrsldevuks"
 		},
-		"default_properties_Feed_ChunkSize_value": {
+		"default_properties_BADI_Feed_ChunkSize_value": {
 			"type": "int",
 			"defaultValue": 10
 		},
@@ -93,9 +93,9 @@
 					"type": "string",
 					"value": "[parameters('default_properties_DataLanding_ExternalUKS_StorageAccount_value')]"
 				},
-				"Feed_ChunkSize": {
+				"BADI_Feed_ChunkSize": {
 					"type": "int",
-					"value": "[parameters('default_properties_Feed_ChunkSize_value')]"
+					"value": "[parameters('default_properties_BADI_Feed_ChunkSize_value')]"
 				}
 			},
 			"dependsOn": []
@@ -656,7 +656,7 @@
 								"type": "DataFlowReference",
 								"parameters": {
 									"ChunkSize": {
-										"value": "@pipeline().globalParameters.Feed_ChunkSize",
+										"value": "@pipeline().globalParameters.BADI_Feed_ChunkSize",
 										"type": "Expression"
 									},
 									"DestinationFolderPath": {
@@ -692,8 +692,7 @@
 										},
 										"Encoding": "UTF-8"
 									}
-								},
-								"linkedServiceParameters": {}
+								}
 							},
 							"staging": {},
 							"compute": {

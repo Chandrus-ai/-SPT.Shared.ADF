@@ -95,7 +95,7 @@
 			"type": "string",
 			"defaultValue": "extstrsldevuks"
 		},
-		"default_properties_Feed_ChunkSize_value": {
+		"default_properties_BADI_Feed_ChunkSize_value": {
 			"type": "int",
 			"defaultValue": 10
 		},
@@ -144,8 +144,8 @@
 					"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
 						"value": "[parameters('default_properties_DataLanding_ExternalUKS_StorageAccount_value')]"
 					},
-					"default_properties_Feed_ChunkSize_value": {
-						"value": "[parameters('default_properties_Feed_ChunkSize_value')]"
+					"default_properties_BADI_Feed_ChunkSize_value": {
+						"value": "[parameters('default_properties_BADI_Feed_ChunkSize_value')]"
 					},
 					"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
 						"value": "[parameters('CommonBADIStorage_properties_typeProperties_serviceEndpoint')]"

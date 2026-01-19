@@ -23,8 +23,8 @@
 				"value": "extstrsldevuks"
 			},
 			"Feed_ChunkSize": {
-				"type": "string",
-				"value": "10"
+				"type": "int",
+				"value": 10
 			}
 		}
 	},

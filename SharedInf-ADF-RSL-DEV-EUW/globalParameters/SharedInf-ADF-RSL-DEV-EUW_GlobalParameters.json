@@ -18,5 +18,9 @@
 	"DataLanding_ExternalUKS_StorageAccount": {
 		"type": "string",
 		"value": "extstrsldevuks"
+	},
+	"Feed_ChunkSize": {
+		"type": "int",
+		"value": 10
 	}
 }

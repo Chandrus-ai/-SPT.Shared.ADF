@@ -94,6 +94,10 @@
 		"default_properties_DataLanding_ExternalUKS_StorageAccount_value": {
 			"type": "string",
 			"defaultValue": "extstrsldevuks"
+		},
+		"default_properties_Feed_ChunkSize_value": {
+			"type": "int",
+			"defaultValue": 10
 		}
 	},
 	"variables": {
@@ -131,7 +135,7 @@
 								"type": "DataFlowReference",
 								"parameters": {
 									"ChunkSize": {
-										"value": "10",
+										"value": "@pipeline().globalParameters.Feed_ChunkSize",
 										"type": "Expression"
 									},
 									"DestinationFolderPath": {
@@ -1775,6 +1779,10 @@
 				"DataLanding_ExternalUKS_StorageAccount": {
 					"type": "string",
 					"value": "[parameters('default_properties_DataLanding_ExternalUKS_StorageAccount_value')]"
+				},
+				"Feed_ChunkSize": {
+					"type": "int",
+					"value": "[parameters('default_properties_Feed_ChunkSize_value')]"
 				}
 			},
 			"dependsOn": []

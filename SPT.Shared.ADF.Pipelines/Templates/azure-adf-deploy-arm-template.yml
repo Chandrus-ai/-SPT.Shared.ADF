@@ -92,6 +92,7 @@ jobs:
                       -default_properties_DataLanding_DlistEUW_StorageAccount_value $(DataLanding_DlistEUW_StorageAccount)
                       -default_properties_DataLanding_DlistUKS_StorageAccount_value $(DataLanding_DlistUKS_StorageAccount)
                       -default_properties_DataLanding_ExternalUKS_StorageAccount_value $(DataLanding_ExternalUKS_StorageAccount)
+                      -default_properties_BADI_Feed_ChunkSize_value $(BADI_Feed_ChunkSize)
                   deploymentMode: 'Incremental'
               
               - task: AzurePowerShell@5

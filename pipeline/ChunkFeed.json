@@ -27,7 +27,7 @@
 						"type": "DataFlowReference",
 						"parameters": {
 							"ChunkSize": {
-								"value": "@pipeline().globalParameters.Feed_ChunkSize",
+								"value": "@pipeline().globalParameters.BADI_Feed_ChunkSize",
 								"type": "Expression"
 							},
 							"DestinationFolderPath": {

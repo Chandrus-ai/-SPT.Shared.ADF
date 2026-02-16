@@ -44,7 +44,7 @@ jobs:
                     ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
                     ScriptArguments: >        
                         -Operation Delete     
-                        -ResourceGroupNamesForDelete $(Shared_ResourceGroup)
+                        -ResourceGroupNamesForDelete $(Shared_ResourceGroup), $(BADI_ResourceGroup)
                         -LockNameToDelete $(LockName)
                         -WaitSeconds 20 
                     azurePowerShellVersion: 'LatestVersion'
@@ -119,7 +119,7 @@ jobs:
                     ScriptPath: '$(ArtifactsDirectory)/$(ArtifactName)/$(CICDFolder)/Scripts/Manage-AzResourceGroupLocks.ps1'
                     ScriptArguments: >        
                         -Operation Create
-                        -ResourceGroupNamesForCreate $(Shared_ResourceGroup)
+                        -ResourceGroupNamesForCreate $(Shared_ResourceGroup), $(BADI_ResourceGroup)
                         -LockNameToCreate $(LockName)
                         -LockLevel 'CanNotDelete'
                         -LockNotes 'Created by SPT.Shared.ADF deployment pipeline'

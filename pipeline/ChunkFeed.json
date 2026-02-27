@@ -7,7 +7,7 @@
 				"type": "ExecuteDataFlow",
 				"dependsOn": [
 					{
-						"activity": "Get Metadata1",
+						"activity": "Get Bobl Metadata",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -385,7 +385,7 @@
 				}
 			},
 			{
-				"name": "Get Metadata1",
+				"name": "Get Bobl Metadata",
 				"type": "GetMetadata",
 				"dependsOn": [
 					{

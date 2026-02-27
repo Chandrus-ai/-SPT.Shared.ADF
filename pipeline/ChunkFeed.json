@@ -414,9 +414,7 @@
 							"Encoding": "UTF-8"
 						}
 					},
-					"fieldList": [
-						"userDefinedMetadata"
-					],
+					"fieldList": [],
 					"storeSettings": {
 						"type": "AzureBlobStorageReadSettings",
 						"recursive": true,

@@ -405,19 +405,12 @@
 				"userProperties": [],
 				"typeProperties": {
 					"dataset": {
-						"referenceName": "CommonBADIJson",
-						"type": "DatasetReference",
-						"parameters": {
-							"Directory": "@variables('SourceFolderPath')",
-							"FileName": "@pipeline().parameters.FileName",
-							"Container": "@variables('SourceContainer')",
-							"Encoding": "UTF-8"
-						}
+						"referenceName": "CommonBADIMetadataJson",
+						"type": "DatasetReference"
 					},
 					"fieldList": [],
 					"storeSettings": {
-						"type": "AzureBlobStorageReadSettings",
-						"recursive": true,
+						"type": "AzureBlobFSReadSettings",
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {

@@ -414,9 +414,7 @@
 							"Encoding": "UTF-8"
 						}
 					},
-					"fieldList": [
-						"structure"
-					],
+					"fieldList": [],
 					"storeSettings": {
 						"type": "AzureBlobStorageReadSettings",
 						"enablePartitionDiscovery": false

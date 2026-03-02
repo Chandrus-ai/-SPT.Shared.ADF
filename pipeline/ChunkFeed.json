@@ -7,7 +7,7 @@
 				"type": "ExecuteDataFlow",
 				"dependsOn": [
 					{
-						"activity": "Copy feed as UTF without BOM",
+						"activity": "Get blob metadata",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -156,6 +156,13 @@
 									"name": "CorrelationId",
 									"value": {
 										"value": "@variables('CorrelationId')",
+										"type": "Expression"
+									}
+								},
+								{
+									"name": "CrudType",
+									"value": {
+										"value": "@activity('Get blob metadata').output.ADFWebActivityResponseHeaders['x-ms-meta-CrudType']",
 										"type": "Expression"
 									}
 								}
@@ -381,6 +388,40 @@
 						"type": "AzureBlobStorageReadSettings",
 						"recursive": true,
 						"enablePartitionDiscovery": false
+					}
+				}
+			},
+			{
+				"name": "Get blob metadata",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Copy feed as UTF without BOM",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2019-12-12"
+					},
+					"url": {
+						"value": "@concat('https://', pipeline().globalParameters.BADI_Datastatic_StorageAccount, '.blob.core.windows.net/', variables('SourceContainer'), '/', variables('SourceFolderPath'), '/', pipeline().parameters.FileName, '?comp=metadata')",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com"
 					}
 				}
 			}

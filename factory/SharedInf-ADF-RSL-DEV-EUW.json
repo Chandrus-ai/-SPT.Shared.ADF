@@ -25,6 +25,10 @@
 			"BADI_Feed_ChunkSize": {
 				"type": "int",
 				"value": 10
+			},
+			"BADI_Datastatic_StorageAccount": {
+				"type": "string",
+				"value": "badistrsldeveuw"
 			}
 		}
 	},

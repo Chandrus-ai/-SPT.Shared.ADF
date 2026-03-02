@@ -7,7 +7,7 @@
 				"type": "ExecuteDataFlow",
 				"dependsOn": [
 					{
-						"activity": "Web1",
+						"activity": "Get blob metadata",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -385,7 +385,7 @@
 				}
 			},
 			{
-				"name": "Web1",
+				"name": "Get blob metadata",
 				"type": "WebActivity",
 				"dependsOn": [
 					{

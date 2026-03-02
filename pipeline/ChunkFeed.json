@@ -158,6 +158,13 @@
 										"value": "@variables('CorrelationId')",
 										"type": "Expression"
 									}
+								},
+								{
+									"name": "CrudType",
+									"value": {
+										"value": "@activity('Get blob metadata').output.ADFWebActivityResponseHeaders['x-ms-meta-CrudType']",
+										"type": "Expression"
+									}
 								}
 							]
 						},

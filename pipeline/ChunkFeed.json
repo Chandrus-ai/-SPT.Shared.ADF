@@ -7,7 +7,7 @@
 				"type": "ExecuteDataFlow",
 				"dependsOn": [
 					{
-						"activity": "Get Blob Metadata",
+						"activity": "Web1",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -385,8 +385,8 @@
 				}
 			},
 			{
-				"name": "Get Blob Metadata",
-				"type": "GetMetadata",
+				"name": "Web1",
+				"type": "WebActivity",
 				"dependsOn": [
 					{
 						"activity": "Copy feed as UTF without BOM",
@@ -404,13 +404,17 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"fieldList": [],
-					"storeSettings": {
-						"type": "AzureBlobFSReadSettings",
-						"enablePartitionDiscovery": false
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2019-12-12"
 					},
-					"formatSettings": {
-						"type": "JsonReadSettings"
+					"url": {
+						"value": "@concat('https://badistrsldeveuw.blob.core.windows.net/', variables('SourceContainer'), '/', variables('SourceFolderPath'), '/', pipeline().parameters.FileName, 'comp=metadata')",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com"
 					}
 				}
 			}

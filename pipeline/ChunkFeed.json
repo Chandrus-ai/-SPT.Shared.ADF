@@ -416,7 +416,7 @@
 						"x-ms-version": "2019-12-12"
 					},
 					"url": {
-						"value": "@concat('https://badistrsldeveuw.blob.core.windows.net/', variables('SourceContainer'), '/', variables('SourceFolderPath'), '/', pipeline().parameters.FileName, '?comp=metadata')",
+						"value": "@concat('https://', pipeline().globalParameters.BADI_Datastatic_StorageAccount, '.blob.core.windows.net/', variables('SourceContainer'), '/', variables('SourceFolderPath'), '/', pipeline().parameters.FileName, '?comp=metadata')",
 						"type": "Expression"
 					},
 					"authentication": {

@@ -21,6 +21,6 @@
 	},
 	"BADI_Feed_ChunkSize": {
 		"type": "int",
-		"value": 10
+		"value": 1000
 	}
 }

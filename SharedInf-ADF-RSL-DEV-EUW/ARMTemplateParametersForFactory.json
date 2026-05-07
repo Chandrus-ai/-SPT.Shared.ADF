@@ -72,7 +72,7 @@
 			"value": "extstrsldevuks"
 		},
 		"default_properties_BADI_Feed_ChunkSize_value": {
-			"value": 10
+			"value": 1000
 		}
 	}
 }

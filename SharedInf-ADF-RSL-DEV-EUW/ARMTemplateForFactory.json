@@ -97,7 +97,7 @@
 		},
 		"default_properties_BADI_Feed_ChunkSize_value": {
 			"type": "int",
-			"defaultValue": 10
+			"defaultValue": 1000
 		}
 	},
 	"variables": {

@@ -1,0 +1,99 @@
+{
+	"name": "ArchiveDlist",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy Blob",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 3,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "DataLandingBlobBinary",
+						"type": "DatasetReference",
+						"parameters": {
+							"ContainerName": {
+								"value": "@split(pipeline().parameters.Directory, '/')[0]",
+								"type": "Expression"
+							},
+							"FolderPath": {
+								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+								"type": "Expression"
+							},
+							"FileName": {
+								"value": "@pipeline().parameters.FileName",
+								"type": "Expression"
+							},
+							"AccountName": {
+								"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DataLandingBlobBinary",
+						"type": "DatasetReference",
+						"parameters": {
+							"ContainerName": {
+								"value": "@split(pipeline().parameters.Directory, '/')[0]",
+								"type": "Expression"
+							},
+							"FolderPath": {
+								"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+								"type": "Expression"
+							},
+							"FileName": {
+								"value": "@pipeline().parameters.FileName",
+								"type": "Expression"
+							},
+							"AccountName": {
+								"value": "@pipeline().globalParameters.DataLanding_ArchiveUKS_StorageAccount",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"Directory": {
+				"type": "string"
+			},
+			"FileName": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "DataLanding"
+		},
+		"annotations": []
+	}
+}

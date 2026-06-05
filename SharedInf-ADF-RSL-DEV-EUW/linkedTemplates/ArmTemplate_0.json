@@ -35,6 +35,10 @@
 			"type": "int",
 			"defaultValue": 1000
 		},
+		"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
+			"type": "string",
+			"defaultValue": "batchdatafeedstrsldevuks "
+		},
 		"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
 			"type": "string",
 			"defaultValue": "https://badistrsldeveuw.blob.core.windows.net/"
@@ -96,6 +100,10 @@
 				"BADI_Feed_ChunkSize": {
 					"type": "int",
 					"value": "[parameters('default_properties_BADI_Feed_ChunkSize_value')]"
+				},
+				"DataLanding_ArchiveUKS_StorageAccount": {
+					"type": "string",
+					"value": "[parameters('default_properties_DataLanding_ArchiveUKS_StorageAccount_value')]"
 				}
 			},
 			"dependsOn": []

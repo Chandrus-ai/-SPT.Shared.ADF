@@ -75,6 +75,18 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
+		"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_Directory": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_FileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"ArchiveDlist_StorageTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/dlistrsldevuks"
+		},
 		"default_properties_Shared_KeyVault_Url_value": {
 			"type": "string",
 			"defaultValue": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
@@ -98,6 +110,10 @@
 		"default_properties_BADI_Feed_ChunkSize_value": {
 			"type": "int",
 			"defaultValue": 1000
+		},
+		"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
+			"type": "string",
+			"defaultValue": "batchdatafeedstrsldevuks "
 		},
 		"containerUri": {
 			"type": "string",
@@ -146,6 +162,9 @@
 					},
 					"default_properties_BADI_Feed_ChunkSize_value": {
 						"value": "[parameters('default_properties_BADI_Feed_ChunkSize_value')]"
+					},
+					"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
+						"value": "[parameters('default_properties_DataLanding_ArchiveUKS_StorageAccount_value')]"
 					},
 					"CommonBADIStorage_properties_typeProperties_serviceEndpoint": {
 						"value": "[parameters('CommonBADIStorage_properties_typeProperties_serviceEndpoint')]"
@@ -212,6 +231,15 @@
 					},
 					"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
 						"value": "[parameters('SyncExternal_StorageTrigger_properties_typeProperties_scope')]"
+					},
+					"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_Directory": {
+						"value": "[parameters('ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_Directory')]"
+					},
+					"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_FileName": {
+						"value": "[parameters('ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_FileName')]"
+					},
+					"ArchiveDlist_StorageTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('ArchiveDlist_StorageTrigger_properties_typeProperties_scope')]"
 					}
 				}
 			},

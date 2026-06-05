@@ -22,5 +22,9 @@
 	"BADI_Feed_ChunkSize": {
 		"type": "int",
 		"value": 1000
+	},
+	"DataLanding_ArchiveUKS_StorageAccount": {
+		"type": "string",
+		"value": "batchdatafeedstrsldevuks "
 	}
 }

@@ -56,6 +56,15 @@
 		"SyncExternal_StorageTrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
+		"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_Directory": {
+			"value": "@triggerBody().folderPath"
+		},
+		"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_FileName": {
+			"value": "@triggerBody().fileName"
+		},
+		"ArchiveDlist_StorageTrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/dlistrsldevuks"
+		},
 		"default_properties_Shared_KeyVault_Url_value": {
 			"value": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
 		},
@@ -73,6 +82,9 @@
 		},
 		"default_properties_BADI_Feed_ChunkSize_value": {
 			"value": 1000
+		},
+		"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
+			"value": "batchdatafeedstrsldevuks "
 		},
 		"containerUri": {
 			"value": ""

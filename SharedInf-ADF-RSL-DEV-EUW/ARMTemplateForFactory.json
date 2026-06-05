@@ -75,6 +75,18 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/extstrsldevuks"
 		},
+		"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_Directory": {
+			"type": "string",
+			"defaultValue": "@triggerBody().folderPath"
+		},
+		"ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_FileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"ArchiveDlist_StorageTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/e40cd045-0254-4ab1-a4d0-fe8155bda1df/resourceGroups/DataLanding-RG-RSL-DEV-UKS/providers/Microsoft.Storage/storageAccounts/dlistrsldevuks"
+		},
 		"default_properties_Shared_KeyVault_Url_value": {
 			"type": "string",
 			"defaultValue": "https://shinfkv-rsl-dev-euw.vault.azure.net/"
@@ -98,6 +110,10 @@
 		"default_properties_BADI_Feed_ChunkSize_value": {
 			"type": "int",
 			"defaultValue": 1000
+		},
+		"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
+			"type": "string",
+			"defaultValue": "batchdatafeedstrsldevuks "
 		}
 	},
 	"variables": {
@@ -1755,6 +1771,146 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/ArchiveDlist')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Copy Blob",
+						"type": "Copy",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 3,
+							"retryIntervalInSeconds": 60,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "BinarySource",
+								"storeSettings": {
+									"type": "AzureBlobFSReadSettings",
+									"recursive": true
+								},
+								"formatSettings": {
+									"type": "BinaryReadSettings"
+								}
+							},
+							"sink": {
+								"type": "BinarySink",
+								"storeSettings": {
+									"type": "AzureBlobFSWriteSettings"
+								}
+							},
+							"enableStaging": false
+						},
+						"inputs": [
+							{
+								"referenceName": "DataLandingBlobBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"ContainerName": {
+										"value": "@split(pipeline().parameters.Directory, '/')[0]",
+										"type": "Expression"
+									},
+									"FolderPath": {
+										"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+										"type": "Expression"
+									},
+									"FileName": {
+										"value": "@pipeline().parameters.FileName",
+										"type": "Expression"
+									},
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_DlistUKS_StorageAccount",
+										"type": "Expression"
+									}
+								}
+							}
+						],
+						"outputs": [
+							{
+								"referenceName": "DataLandingBlobBinary",
+								"type": "DatasetReference",
+								"parameters": {
+									"ContainerName": {
+										"value": "@split(pipeline().parameters.Directory, '/')[0]",
+										"type": "Expression"
+									},
+									"FolderPath": {
+										"value": "@join(skip(array(split(pipeline().parameters.Directory, '/')), 1), '/')",
+										"type": "Expression"
+									},
+									"FileName": {
+										"value": "@pipeline().parameters.FileName",
+										"type": "Expression"
+									},
+									"AccountName": {
+										"value": "@pipeline().globalParameters.DataLanding_ArchiveUKS_StorageAccount",
+										"type": "Expression"
+									}
+								}
+							}
+						]
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"Directory": {
+						"type": "string"
+					},
+					"FileName": {
+						"type": "string"
+					}
+				},
+				"folder": {
+					"name": "DataLanding"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/DataLandingBlobBinary')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ArchiveDlist_StorageTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "ArchiveDlist",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"Directory": "[parameters('ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_Directory')]",
+							"FileName": "[parameters('ArchiveDlist_StorageTrigger_properties_ArchiveDlist_parameters_FileName')]"
+						}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathEndsWith": " ",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('ArchiveDlist_StorageTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/ArchiveDlist')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/default')]",
 			"type": "Microsoft.DataFactory/factories/globalparameters",
 			"apiVersion": "2018-06-01",
@@ -1782,6 +1938,10 @@
 				"BADI_Feed_ChunkSize": {
 					"type": "int",
 					"value": "[parameters('default_properties_BADI_Feed_ChunkSize_value')]"
+				},
+				"DataLanding_ArchiveUKS_StorageAccount": {
+					"type": "string",
+					"value": "[parameters('default_properties_DataLanding_ArchiveUKS_StorageAccount_value')]"
 				}
 			},
 			"dependsOn": []

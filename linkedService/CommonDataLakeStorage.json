@@ -3,7 +3,8 @@
 	"properties": {
 		"parameters": {
 			"AccountName": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "batchdatafeedstrsldevuks "
 			}
 		},
 		"annotations": [],

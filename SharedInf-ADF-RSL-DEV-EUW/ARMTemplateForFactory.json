@@ -113,7 +113,7 @@
 		},
 		"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
 			"type": "string",
-			"defaultValue": "batchdatafeedstrsldevuks "
+			"defaultValue": "batchdatafeedstrsldevuks"
 		}
 	},
 	"variables": {

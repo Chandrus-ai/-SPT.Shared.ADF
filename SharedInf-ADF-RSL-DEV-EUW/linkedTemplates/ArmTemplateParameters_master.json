@@ -84,7 +84,7 @@
 			"value": 1000
 		},
 		"default_properties_DataLanding_ArchiveUKS_StorageAccount_value": {
-			"value": "batchdatafeedstrsldevuks "
+			"value": "batchdatafeedstrsldevuks"
 		},
 		"containerUri": {
 			"value": ""

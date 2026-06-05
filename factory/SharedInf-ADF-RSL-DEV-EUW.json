@@ -28,7 +28,7 @@
 			},
 			"DataLanding_ArchiveUKS_StorageAccount": {
 				"type": "string",
-				"value": "batchdatafeedstrsldevuks "
+				"value": "batchdatafeedstrsldevuks"
 			}
 		}
 	},

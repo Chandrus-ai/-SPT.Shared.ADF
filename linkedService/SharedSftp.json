@@ -3,7 +3,8 @@
 	"properties": {
 		"parameters": {
 			"FingerPrint": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "ssh-rsa 2048 02:7b:95:52:e8:fb:b0:8e:ac:cd:43:4d:d6:53:29:a0"
 			}
 		},
 		"annotations": [],

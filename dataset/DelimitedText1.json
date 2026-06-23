@@ -1,0 +1,39 @@
+{
+	"name": "DelimitedText1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SharedSftp",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"FingerPrint": "ssh-rsa 2048 02:7b:95:52:e8:fb:b0:8e:ac:cd:43:4d:d6:53:29:a0"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "SftpLocation",
+				"fileName": "DNFTDP-NOPREADV-20251014140325.ZIP",
+				"folderPath": "/DEVT/next/dev/SPT/Fasttrack"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "PK\u0003\u0004\u0014\u0000\u000e\u0000\b\u0000lxN[\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000%\u0000N\u0000NDRD0/NRSD150/PNFTDP/NBFR002B/EXTRACTe\u0000J\u0000����\u0000\u0006\u0000\u0001@\u0000\u0000\u0005\u0000\u0002P\u0000\u0006\u0000\u0004[�\u0000\u0007\u0000\u0005\u0000\u0000\u0001\u0000\u0007\u0000\u0006\u0000\u0000\u001e\u0000\u0005\u0000\u0007�\u0000\f\u0000\u000b\u0000\u0006������\u0000\b\u0000e\u0000\u0000\u0000\u0000\u0000\b\u0000f\u0000\u0000\u0000\u0000\u0000\u0006\u0000\\[��000113452�10�7��7202�\tN",
+				"type": "String"
+			},
+			{
+				"name": "�O",
+				"type": "String"
+			},
+			{
+				"name": "�w�H�MMq�K�(�K��+��劀�7�0&E�������1\u0011�\u0003\u0000PK\u0007\bT��|D\u0000\u0000\u0000�\u0000\u0000\u0000PK\u0001\u0002<\u000b\u0014\u0000\u000e\u0000\b\u0000lxN[T��|D\u0000\u0000\u0000�\u0000\u0000\u0000%\u0000N\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000NDRD0/NRSD150/PNFTDP/NBFR002B/EXTRACTe\u0000J\u0000����\u0000\u0006\u0000\u0001@\u0000\u0000\u0005\u0000\u0002P\u0000\u0006\u0000\u0004[�\u0000\u0007\u0000\u0005\u0000\u0000\u0001\u0000\u0007\u0000\u0006\u0000\u0000\u001e\u0000\u0005\u0000\u0007�\u0000\f\u0000\u000b\u0000\u0006������\u0000\b\u0000e\u0000\u0000\u0000\u0000\u0000\b\u0000f\u0000\u0000\u0000\u0000\u0000\u0006\u0000\\[�PK\u0005\u0006\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000�\u0000\u0000\u0000�\u0000\u0000\u0000\u0000\u0000\u0015",
+				"type": "String"
+			}
+		]
+	}
+}
